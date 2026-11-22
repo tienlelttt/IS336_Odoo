@@ -195,7 +195,7 @@ Bảng: Đặc tả QT3 – Sản xuất theo mẻ
 
 ![Hình 5.21. Danh sách lệnh sản xuất](hinh/26_lenh_san_xuat.png)
 
-![Hình 5.22. Lệnh WH/MO/00007: kế hoạch 66, thực tế 58, đóng lệnh không làm bù](hinh/27_lenh_san_xuat_thieu.png)
+![Hình 5.22. Lệnh WH/MO/00008: kế hoạch 66, thực tế 58, đóng lệnh không làm bù](hinh/27_lenh_san_xuat_thieu.png)
 
 ![Hình 5.23. Lệnh sản xuất OEM 300 hộp bông lan sinh tự động từ đơn (MTO)](hinh/28_lenh_san_xuat_oem.png)
 
@@ -211,7 +211,7 @@ Bảng: Ngoại lệ của QT3
 
 | Tình huống | Cách xử lý |
 |---|---|
-| Mẻ bánh mì sandwich thiếu 8 ổ (WH/MO/00007) | Ghi số thực 58, đóng lệnh; bếp ăn nhận thiếu, hóa đơn theo số giao |
+| Mẻ bánh mì sandwich thiếu 8 ổ (WH/MO/00008) | Ghi số thực 58, đóng lệnh; bếp ăn nhận thiếu, hóa đơn theo số giao |
 | 5 gói Hoppi rách khi đóng gói (SP/00001) | Phiếu loại bỏ gắn lệnh, có lý do |
 | Thiếu NVL | Lệnh chờ; đề xuất mua; dời mẻ |
 | Lò hỏng | Dời lệnh sang ca ngày, ghi chú |
@@ -221,6 +221,19 @@ Bảng: Ngoại lệ của QT3
 ### 5.3.6. Giới hạn chấp nhận
 
 Thời gian công đoạn ghi bằng định mức (thợ không bấm giờ), nên phần nhân công trong giá thành là giá thành định mức. Production Analysis và Shop Floor là tính năng Enterprise; bản Community dùng Pivot trên lệnh sản xuất và báo cáo tải khu vực.
+
+### 5.3.7. Đối chiếu bút toán sản xuất và loại bỏ hàng hỏng
+
+Trên cơ sở dữ liệu demo Bảo Hân, công ty đặt phương pháp định giá mặc định là **Periodic (at closing)**. Nhóm mặt hàng trong các ca dưới đây dùng giá bình quân (AVCO) và ghi đè phương pháp thành **Perpetual (at invoicing)**. Hai vị trí **Production** và **Inventory adjustment** chưa có tài khoản định giá riêng. Khi hoàn tất lệnh sản xuất hoặc phiếu loại bỏ, Odoo cập nhật số lượng và giá trị trong phân hệ Tồn kho. Sổ kế toán chưa có bút toán Nợ/Có liên kết với các dịch chuyển này tại thời điểm xác nhận.
+
+Bảng: Đối chiếu kho và bút toán khi hoàn tất nghiệp vụ QT3
+
+| Nghiệp vụ | Chứng từ và thay đổi trong kho | Bút toán Nợ/Có lúc xác nhận |
+|---|---|---|
+| Hoàn tất mẻ bánh mì sandwich FG02 | `WH/MO/00008` hoàn tất 58/66 ổ. Odoo ghi tiêu hao nguyên liệu, nhập 58 ổ vào lô `FG02-261117` và ghi giá trị nhập thành phẩm **1.218.925 ₫**. | Không phát sinh bút toán. |
+| Loại bỏ thành phẩm lỗi trong sản xuất | `SP/00001` gắn với `WH/MO/00007`. Loại bỏ 5 gói Hoppi FG01 lô `FG01-261117` do rách bao bì, giảm giá trị tồn kho **82.978 ₫**. | Không phát sinh bút toán. |
+
+Khi hóa đơn bán hàng được ghi sổ, giá vốn thành phẩm có thể được ghi Nợ 632, Có 155. Ví dụ, hóa đơn `INV/2026/00012` ghi Nợ 632 và Có 155 cùng **1.092.829 ₫** cho riêng dòng FG02. Bút toán này phát sinh khi ghi sổ hóa đơn bán, theo nghiệp vụ QT5.
 
 ## 5.4. QT4 – Lô, hạn dùng, cận hạn, cách ly, kiểm kê
 
@@ -262,6 +275,17 @@ Quy tắc cận hạn theo nhóm: bánh mì tươi thu hồi khi còn ≤ 40%; b
 ### 5.4.5. Ngoại lệ
 
 Lô quá ngày rút khỏi kệ không được giữ cho đơn (Odoo); hàng trả về không rõ lô vào Khu cách ly để kiểm; chênh lệch kiểm kê phải có người duyệt (bánh tiệc trà thiếu 2 khay ngày 17/11 có trong dữ liệu).
+
+### 5.4.6. Đối chiếu bút toán kiểm kê và hủy lô cận hạn
+
+Bảng: Đối chiếu kho và bút toán khi hoàn tất nghiệp vụ QT4
+
+| Nghiệp vụ | Chứng từ và thay đổi trong kho | Bút toán Nợ/Có lúc xác nhận |
+|---|---|---|
+| Điều chỉnh thiếu sau kiểm kê | Ngày 17/11/2026, điều chỉnh giảm 2 khay bánh tiệc trà FG06 thuộc lô `FG06-261110`. Dịch chuyển từ `TP nhiệt độ thường` sang `Inventory adjustment` làm giảm giá trị tồn kho **83.458 ₫**. | Không phát sinh bút toán. |
+| Hủy lô qua module `bh_near_expiry` | Ca thử với 4 hộp FG07 đã hết hạn, lô `FG07-261115` tại `BH/Khu cách ly`. Phiếu thử `SP/00002` đưa tồn của lô trong kho từ 4 xuống 0. Giá trị xuất kho và tổn thất trên việc cận hạn đều là **146.160 ₫** (4 × 36.540 ₫). | Không phát sinh bút toán. |
+
+Ca hủy được hoàn tác sau khi kiểm tra để giữ dữ liệu demo. Giá trị tổn thất trên việc cận hạn dùng để theo dõi xử lý lô. Kế toán có thể đối chiếu chênh lệch giữa định giá kho và số dư sổ cái trên báo cáo Định giá tồn kho trước khi ghi sổ cuối kỳ.
 
 ## 5.5. QT5 – Công nợ, thu tiền, đối soát
 
