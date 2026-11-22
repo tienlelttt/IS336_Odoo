@@ -118,17 +118,17 @@ Bảng: Cấu hình phục vụ QT2
 
 ### 5.2.5. Minh họa trên hệ thống
 
-![Hình 5.13. Danh sách đơn mua](hinh/20_don_mua.png)
+![Hình 5.13. Đơn mua P00001 đặt 2.220 quả trứng, nhận và lập hóa đơn 2.160 quả](hinh/20_don_mua.png)
 
-![Hình 5.14. Đơn bột tuần 24,6 triệu do NV mua tạo, đang chờ giám đốc duyệt](hinh/21_don_mua_cho_duyet.png)
+![Hình 5.14. Đơn bột tuần P00004 trị giá 24.612.500 đồng, đang chờ giám đốc duyệt](hinh/21_don_mua_cho_duyet.png)
 
-![Hình 5.15. Phiếu nhập trứng: nhận ít hơn đặt 60 quả, có lô và hạn dùng](hinh/22_phieu_nhap_trung.png)
+![Hình 5.15. Phiếu nhập BH/IN/00003 đã hoàn tất, ghi nhận thiếu 60 quả trứng do vỡ khi vận chuyển](hinh/22_phieu_nhap_trung.png)
 
 ![Hình 5.16. Danh sách phiếu kiểm tra chất lượng](hinh/23_phieu_qc_danh_sach.png)
 
 ![Hình 5.17. Phiếu kiểm tra trứng không đạt (bao bì, trứng vỡ)](hinh/24_phieu_qc_trung_khong_dat.png)
 
-![Hình 5.18. Hóa đơn nhà cung cấp](hinh/25_hoa_don_ncc.png)
+![Hình 5.18. Hóa đơn HÓA Đ/2026/11/0004 của đơn P00001 đã thanh toán 7.365.600 đồng, còn phải trả 0 đồng](hinh/25_hoa_don_ncc.png)
 
 ### 5.2.6. Ngoại lệ
 
@@ -154,10 +154,10 @@ Bảng: Bút toán của QT2
 | Nghiệp vụ | Bút toán (dữ liệu thật) |
 |---|---|
 | Nhận hàng (phiếu nhập BH/IN/00003) | Không ghi bút toán: công ty định giá kho cuối kỳ, giá trị nhập kho ghi qua hóa đơn NCC |
-| Hóa đơn NCC trứng P00001 (2.100 quả nhận, không phải 2.160 quả đặt) | Nợ 152 6.510.000; Nợ 1331 651.000 / Có 3311 7.161.000 |
+| Hóa đơn NCC trứng HÓA Đ/2026/11/0004 (P00001 đặt 2.220 quả, thực nhận và lập hóa đơn 2.160 quả) | Nợ 152 6.696.000; Nợ 1331 669.600 / Có 3311 7.365.600 |
 | Hóa đơn NCC03 sữa, phô mai P00002 | Nợ 152 7.280.000; Nợ 1331 728.000 / Có 3311 8.008.000 |
 | Hóa đơn NCC05 xúc xích P00003 | Nợ 152 3.740.000; Nợ 1331 374.000 / Có 3311 4.114.000 |
-| Trả tiền mặt NCC04 khi nhận trứng (PCSH1/2026/00004) | Nợ 3311 7.161.000 / Có 1132 (khoản chi chưa đối soát) 7.161.000 |
+| Trả tiền mặt NCC04 khi nhận trứng (PCSH1/2026/00004) | Nợ 3311 7.365.600 / Có 1132 (khoản chi chưa đối soát) 7.365.600 |
 | NCC03, NCC05 (30 ngày) | Chưa trả: nằm trong công nợ phải trả, thanh toán thứ Sáu đến hạn |
 
 ## 5.3. QT3 – Sản xuất theo mẻ: Odoo cho quản đốc xưởng

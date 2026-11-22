@@ -47,7 +47,7 @@ Dữ liệu trong Odoo mô phỏng **tuần đầu đưa Odoo vào vận hành**
 | ☐ | Duyệt | Đăng nhập giamdoc → mở P00004 → Phê duyệt | Chuyển thành đơn mua, sinh phiếu nhập cho thứ Năm |
 | ☐ | Phiếu QC tại cửa | http://localhost:8069/odoo/action-quality_control_oca.action_qc_inspection | QC-000009 trứng "Không đạt" |
 | ☐ | Nhận hàng | Mở P00001 > Phiếu nhập | BH/IN/00003: nhận 60 quả ít hơn đặt, có lô, hạn dùng, ghi chú lý do |
-| ☐ | Hóa đơn NCC | http://localhost:8069/odoo/action-account.action_move_in_invoice_type | Công nợ đầu kỳ NCC01, NCC03; hóa đơn của P00001–P00003 theo số đã nhận (P00001 trứng 7.161.000 đ đã trả tiền mặt) |
+| ☐ | Hóa đơn NCC | http://localhost:8069/odoo/action-account.action_move_in_invoice_type | Công nợ đầu kỳ NCC01, NCC03; hóa đơn của P00001–P00003 theo số đã nhận (P00001 trứng 7.365.600 đ đã trả tiền mặt, còn phải trả 0 đ) |
 
 ## 4. QT3 – Sản xuất cho quản đốc (bpmn/QT3_san_xuat.png)
 
