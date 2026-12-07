@@ -1,0 +1,218 @@
+﻿id,bom_id/id,name,workcenter_id/id,sequence,time_mode,time_cycle_manual
+bh_enterprise.bom_operation_FG01_1,bh_enterprise.bom_FG01,Chuẩn bị và trộn,bh_enterprise.workcenter_WC01,0,manual,40.0
+bh_enterprise.bom_operation_FG01_2,bh_enterprise.bom_FG01,Ủ bột,bh_enterprise.workcenter_WC02,10,manual,90.0
+bh_enterprise.bom_operation_FG01_3,bh_enterprise.bom_FG01,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG01_4,bh_enterprise.bom_FG01,"Làm nguội, đóng gói",bh_enterprise.workcenter_WC04,30,manual,60.0
+bh_enterprise.bom_operation_FG01_r2_1,bh_enterprise.bom_FG01_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG01_r2_2,bh_enterprise.bom_FG01_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG01_r2_3,bh_enterprise.bom_FG01_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG01_r2_4,bh_enterprise.bom_FG01_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG02_1,bh_enterprise.bom_FG02,Chuẩn bị và trộn,bh_enterprise.workcenter_WC01,0,manual,40.0
+bh_enterprise.bom_operation_FG02_2,bh_enterprise.bom_FG02,Ủ bột,bh_enterprise.workcenter_WC02,10,manual,90.0
+bh_enterprise.bom_operation_FG02_3,bh_enterprise.bom_FG02,Nướng,bh_enterprise.workcenter_WC03,20,manual,40.0
+bh_enterprise.bom_operation_FG02_4,bh_enterprise.bom_FG02,"Làm nguội, cắt lát, đóng gói",bh_enterprise.workcenter_WC04,30,manual,60.0
+bh_enterprise.bom_operation_FG02_r2_1,bh_enterprise.bom_FG02_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG02_r2_2,bh_enterprise.bom_FG02_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG02_r2_3,bh_enterprise.bom_FG02_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG02_r2_4,bh_enterprise.bom_FG02_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG03_1,bh_enterprise.bom_FG03,Chuẩn bị và trộn,bh_enterprise.workcenter_WC01,0,manual,40.0
+bh_enterprise.bom_operation_FG03_2,bh_enterprise.bom_FG03,Ủ bột,bh_enterprise.workcenter_WC02,10,manual,90.0
+bh_enterprise.bom_operation_FG03_3,bh_enterprise.bom_FG03,Nướng,bh_enterprise.workcenter_WC03,20,manual,40.0
+bh_enterprise.bom_operation_FG03_4,bh_enterprise.bom_FG03,"Làm nguội, cắt lát, đóng gói",bh_enterprise.workcenter_WC04,30,manual,60.0
+bh_enterprise.bom_operation_FG03_r2_1,bh_enterprise.bom_FG03_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG03_r2_2,bh_enterprise.bom_FG03_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG03_r2_3,bh_enterprise.bom_FG03_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG03_r2_4,bh_enterprise.bom_FG03_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG04_1,bh_enterprise.bom_FG04,Chuẩn bị và trộn,bh_enterprise.workcenter_WC01,0,manual,40.0
+bh_enterprise.bom_operation_FG04_2,bh_enterprise.bom_FG04,Ủ bột,bh_enterprise.workcenter_WC02,10,manual,100.0
+bh_enterprise.bom_operation_FG04_3,bh_enterprise.bom_FG04,Nướng,bh_enterprise.workcenter_WC03,20,manual,45.0
+bh_enterprise.bom_operation_FG04_4,bh_enterprise.bom_FG04,"Làm nguội, cắt lát, đóng gói",bh_enterprise.workcenter_WC04,30,manual,60.0
+bh_enterprise.bom_operation_FG04_r2_1,bh_enterprise.bom_FG04_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG04_r2_2,bh_enterprise.bom_FG04_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG04_r2_3,bh_enterprise.bom_FG04_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG04_r2_4,bh_enterprise.bom_FG04_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG05_1,bh_enterprise.bom_FG05,Chuẩn bị và trộn,bh_enterprise.workcenter_WC01,0,manual,40.0
+bh_enterprise.bom_operation_FG05_2,bh_enterprise.bom_FG05,Nướng,bh_enterprise.workcenter_WC03,10,manual,40.0
+bh_enterprise.bom_operation_FG05_3,bh_enterprise.bom_FG05,"Làm nguội, cắt, đóng hộp",bh_enterprise.workcenter_WC04,20,manual,60.0
+bh_enterprise.bom_operation_FG05_r2_1,bh_enterprise.bom_FG05_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG05_r2_2,bh_enterprise.bom_FG05_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG05_r2_3,bh_enterprise.bom_FG05_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG06_1,bh_enterprise.bom_FG06,Chuẩn bị và trộn,bh_enterprise.workcenter_WC01,0,manual,40.0
+bh_enterprise.bom_operation_FG06_2,bh_enterprise.bom_FG06,Nướng,bh_enterprise.workcenter_WC03,10,manual,40.0
+bh_enterprise.bom_operation_FG06_3,bh_enterprise.bom_FG06,"Trang trí, đóng khay",bh_enterprise.workcenter_WC04,20,manual,60.0
+bh_enterprise.bom_operation_FG06_r2_1,bh_enterprise.bom_FG06_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG06_r2_2,bh_enterprise.bom_FG06_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG06_r2_3,bh_enterprise.bom_FG06_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG07_1,bh_enterprise.bom_FG07,Chuẩn bị đế và kem,bh_enterprise.workcenter_WC01,0,manual,40.0
+bh_enterprise.bom_operation_FG07_2,bh_enterprise.bom_FG07,Làm lạnh định hình,bh_enterprise.workcenter_WC05,10,manual,180.0
+bh_enterprise.bom_operation_FG07_3,bh_enterprise.bom_FG07,Đóng hộp,bh_enterprise.workcenter_WC04,20,manual,30.0
+bh_enterprise.bom_operation_FG07_r2_1,bh_enterprise.bom_FG07_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG07_r2_2,bh_enterprise.bom_FG07_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG07_r2_3,bh_enterprise.bom_FG07_r2,Phối trộn / hoàn thiện phần kem,bh_enterprise.workcenter_WC01,30,manual,25.0
+bh_enterprise.bom_operation_FG07_r2_4,bh_enterprise.bom_FG07_r2,Làm lạnh định hình,bh_enterprise.workcenter_WC06,40,manual,240.0
+bh_enterprise.bom_operation_FG07_r2_5,bh_enterprise.bom_FG07_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,50,manual,35.0
+bh_enterprise.bom_operation_FG08_1,bh_enterprise.bom_FG08,Chuẩn bị và trộn,bh_enterprise.workcenter_WC01,0,manual,30.0
+bh_enterprise.bom_operation_FG08_2,bh_enterprise.bom_FG08,Nướng,bh_enterprise.workcenter_WC03,10,manual,60.0
+bh_enterprise.bom_operation_FG08_3,bh_enterprise.bom_FG08,"Làm nguội, đóng túi",bh_enterprise.workcenter_WC04,20,manual,45.0
+bh_enterprise.bom_operation_FG08_r2_1,bh_enterprise.bom_FG08_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG08_r2_2,bh_enterprise.bom_FG08_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG08_r2_3,bh_enterprise.bom_FG08_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG09_1,bh_enterprise.bom_FG09,"Chuẩn bị, cán đế",bh_enterprise.workcenter_WC01,0,manual,30.0
+bh_enterprise.bom_operation_FG09_2,bh_enterprise.bom_FG09,Nướng sơ,bh_enterprise.workcenter_WC03,10,manual,40.0
+bh_enterprise.bom_operation_FG09_3,bh_enterprise.bom_FG09,Cấp đông,bh_enterprise.workcenter_WC05,20,manual,120.0
+bh_enterprise.bom_operation_FG09_4,bh_enterprise.bom_FG09,Đóng gói,bh_enterprise.workcenter_WC04,30,manual,45.0
+bh_enterprise.bom_operation_FG09_r2_1,bh_enterprise.bom_FG09_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG09_r2_2,bh_enterprise.bom_FG09_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG09_r2_3,bh_enterprise.bom_FG09_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG09_r2_4,bh_enterprise.bom_FG09_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG09_r2_5,bh_enterprise.bom_FG09_r2,Cấp đông,bh_enterprise.workcenter_WC05,50,manual,90.0
+bh_enterprise.bom_operation_FG10_1,bh_enterprise.bom_FG10,"Chuẩn bị, cán đế",bh_enterprise.workcenter_WC01,0,manual,35.0
+bh_enterprise.bom_operation_FG10_2,bh_enterprise.bom_FG10,Nướng sơ,bh_enterprise.workcenter_WC03,10,manual,45.0
+bh_enterprise.bom_operation_FG10_3,bh_enterprise.bom_FG10,Cấp đông,bh_enterprise.workcenter_WC05,20,manual,120.0
+bh_enterprise.bom_operation_FG10_4,bh_enterprise.bom_FG10,Đóng gói,bh_enterprise.workcenter_WC04,30,manual,45.0
+bh_enterprise.bom_operation_FG10_r2_1,bh_enterprise.bom_FG10_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG10_r2_2,bh_enterprise.bom_FG10_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG10_r2_3,bh_enterprise.bom_FG10_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG10_r2_4,bh_enterprise.bom_FG10_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG10_r2_5,bh_enterprise.bom_FG10_r2,Cấp đông,bh_enterprise.workcenter_WC05,50,manual,90.0
+bh_enterprise.bom_operation_FG11_1,bh_enterprise.bom_FG11,Làm đế,bh_enterprise.workcenter_WC01,0,manual,40.0
+bh_enterprise.bom_operation_FG11_2,bh_enterprise.bom_FG11,Phủ nhân,bh_enterprise.workcenter_WC04,10,manual,50.0
+bh_enterprise.bom_operation_FG11_3,bh_enterprise.bom_FG11,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG11_4,bh_enterprise.bom_FG11,Cấp đông,bh_enterprise.workcenter_WC05,30,manual,120.0
+bh_enterprise.bom_operation_FG11_r2_1,bh_enterprise.bom_FG11_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG11_r2_2,bh_enterprise.bom_FG11_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG11_r2_3,bh_enterprise.bom_FG11_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG11_r2_4,bh_enterprise.bom_FG11_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG11_r2_5,bh_enterprise.bom_FG11_r2,Cấp đông,bh_enterprise.workcenter_WC05,50,manual,90.0
+bh_enterprise.bom_operation_FG12_1,bh_enterprise.bom_FG12,Chuẩn bị và trộn,bh_enterprise.workcenter_WC01,0,manual,30.0
+bh_enterprise.bom_operation_FG12_2,bh_enterprise.bom_FG12,Ép khuôn,bh_enterprise.workcenter_WC04,10,manual,60.0
+bh_enterprise.bom_operation_FG12_3,bh_enterprise.bom_FG12,Nướng,bh_enterprise.workcenter_WC03,20,manual,40.0
+bh_enterprise.bom_operation_FG12_4,bh_enterprise.bom_FG12,Cấp đông,bh_enterprise.workcenter_WC05,30,manual,120.0
+bh_enterprise.bom_operation_FG12_r2_1,bh_enterprise.bom_FG12_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG12_r2_2,bh_enterprise.bom_FG12_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG12_r2_3,bh_enterprise.bom_FG12_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG12_r2_4,bh_enterprise.bom_FG12_r2,Cấp đông,bh_enterprise.workcenter_WC05,40,manual,90.0
+bh_enterprise.bom_operation_FG13_1,bh_enterprise.bom_FG13,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG13_2,bh_enterprise.bom_FG13,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG13_3,bh_enterprise.bom_FG13,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG13_r2_1,bh_enterprise.bom_FG13_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG13_r2_2,bh_enterprise.bom_FG13_r2,Cán gấp bơ và nghỉ lạnh,bh_enterprise.workcenter_WC01,20,manual,90.0
+bh_enterprise.bom_operation_FG13_r2_3,bh_enterprise.bom_FG13_r2,Ủ tạo nở,bh_enterprise.workcenter_WC02,30,manual,100.0
+bh_enterprise.bom_operation_FG13_r2_4,bh_enterprise.bom_FG13_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,40,manual,35.0
+bh_enterprise.bom_operation_FG13_r2_5,bh_enterprise.bom_FG13_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,50,manual,35.0
+bh_enterprise.bom_operation_FG14_1,bh_enterprise.bom_FG14,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG14_2,bh_enterprise.bom_FG14,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG14_3,bh_enterprise.bom_FG14,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG14_r2_1,bh_enterprise.bom_FG14_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG14_r2_2,bh_enterprise.bom_FG14_r2,Cán gấp bơ và nghỉ lạnh,bh_enterprise.workcenter_WC01,20,manual,90.0
+bh_enterprise.bom_operation_FG14_r2_3,bh_enterprise.bom_FG14_r2,Ủ tạo nở,bh_enterprise.workcenter_WC02,30,manual,100.0
+bh_enterprise.bom_operation_FG14_r2_4,bh_enterprise.bom_FG14_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,40,manual,35.0
+bh_enterprise.bom_operation_FG14_r2_5,bh_enterprise.bom_FG14_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,50,manual,35.0
+bh_enterprise.bom_operation_FG15_1,bh_enterprise.bom_FG15,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG15_2,bh_enterprise.bom_FG15,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG15_3,bh_enterprise.bom_FG15,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG15_r2_1,bh_enterprise.bom_FG15_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG15_r2_2,bh_enterprise.bom_FG15_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG15_r2_3,bh_enterprise.bom_FG15_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG15_r2_4,bh_enterprise.bom_FG15_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG16_1,bh_enterprise.bom_FG16,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG16_2,bh_enterprise.bom_FG16,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG16_3,bh_enterprise.bom_FG16,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG16_r2_1,bh_enterprise.bom_FG16_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG16_r2_2,bh_enterprise.bom_FG16_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG16_r2_3,bh_enterprise.bom_FG16_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG16_r2_4,bh_enterprise.bom_FG16_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG17_1,bh_enterprise.bom_FG17,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG17_2,bh_enterprise.bom_FG17,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG17_3,bh_enterprise.bom_FG17,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG17_r2_1,bh_enterprise.bom_FG17_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG17_r2_2,bh_enterprise.bom_FG17_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG17_r2_3,bh_enterprise.bom_FG17_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG17_r2_4,bh_enterprise.bom_FG17_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG18_1,bh_enterprise.bom_FG18,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG18_2,bh_enterprise.bom_FG18,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG18_3,bh_enterprise.bom_FG18,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG18_r2_1,bh_enterprise.bom_FG18_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG18_r2_2,bh_enterprise.bom_FG18_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG18_r2_3,bh_enterprise.bom_FG18_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG18_r2_4,bh_enterprise.bom_FG18_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG19_1,bh_enterprise.bom_FG19,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG19_2,bh_enterprise.bom_FG19,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG19_3,bh_enterprise.bom_FG19,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG19_r2_1,bh_enterprise.bom_FG19_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG19_r2_2,bh_enterprise.bom_FG19_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG19_r2_3,bh_enterprise.bom_FG19_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG20_1,bh_enterprise.bom_FG20,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG20_2,bh_enterprise.bom_FG20,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG20_3,bh_enterprise.bom_FG20,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG20_r2_1,bh_enterprise.bom_FG20_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG20_r2_2,bh_enterprise.bom_FG20_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG20_r2_3,bh_enterprise.bom_FG20_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG21_1,bh_enterprise.bom_FG21,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG21_2,bh_enterprise.bom_FG21,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG21_3,bh_enterprise.bom_FG21,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG21_r2_1,bh_enterprise.bom_FG21_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG21_r2_2,bh_enterprise.bom_FG21_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG21_r2_3,bh_enterprise.bom_FG21_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG22_1,bh_enterprise.bom_FG22,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG22_2,bh_enterprise.bom_FG22,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG22_3,bh_enterprise.bom_FG22,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG22_r2_1,bh_enterprise.bom_FG22_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG22_r2_2,bh_enterprise.bom_FG22_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG22_r2_3,bh_enterprise.bom_FG22_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG23_1,bh_enterprise.bom_FG23,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG23_2,bh_enterprise.bom_FG23,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG23_3,bh_enterprise.bom_FG23,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG23_r2_1,bh_enterprise.bom_FG23_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG23_r2_2,bh_enterprise.bom_FG23_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG23_r2_3,bh_enterprise.bom_FG23_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG24_1,bh_enterprise.bom_FG24,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG24_2,bh_enterprise.bom_FG24,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG24_3,bh_enterprise.bom_FG24,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG24_r2_1,bh_enterprise.bom_FG24_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG24_r2_2,bh_enterprise.bom_FG24_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG24_r2_3,bh_enterprise.bom_FG24_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG25_1,bh_enterprise.bom_FG25,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG25_2,bh_enterprise.bom_FG25,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG25_3,bh_enterprise.bom_FG25,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG25_r2_1,bh_enterprise.bom_FG25_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG25_r2_2,bh_enterprise.bom_FG25_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG25_r2_3,bh_enterprise.bom_FG25_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG26_1,bh_enterprise.bom_FG26,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG26_2,bh_enterprise.bom_FG26,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG26_3,bh_enterprise.bom_FG26,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG26_r2_1,bh_enterprise.bom_FG26_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG26_r2_2,bh_enterprise.bom_FG26_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG26_r2_3,bh_enterprise.bom_FG26_r2,Phối trộn / hoàn thiện phần kem,bh_enterprise.workcenter_WC01,30,manual,25.0
+bh_enterprise.bom_operation_FG26_r2_4,bh_enterprise.bom_FG26_r2,Làm lạnh định hình,bh_enterprise.workcenter_WC06,40,manual,240.0
+bh_enterprise.bom_operation_FG26_r2_5,bh_enterprise.bom_FG26_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,50,manual,35.0
+bh_enterprise.bom_operation_FG27_1,bh_enterprise.bom_FG27,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG27_2,bh_enterprise.bom_FG27,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG27_3,bh_enterprise.bom_FG27,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG27_r2_1,bh_enterprise.bom_FG27_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG27_r2_2,bh_enterprise.bom_FG27_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG27_r2_3,bh_enterprise.bom_FG27_r2,Phối trộn / hoàn thiện phần kem,bh_enterprise.workcenter_WC01,30,manual,25.0
+bh_enterprise.bom_operation_FG27_r2_4,bh_enterprise.bom_FG27_r2,Làm lạnh định hình,bh_enterprise.workcenter_WC06,40,manual,240.0
+bh_enterprise.bom_operation_FG27_r2_5,bh_enterprise.bom_FG27_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,50,manual,35.0
+bh_enterprise.bom_operation_FG28_1,bh_enterprise.bom_FG28,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG28_2,bh_enterprise.bom_FG28,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG28_3,bh_enterprise.bom_FG28,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG28_r2_1,bh_enterprise.bom_FG28_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG28_r2_2,bh_enterprise.bom_FG28_r2,Phối trộn / hoàn thiện phần kem,bh_enterprise.workcenter_WC01,20,manual,25.0
+bh_enterprise.bom_operation_FG28_r2_3,bh_enterprise.bom_FG28_r2,Làm lạnh định hình,bh_enterprise.workcenter_WC06,30,manual,240.0
+bh_enterprise.bom_operation_FG28_r2_4,bh_enterprise.bom_FG28_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0
+bh_enterprise.bom_operation_FG29_1,bh_enterprise.bom_FG29,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG29_2,bh_enterprise.bom_FG29,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG29_3,bh_enterprise.bom_FG29,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG29_4,bh_enterprise.bom_FG29,Cấp đông,bh_enterprise.workcenter_WC05,40,manual,60.0
+bh_enterprise.bom_operation_FG29_r2_1,bh_enterprise.bom_FG29_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG29_r2_2,bh_enterprise.bom_FG29_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,20,manual,35.0
+bh_enterprise.bom_operation_FG29_r2_3,bh_enterprise.bom_FG29_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,30,manual,35.0
+bh_enterprise.bom_operation_FG29_r2_4,bh_enterprise.bom_FG29_r2,Cấp đông,bh_enterprise.workcenter_WC05,40,manual,90.0
+bh_enterprise.bom_operation_FG30_1,bh_enterprise.bom_FG30,Cân và trộn,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG30_2,bh_enterprise.bom_FG30,Nướng,bh_enterprise.workcenter_WC03,20,manual,30.0
+bh_enterprise.bom_operation_FG30_3,bh_enterprise.bom_FG30,Làm nguội và đóng gói,bh_enterprise.workcenter_WC04,30,manual,25.0
+bh_enterprise.bom_operation_FG30_r2_1,bh_enterprise.bom_FG30_r2,Cân và chuẩn bị nguyên liệu,bh_enterprise.workcenter_WC01,10,manual,25.0
+bh_enterprise.bom_operation_FG30_r2_2,bh_enterprise.bom_FG30_r2,"Nhào, tạo hình và ủ",bh_enterprise.workcenter_WC02,20,manual,90.0
+bh_enterprise.bom_operation_FG30_r2_3,bh_enterprise.bom_FG30_r2,Nướng / nướng phần đế,bh_enterprise.workcenter_WC03,30,manual,35.0
+bh_enterprise.bom_operation_FG30_r2_4,bh_enterprise.bom_FG30_r2,Kiểm quy cách và đóng gói,bh_enterprise.workcenter_WC04,40,manual,35.0

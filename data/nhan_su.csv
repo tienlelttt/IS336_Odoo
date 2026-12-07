@@ -1,0 +1,12 @@
+﻿id,ref,name,function,is_company,category_id/id
+bh_enterprise.staff_NS09,NS09,Hồ Thị Phương Thùy,Điều phối giao hàng,False,bh_enterprise.staff_tag
+bh_enterprise.staff_NS10,NS10,Nguyễn Tiến An,Tài xế tuyến 1,False,bh_enterprise.staff_tag
+bh_enterprise.staff_NS11,NS11,Hồ Thanh Tùng,Tài xế tuyến 2 và 3,False,bh_enterprise.staff_tag
+bh_enterprise.staff_giamdoc,,Nguyễn Tuấn Vũ,Giám đốc,False,bh_enterprise.staff_tag
+bh_enterprise.staff_ketoan,,Nguyễn Thị Thùy Trâm,Kế toán,False,bh_enterprise.staff_tag
+bh_enterprise.staff_kinhdoanh1,,Nguyễn Trần Thủy Tiên,Nhân viên kinh doanh,False,bh_enterprise.staff_tag
+bh_enterprise.staff_kinhdoanh2,,Lê Thị Thanh Tiền,Trưởng nhóm kinh doanh,False,bh_enterprise.staff_tag
+bh_enterprise.staff_muahang,,Đoàn Thị Thùy Trang,Nhân viên mua hàng,False,bh_enterprise.staff_tag
+bh_enterprise.staff_qc,,Bùi Phan Giáng Trân,Nhân viên QC,False,bh_enterprise.staff_tag
+bh_enterprise.staff_quandoc,,Nguyễn Tuấn Hải,Quản đốc sản xuất,False,bh_enterprise.staff_tag
+bh_enterprise.staff_thukho,,Nguyễn Minh Tiến,Thủ kho,False,bh_enterprise.staff_tag

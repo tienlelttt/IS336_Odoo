@@ -1,0 +1,17 @@
+﻿id,test/id,name,type,sequence,min_value,max_value,uom_id/id
+bh_enterprise.qc_question_1_1,bh_enterprise.qc_test_1,Nhiệt độ hàng khi nhận (°C),quantitative,0,0.0,5.0,bh_enterprise.uom_celsius
+bh_enterprise.qc_question_1_2,bh_enterprise.qc_test_1,"Bao bì nguyên vẹn, không rò rỉ",qualitative,1,0.0,0.0,
+bh_enterprise.qc_question_1_3,bh_enterprise.qc_test_1,Hạn dùng còn ít nhất 2/3,qualitative,2,0.0,0.0,
+bh_enterprise.qc_question_2_1,bh_enterprise.qc_test_2,"Bao bì khô, không ẩm mốc, không côn trùng",qualitative,0,0.0,0.0,
+bh_enterprise.qc_question_2_2,bh_enterprise.qc_test_2,Có số lô và hạn dùng trên bao,qualitative,1,0.0,0.0,
+bh_enterprise.qc_question_3_1,bh_enterprise.qc_test_3,"Nhiệt độ lõi bánh sau nướng (°C, que đo)",quantitative,0,92.0,99.0,bh_enterprise.uom_celsius
+bh_enterprise.qc_question_3_2,bh_enterprise.qc_test_3,"Cảm quan: màu vỏ, mùi, ruột bánh đạt",qualitative,1,0.0,0.0,
+bh_enterprise.qc_question_3_3,bh_enterprise.qc_test_3,Khối lượng mẫu trong dung sai ±3%,qualitative,2,0.0,0.0,
+bh_enterprise.qc_question_3_4,bh_enterprise.qc_test_3,"Nhãn đủ ngày sản xuất, hạn dùng, số lô",qualitative,3,0.0,0.0,
+bh_enterprise.qc_question_cold_1,bh_enterprise.qc_test_cold,Nhiệt độ thành phẩm lạnh (°C),quantitative,0,0.0,5.0,bh_enterprise.uom_celsius
+bh_enterprise.qc_question_cold_2,bh_enterprise.qc_test_cold,"Bao bì, cảm quan đạt",qualitative,1,0.0,0.0,
+bh_enterprise.qc_question_cold_3,bh_enterprise.qc_test_cold,Khối lượng và nhãn lô đúng quy cách,qualitative,2,0.0,0.0,
+bh_enterprise.qc_question_frozen_1,bh_enterprise.qc_test_frozen,Nhiệt độ tâm ghi nhận sau nướng (°C),quantitative,0,92.0,99.0,bh_enterprise.uom_celsius
+bh_enterprise.qc_question_frozen_2,bh_enterprise.qc_test_frozen,Nhiệt độ tâm ghi nhận sau cấp đông (°C),quantitative,1,-25.0,-18.0,bh_enterprise.uom_celsius
+bh_enterprise.qc_question_frozen_3,bh_enterprise.qc_test_frozen,"Bao bì, cảm quan đạt",qualitative,2,0.0,0.0,
+bh_enterprise.qc_question_frozen_4,bh_enterprise.qc_test_frozen,Khối lượng và nhãn lô đúng quy cách,qualitative,3,0.0,0.0,

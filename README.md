@@ -1,5 +1,10 @@
 <div align="center">
 
+## Master data mở rộng — 06/12/2026
+
+Bộ danh mục đã được nhập vào `baohan`: 91 mã nghiệp vụ, 60 khách, 20 NCC, 80 người liên hệ, 11 nhân sự, 30 BoM R2 đang dùng (30 bản cũ lưu trữ) và 89 quy tắc bổ sung. Bộ import có 27 CSV và workbook 27 sheet, tổng 1.433 dòng, dùng External ID để cập nhật không trùng. Xem [hướng dẫn và phạm vi dữ liệu](data/README.md), [workbook](data/master_data_bao_han.xlsx) và [manifest](data/master_data_manifest.json). Lịch sử giao dịch hiện có được giữ nguyên. Báo cáo vẫn chờ duyệt.
+
+
 # 🥐 Bảo Hân ERP
 
 ### Triển khai Odoo 19 cho xưởng sản xuất bánh
@@ -54,10 +59,10 @@ Kiểm soát chất lượng nằm trong QT2 (nhận hàng) và QT3 (thành ph�
 
 ## Điểm khác biệt
 
-- **Chặn công nợ tự động** (Automation Rule BH2a/BH2b): khách có hóa đơn quá hạn không xác nhận được đơn mới cho tới khi giám đốc gắn nhãn duyệt.
+- **Chặn công nợ tự động** (Automation Rule BH2a/BH2b): khách có hóa đơn quá hạn không xác nhận được đơn mới cho tới khi người có thẩm quyền bấm "Duyệt công nợ".
 - **Sản xuất cho quản đốc:** quản đốc lập lệnh từ màn hình Bổ sung hàng, ghi sản lượng thực tế và lô theo ngày; QC tạo phiếu kiểm tự động (BH5).
-- **Module `bh_near_expiry`** (tự viết, 3 test): chính sách cận hạn nhiều mức theo % hạn dùng còn lại cho từng nhóm hàng, giao việc giảm giá / thu hồi / hủy, tìm lô đang nằm ở điểm bán của khách, cảnh báo Telegram, báo cáo tổn thất.
-- **Module `bh_api`** (tự viết, 12 test): REST API cho app đặt hàng của khách sỉ (token băm SHA-256, phạm vi quyền, giới hạn tần suất, nhật ký) và webhook nhận biến động số dư kiểu SePay, tự khớp số hóa đơn và ghi nhận thanh toán.
+- **Module `bh_near_expiry`** (tự viết, 4 test): chính sách cận hạn nhiều mức theo % hạn dùng còn lại cho từng nhóm hàng, giao việc giảm giá / thu hồi / hủy, tìm lô đang nằm ở điểm bán của khách, cảnh báo Telegram, báo cáo tổn thất.
+- **Module `bh_api`** (tự viết, 15 test): REST API cho app đặt hàng của khách sỉ (token băm SHA-256, phạm vi quyền, giới hạn tần suất, nhật ký) và webhook nhận biến động số dư kiểu SePay, tự khớp số hóa đơn và ghi nhận thanh toán.
 - **Theme `theme_custom_website`**: website bán sỉ và gia công OEM, kiểm tra trên desktop và mobile.
 
 ## Công nghệ sử dụng
@@ -101,6 +106,7 @@ IS336_Odoo/
 │   ├── addons/
 │   │   ├── bh_near_expiry/          # Module quản lý hàng cận hạn
 │   │   ├── bh_api/                  # REST API đối tác + webhook ngân hàng
+│   │   ├── bh_process_control/     # QC, duyệt công nợ, đối chiếu mua và hạn dùng
 │   │   └── theme_custom_website/    # Theme website Bảo Hân Bakery
 │   └── oca/                         # Submodule OCA 19.0
 ├── scripts/
@@ -156,7 +162,7 @@ docker compose up -d db
 bash ../scripts/rebuild_all.sh
 ```
 
-Script xóa DB `baohan` nếu có, rồi: cài 19 module → áp theme → dữ liệu nền → quy tắc tự động → tuần go-live → bật Odoo. Khoảng 5 phút (lần đầu tải image khoảng 1 GB).
+Script xóa DB `baohan` nếu có, rồi: cài 20 module → áp theme → dữ liệu nền → quy tắc tự động → tuần go-live → bật Odoo. Khoảng 5 phút (lần đầu tải image khoảng 1 GB).
 
 ### 4. Đăng nhập
 
@@ -228,12 +234,16 @@ python tools/bpmn_gen.py               # sinh lại 6 BPMN (tổng quan + 5 quy 
 
 | STT | MSSV | Họ và tên | Vai trò chính | GitHub |
 |:---:|---|---|---|---|
-| 1 | 24521769 | **Lê Thị Thanh Tiền** | QT1 Bán hàng, REST `bh_api`, kiểm luồng app đặt hàng, dữ liệu demo, BPMN, gom tài liệu (33%) | [tienlelttt](https://github.com/tienlelttt) |
-| 2 | 24521817 | Đoàn Thị Thùy Trang | QT2 Mua hàng, QT5 Công nợ, XML-RPC, Automation QC, Google Sheets, website, hoàn thiện báo cáo (33%) | [ThorBietBay001](https://github.com/ThorBietBay001) |
-| 3 | 24520442 | **Phạm Tuấn Hải** | Trưởng nhóm: QT3 Sản xuất, QT4 Kho, JSON-2, `bh_near_expiry`, Telegram (34%) | [haiphamt](https://github.com/haiphamt) |
+| 1 | 24521769 | **Lê Thị Thanh Tiền** | QT1; đồng thiết kế BPMN QT1–QT5; REST `bh_api`, JSON-2, `bh_near_expiry`, dữ liệu và Telegram theo lịch sử repo; eCommerce website; dựng Word; 29 lượt tham gia | [tienlelttt](https://github.com/tienlelttt) |
+| 2 | 24521817 | Đoàn Thị Thùy Trang | QT2/QT5; đồng thiết kế và chuẩn hóa BPMN QT1–QT5; XML-RPC; website theo tính năng, Automation QC, Google Sheets; theo dõi hạn và rà báo cáo; 25 lượt tham gia | [ThorBietBay001](https://github.com/ThorBietBay001) |
+| 3 | 24520442 | **Phạm Tuấn Hải** | Đầu mối QT3 Sản xuất/QT4 Kho; rà nghiệp vụ BPMN, cập nhật cấu hình Chương 4 và bút toán sản xuất-kho; video QT3; review chéo; 15 lượt tham gia | [haiphamt](https://github.com/haiphamt) |
 
-Chi tiết phân công ở chương 9 báo cáo; cơ sở chia vai trò ở mục 6.2 [`RA_SOAT_QUY_TRINH.md`](RA_SOAT_QUY_TRINH.md).
+Chi tiết trạng thái và số lượt tham gia 29/25/15 được tổng hợp trong Google Sheet phân công; cơ sở chia vai trò ở mục 6.2 [`RA_SOAT_QUY_TRINH.md`](RA_SOAT_QUY_TRINH.md).
 
 ## Giấy phép
 
 Module tự viết phát hành theo **LGPL-3** (như khai báo trong `__manifest__.py`). Module OCA giữ giấy phép gốc của từng repository. Nguồn ảnh website: [`CREDITS.md`](odoo_local/addons/theme_custom_website/static/src/img/CREDITS.md).
+
+### Kiểm soát điểm nối quy trình
+
+Module `bh_process_control` bổ sung khóa tại các điểm bàn giao; xem `odoo_local/addons/bh_process_control/README.md`. Nội dung sửa báo cáo đang chờ người dùng duyệt; chưa áp dụng vào Word hoặc baocao/*.md. Ảnh chứng từ tháng 11 là snapshot lịch sử; kết quả test bổ sung được ghi riêng trong PROGRESS.md.

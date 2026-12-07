@@ -37,7 +37,7 @@ Nhịp tháng: kiểm kê toàn bộ; gửi sao kê công nợ cho khách trả 
 |---|---|---|
 | Mỗi đơn bán bánh tươi sinh một lệnh sản xuất (MTO) | Gom nhu cầu ngày mai thành 1 lệnh / sản phẩm / ca qua màn hình Bổ sung hàng; MTO chỉ dùng cho đơn OEM | Hàng chục quán đặt cùng loại bánh mì; xưởng nướng theo mẻ cho cả ngày, không nướng riêng cho từng khách. OEM khác bao bì, công thức nên phải làm riêng |
 | Thợ bấm Bắt đầu / Kết thúc từng công đoạn | Công đoạn chỉ dùng để tính công suất lò và chi phí theo thời gian định mức; tổ trưởng ghi sản lượng cuối ca | Thợ tay dính bột, làm nhiều mẻ xen kẽ; bấm giờ từng bước là không ai làm và số liệu sẽ sai |
-| Giám đốc duyệt mọi báo giá trên 10 triệu | Chặn xác nhận đơn khi khách có nợ quá hạn hoặc vượt hạn mức; giám đốc gắn nhãn "Đã duyệt công nợ" để mở. Báo giá chỉ dùng cho khách mới và OEM | Đơn lặp lại hằng ngày của bếp ăn dễ vượt 10 triệu nhưng không có rủi ro mới. Rủi ro thật là khách nợ lâu vẫn được giao hàng |
+| Giám đốc duyệt mọi báo giá trên 10 triệu | Chặn xác nhận đơn khi khách có nợ quá hạn hoặc vượt hạn mức; người có thẩm quyền ghi lý do và bấm "Duyệt công nợ" để mở. Báo giá chỉ dùng cho khách mới và OEM | Đơn lặp lại hằng ngày của bếp ăn dễ vượt 10 triệu nhưng không có rủi ro mới. Rủi ro thật là khách nợ lâu vẫn được giao hàng |
 | Nhận hàng 2 bước: khu chờ → kiểm → nhập kho | Nhận 1 bước, kiểm ngay tại cửa trước khi xác nhận phiếu; hàng không đạt trả lại tài xế NCC ngay | Hàng mát không thể nằm khu chờ; xưởng 500 m² không có khu chờ riêng; thực tế kiểm khi xe còn ở cửa |
 | Phiếu QC tạo sau khi nhận xong | Phiếu QC tạo khi phiếu nhập ở trạng thái Sẵn sàng (xe đến) | Phải kiểm trước khi nhận thì mới từ chối được |
 | QC sản xuất có máy dò kim loại | Kiểm mẫu mỗi lô: cảm quan, khối lượng, nhãn ngày, nhiệt độ lõi (que đo) | Xưởng nhỏ thường không có máy dò kim loại; que đo nhiệt và cân mẫu là đủ khả thi |
@@ -67,7 +67,7 @@ Nhịp tháng: kiểm kê toàn bộ; gửi sao kê công nợ cho khách trả 
 |---|---|---|---|---|
 | 1 | Kinh doanh | Khách mới / OEM: gửi báo giá theo bảng giá hoặc giá thương lượng | Báo giá; giảm giá vượt mức cho phép → giám đốc duyệt | Báo giá Word |
 | 2 | Kinh doanh / khách | Nhận đơn ngày mai (Zalo, điện thoại); khách lớn tự đặt trên cổng hoặc qua API | Đơn bán, ngày giao = ngày mai; đơn cố định: nhân bản đơn tuần trước | Sổ ghi đơn |
-| 3 | Hệ thống | Khách có hóa đơn quá hạn hoặc vượt hạn mức → không cho xác nhận, giao việc giám đốc | Automation chặn xác nhận; giám đốc gắn nhãn "Đã duyệt công nợ" | Giám đốc nhớ trong đầu |
+| 3 | Hệ thống | Khách có hóa đơn quá hạn hoặc vượt hạn mức → không cho xác nhận, giao việc giám đốc | Automation chặn xác nhận; giám đốc ghi lý do và bấm "Duyệt công nợ" | Giám đốc nhớ trong đầu |
 | 4 | Kinh doanh | Xác nhận đơn trước 16:00 | Đơn bán xác nhận → nhu cầu cho kế hoạch sản xuất | |
 | 5 | Thủ kho | 05:00 soạn hàng theo tuyến (đợt) | Đợt soạn hàng theo tuyến; lô giữ theo FEFO | Danh sách soạn viết tay |
 | 6 | Tài xế | Giao, khách ký phiếu giao; nhận hàng thu hồi | In phiếu giao có lô, hạn dùng | Phiếu giao viết tay |
@@ -266,7 +266,7 @@ Nhịp tháng: kiểm kê toàn bộ; gửi sao kê công nợ cho khách trả 
 | 4 | Sửa định mức BoM theo khối lượng thực tế | Giá thành đúng |
 | 5 | Cài stock_picking_batch; đợt soạn hàng theo tuyến | Giao theo tuyến |
 | 6 | Chính sách hóa đơn theo số đã giao; tạo hóa đơn hàng loạt | Hóa đơn đúng thực giao |
-| 7 | Sửa BH2: chặn xác nhận đơn khi khách nợ quá hạn / vượt hạn mức, mở bằng nhãn "Đã duyệt công nợ" | Kiểm soát rủi ro tiền thật |
+| 7 | Sửa BH2: chặn xác nhận đơn khi khách nợ quá hạn / vượt hạn mức, mở bằng phê duyệt "Đã duyệt công nợ" | Kiểm soát rủi ro tiền thật |
 | 8 | BH5: tạo phiếu QC khi lệnh sản xuất được xác nhận | QC lấy mẫu mỗi lô |
 | 9 | Quy tắc cận hạn theo nhóm (bảng 3.4) | Bánh tươi khác bánh khô |
 | 10 | Cài purchase_requisition; thỏa thuận giá theo quý với NCC chính; duyệt đơn mua trên 20 triệu | Mua theo giá hợp đồng |
@@ -297,19 +297,27 @@ Kết luận:
 - **Sản xuất quan trọng nhất về mặt chấm điểm**: môn yêu cầu doanh nghiệp sản xuất, nên phần này phải được làm chắc và người phụ trách phải thuyết trình tốt nhất.
 - **Kế toán khó về kiến thức** nhưng ít thao tác; nên tách: phải thu đi cùng Bán hàng, phải trả đi cùng Mua hàng, vì người làm quy trình hiểu rõ chứng từ của quy trình đó.
 
-### 6.2. Phân công (cân theo điểm, mỗi người chính 1 quy trình không trùng)
+### 6.2. Phân công đã chốt
 
-| Vai trò | Quy trình chính (quay video) | Phần phụ | Tổng điểm | Hợp với người |
-|---|---|---|---|---|
-| A | QT1 Bán hàng (27) | QT5 phần phải thu, đối soát ngân hàng (≈12); Module API; Website | ≈ 39 | Giao tiếp tốt, chịu được nhiều tình huống, đọc được code API |
-| B | QT3 Sản xuất (25) | QT4 phần cận hạn (module bh_near_expiry) (≈11) | ≈ 36 | Tư duy hệ thống, tỉ mỉ với số liệu định mức, thuyết trình chắc vì đây là phần thầy hỏi nhiều |
-| C | QT2 Mua hàng (20) | QT4 phần vị trí, kiểm kê (≈11); QT5 phần phải trả, giá vốn, báo cáo tài chính (≈11); Automation Rules | ≈ 42 | Cẩn thận, có nền kế toán hoặc chịu học bút toán |
-
-Ghi chú:
-- C có tổng điểm cao nhất nhưng các phần phụ đều là thao tác ngắn, lặp lại (kiểm kê, thanh toán NCC, chạy báo cáo); A và B có phần phụ cần đọc code.
-- Nhóm chốt lại (19/11, sửa lần 2), khác đề xuất A/B/C ở trên: Phạm Tuấn Hải (trưởng nhóm) – QT3 Sản xuất + QT4 Kho (cùng dữ liệu kho), JSON-2, bh_near_expiry, Telegram; Lê Thị Thanh Tiền – QT1 Bán hàng, bh_api (REST), luồng app đặt hàng, dữ liệu demo chung, BPMN, gom tài liệu; Đoàn Thị Thùy Trang – QT2 Mua hàng + QT5 Công nợ, XML-RPC, Automation QC, Google Sheets, website, hoàn thiện báo cáo. Đóng góp Hải 34%, Tiền 33%, Trang 33%. Chi tiết: chương 9 báo cáo.
-- Phần làm chung: Chương 1–2, mô hình triển khai, bảo mật, kết luận, slide; mỗi người một API khác nhau (A: Module API bh_api; B: JSON-2 API đọc lệnh sản xuất, lô; C: XML-RPC tạo đơn mua).
+- **Lê Thị Thanh Tiền:** QT1; đồng thiết kế BPMN QT1–QT5; REST `bh_api`, JSON-2, module `bh_near_expiry`, dữ liệu nền và tích hợp Telegram theo lịch sử repo; phụ trách luồng cửa hàng/eCommerce của website và dựng file Word.
+- **Đoàn Thị Thùy Trang:** QT2/QT5; đồng thiết kế và chuẩn hóa BPMN QT1–QT5; XML-RPC; website theo phần tính năng; Automation QC, Google Sheets; theo dõi hạn nộp và rà nội dung báo cáo.
+- **Phạm Tuấn Hải:** đầu mối nghiệp vụ QT3 Sản xuất/QT4 Kho; rà nghiệp vụ BPMN; cập nhật cấu hình Chương 4 và bút toán sản xuất-kho; quay video QT3; review chéo. Không gán mã/API/module cho Hải khi lịch sử repo không ghi nhận Hải là tác giả.
+- Cài đặt và cấu hình môi trường Odoo dùng chung, chốt phạm vi, dữ liệu demo liên quy trình và review chéo toàn đồ án có đủ người cùng tham gia theo cột Phụ trách trong sheet.
+- BPMN QT1–QT5 và sơ đồ tổng quan do Tiền, Trang cùng thiết kế và rà liên kết; Trang điều phối QT2/QT5 và chuẩn hóa tổng quan, Tiền phụ trách nội dung QT1, Hải rà nghiệp vụ QT3/QT4.
+- Website chia theo tính năng: Tiền làm luồng cửa hàng/eCommerce, Trang làm trang chủ, giới thiệu, liên hệ/OEM và kiểm tra hiển thị thiết bị.
+- Số lượt tham gia hiện tính từ 56 đầu việc trong sheet: Tiền 29, Trang 25, Hải 15. Đây là số lượt task, không phải tỷ lệ đóng góp; mức độ hoàn thành của mỗi thành viên là 100%.
 
 ## 7. Giả định cần kiểm chứng khi phỏng vấn
 
 Bổ sung vào Phụ lục A (câu 23–32): giờ chốt đơn; tỷ lệ đơn cố định; số tuyến xe và điểm giao; chính sách thu hồi bánh ế; tỷ lệ khách trả tiền mặt; ca sản xuất và người ghi sổ sản xuất; dung lượng cối trộn và lò; có máy dò kim loại không; phần mềm kế toán và hóa đơn điện tử đang dùng; hợp đồng giá với NCC.
+
+## Cập nhật kiểm soát liên quy trình — 06/12/2026
+
+- Cài bh_process_control cùng các module hiện có; rebuild_all.sh đã thêm module. Database cũ phải sao lưu rồi nâng cấp bh_api, bh_near_expiry và cài bh_process_control, không chạy script rebuild xóa DB chỉ để nâng cấp.
+- Chạy seed/automation khi dựng mới. Khi nâng cấp dữ liệu cũ, chỉ cập nhật các cấu hình liên quan; không tự cấp lại bằng chứng phê duyệt hoặc QC cho chứng từ lịch sử. Đơn đang chờ phải được duyệt bằng nút mới; nhãn cũ không mở chặn.
+- BH1 chuẩn bị QC khi phiếu nhập sẵn sàng, không phát hiện được việc xe đến. QC chọn phiếu/lệnh và lô, nhập lượng đạt/loại, phạm vi lỗi, căn cứ xử lý rồi xác nhận. Thủ kho chỉ nhận số được chấp thuận. Lô thành phẩm không đạt không được hoàn tất.
+- Cần đặt NVL trước ngày cần theo lead time; sau hàng về đạt phải kiểm lại mới sản xuất. Theo dõi công suất lò, giờ làm nguội/đóng gói và giờ xe xuất phát.
+- Giao một bước vẫn phải có phiếu xe nhận, giao thực tế và mang về. Hàng đã đi xe không được hủy trắng rồi coi là tồn bán được; kiểm lại chất lượng/lô và ghi nhận bàn giao.
+- Đối chiếu PO – nhập đạt – hóa đơn trước ghi sổ; phiếu trả kho và giấy báo có là hai chứng từ liên kết riêng. Thanh toán NCC theo hạn, không chặn sản xuất.
+- Không vượt hộp thoại lô hết hạn để chạy demo. Tuần dựng mới mặc định lấy thứ Bảy kế tiếp; có thể đặt BH_DEMO_START_DATE (YYYY-MM-DD, thứ Bảy) cho môi trường mô phỏng phù hợp. Ảnh/thống kê tháng 11 là snapshot, không phải số liệu mới sau mỗi lần dựng.
+- Đề xuất bổ sung điều kiện bàn giao, trách nhiệm, bài toán tối ưu và ngoại lệ xuyên suốt vào báo cáo đang chờ duyệt; chưa sửa báo cáo.

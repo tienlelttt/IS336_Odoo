@@ -1,0 +1,23 @@
+﻿id,test_line/id,name,ok
+bh_enterprise.qc_answer_1_2_1,bh_enterprise.qc_question_1_2,Đạt,True
+bh_enterprise.qc_answer_1_2_2,bh_enterprise.qc_question_1_2,Không đạt,False
+bh_enterprise.qc_answer_1_3_1,bh_enterprise.qc_question_1_3,Đạt,True
+bh_enterprise.qc_answer_1_3_2,bh_enterprise.qc_question_1_3,Không đạt,False
+bh_enterprise.qc_answer_2_1_1,bh_enterprise.qc_question_2_1,Đạt,True
+bh_enterprise.qc_answer_2_1_2,bh_enterprise.qc_question_2_1,Không đạt,False
+bh_enterprise.qc_answer_2_2_1,bh_enterprise.qc_question_2_2,Đạt,True
+bh_enterprise.qc_answer_2_2_2,bh_enterprise.qc_question_2_2,Không đạt,False
+bh_enterprise.qc_answer_3_2_1,bh_enterprise.qc_question_3_2,Đạt,True
+bh_enterprise.qc_answer_3_2_2,bh_enterprise.qc_question_3_2,Không đạt,False
+bh_enterprise.qc_answer_3_3_1,bh_enterprise.qc_question_3_3,Đạt,True
+bh_enterprise.qc_answer_3_3_2,bh_enterprise.qc_question_3_3,Không đạt,False
+bh_enterprise.qc_answer_3_4_1,bh_enterprise.qc_question_3_4,Đạt,True
+bh_enterprise.qc_answer_3_4_2,bh_enterprise.qc_question_3_4,Không đạt,False
+bh_enterprise.qc_answer_cold_2_1,bh_enterprise.qc_question_cold_2,Đạt,True
+bh_enterprise.qc_answer_cold_2_2,bh_enterprise.qc_question_cold_2,Không đạt,False
+bh_enterprise.qc_answer_cold_3_1,bh_enterprise.qc_question_cold_3,Đạt,True
+bh_enterprise.qc_answer_cold_3_2,bh_enterprise.qc_question_cold_3,Không đạt,False
+bh_enterprise.qc_answer_frozen_3_1,bh_enterprise.qc_question_frozen_3,Đạt,True
+bh_enterprise.qc_answer_frozen_3_2,bh_enterprise.qc_question_frozen_3,Không đạt,False
+bh_enterprise.qc_answer_frozen_4_1,bh_enterprise.qc_question_frozen_4,Đạt,True
+bh_enterprise.qc_answer_frozen_4_2,bh_enterprise.qc_question_frozen_4,Không đạt,False

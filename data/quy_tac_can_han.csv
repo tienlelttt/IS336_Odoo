@@ -1,0 +1,8 @@
+﻿id,name,categ_id/id,stage,max_remaining_pct,discount_pct,note
+bh_enterprise.expiry_rule_1,Chung - Theo dõi (còn ≤ 50%),,watch,50.0,0.0,"Ưu tiên xuất lô này trước (FEFO), báo kinh doanh chào hàng."
+bh_enterprise.expiry_rule_2,Chung - Giảm giá (còn ≤ 30%),,markdown,30.0,20.0,"Áp bảng giá xả hàng, chào bếp ăn và trường học tiêu thụ nhanh."
+bh_enterprise.expiry_rule_3,"Chung - Thu hồi, cách ly (còn ≤ 15%)",,recall,15.0,0.0,Ngừng bán. Chuyển lô vào khu cách ly. Lập lịch thu hồi tại các điểm bán đang giữ lô.
+bh_enterprise.expiry_rule_4,Bánh mì tươi - recall (còn ≤ 40%),bh_enterprise.category_2,recall,40.0,0.0,"Bánh mì còn ≤ 2 ngày: thu hồi ở chuyến giao sau, không bán tiếp."
+bh_enterprise.expiry_rule_5,Bánh lạnh - recall (còn ≤ 34%),bh_enterprise.category_4,recall,34.0,0.0,"Bánh lạnh còn ≤ 1 ngày: thu hồi, cách ly."
+bh_enterprise.expiry_rule_6,NVL mát - watch (còn ≤ 50%),bh_enterprise.category_9,watch,50.0,0.0,Ưu tiên cấp lô này cho sản xuất trước.
+bh_enterprise.expiry_rule_7,NVL mát - recall (còn ≤ 15%),bh_enterprise.category_9,recall,15.0,0.0,"Không dùng cho sản xuất, chuyển Khu cách ly, báo NCC."

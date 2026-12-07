@@ -1,61 +1,45 @@
-"""Xuất master data ra file Excel/CSV đúng định dạng import của Odoo 19 (cột = tên kỹ thuật của trường).
-Chạy: python scripts/export_import_files.py  → ghi vào thư mục data/
+"""Xuất CSV import từ snapshot master data đã kiểm chứng trên Odoo.
+
+python scripts/export_import_files.py --input <JSON từ export_enterprise_master.py>
+Workbook dùng cùng payload, xuất bằng export_master_workbook.mjs.
 """
+import argparse
 import csv
-import sys
+import hashlib
+import json
 from pathlib import Path
 
-from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill
-
-sys.path.insert(0, str(Path(__file__).parent))
-from seed_data import CUSTOMERS, FINISHED, RAW, ROUTES, VENDOR_LEAD_DAYS, VENDORS  # noqa: E402
-
-OUT = Path(__file__).resolve().parents[1] / "data"
-OUT.mkdir(exist_ok=True)
-UOM = {"kg": "kg", "L": "L", "Đơn vị": "Đơn vị"}
-vendor_name = dict(VENDORS)
-
-sheets = {
-    "san_pham_thanh_pham": (
-        ["default_code", "name", "categ_id", "is_storable", "list_price", "tracking", "use_expiration_date",
-         "expiration_time", "sale_ok", "purchase_ok"],
-        [[c, n, f"Thành phẩm / {cat}", True, price, "lot", True, days, True, False]
-         for c, n, cat, price, days, _web in FINISHED]),
-    "nguyen_vat_lieu": (
-        ["default_code", "name", "categ_id", "is_storable", "uom_id", "standard_price", "tracking",
-         "use_expiration_date", "expiration_time", "sale_ok", "purchase_ok",
-         "seller_ids/partner_id", "seller_ids/price", "seller_ids/delay"],
-        [[c, n, (f"Nguyên vật liệu / {cat}" if cat.startswith("NVL") else cat), True, UOM[u], cost,
-          "lot" if days else "none", bool(days), days, False, True, vendor_name[v], cost, VENDOR_LEAD_DAYS[v]]
-         for c, n, cat, u, cost, days, v, _mn, _mx in RAW]),
-    "khach_hang": (
-        ["ref", "name", "is_company", "city", "property_product_pricelist", "property_payment_term_id",
-         "use_partner_credit_limit", "credit_limit", "category_id"],
-        [[c, n, True, "TP. Hồ Chí Minh", pl, "30 ngày" if t == "30" else "Thanh toán ngay", bool(lim), lim,
-          ROUTES[r] + (",Trả tiền mặt cho tài xế" if cod else "")]
-         for c, n, pl, t, lim, r, cod in CUSTOMERS]),
-    "nha_cung_cap": (
-        ["ref", "name", "is_company", "supplier_rank"],
-        [[c, n, True, 1] for c, n in VENDORS]),
-}
-
-wb = Workbook()
-wb.remove(wb.active)
-head_font = Font(bold=True, color="FFFFFF")
-head_fill = PatternFill("solid", fgColor="A84B16")
-for name, (cols, rows) in sheets.items():
-    ws = wb.create_sheet(name[:31])
-    ws.append(cols)
-    for cell in ws[1]:
-        cell.font, cell.fill = head_font, head_fill
-    for r in rows:
-        ws.append(r)
-    for col in ws.columns:
-        ws.column_dimensions[col[0].column_letter].width = max(12, min(45, max(len(str(c.value)) for c in col) + 2))
-    with open(OUT / f"{name}.csv", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f)
-        w.writerow(cols)
-        w.writerows(rows)
-wb.save(OUT / "master_data_bao_han.xlsx")
-print("Đã ghi:", ", ".join(sorted(p.name for p in OUT.iterdir())))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--input", type=Path)
+parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "data")
+args = parser.parse_args()
+out = args.output.resolve()
+source = args.input or out / "master_data_bao_han.json"
+payload = json.loads(source.read_text(encoding="utf-8-sig"))
+assert payload["version"] in ("enterprise_20261206_v1","enterprise_20261206_v2")
+out.mkdir(parents=True, exist_ok=True)
+ids = {row[0] for table in payload["tables"] for row in table["rows"]}
+external_prerequisites = set()
+for table in payload["tables"]:
+    assert len({row[0] for row in table["rows"]}) == len(table["rows"]), table["name"]
+    for row in table["rows"]:
+        assert len(row) == len(table["fields"])
+        for field, value in zip(table["fields"], row):
+            if field.endswith("/id") and value:
+                for key in value.split(","):
+                    if key not in ids:
+                        external_prerequisites.add(key)
+                        assert not key.startswith("bh_enterprise."), (table["name"], field, key)
+    path = out / (table["name"] + ".csv")
+    with path.open("w", newline="", encoding="utf-8-sig") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(table["fields"])
+        writer.writerows(table["rows"])
+(out / "master_data_bao_han.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+manifest = {"version": payload["version"], "database": payload["database"],
+            "external_prerequisites": sorted(external_prerequisites), "tables": [
+                {"file": t["name"]+".csv", "model":t["model"], "rows":len(t["rows"]),
+                 "sha256":hashlib.sha256((out/(t["name"]+".csv")).read_bytes()).hexdigest()} for t in payload["tables"]]}
+(out / "master_data_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+print(json.dumps({"tables":len(payload["tables"]),"rows":sum(len(t["rows"]) for t in payload["tables"]),
+                  "external_prerequisites": sorted(external_prerequisites)},ensure_ascii=True))

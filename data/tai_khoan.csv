@@ -1,0 +1,9 @@
+﻿id,login,name,partner_id/id
+bh_enterprise.user_giamdoc,giamdoc@baohan.local,Nguyễn Tuấn Vũ,bh_enterprise.staff_giamdoc
+bh_enterprise.user_ketoan,ketoan@baohan.local,Nguyễn Thị Thùy Trâm,bh_enterprise.staff_ketoan
+bh_enterprise.user_kinhdoanh1,kinhdoanh1@baohan.local,Nguyễn Trần Thủy Tiên,bh_enterprise.staff_kinhdoanh1
+bh_enterprise.user_kinhdoanh2,kinhdoanh2@baohan.local,Lê Thị Thanh Tiền,bh_enterprise.staff_kinhdoanh2
+bh_enterprise.user_muahang,muahang@baohan.local,Đoàn Thị Thùy Trang,bh_enterprise.staff_muahang
+bh_enterprise.user_qc,qc@baohan.local,Bùi Phan Giáng Trân,bh_enterprise.staff_qc
+bh_enterprise.user_quandoc,quandoc@baohan.local,Nguyễn Tuấn Hải,bh_enterprise.staff_quandoc
+bh_enterprise.user_thukho,thukho@baohan.local,Nguyễn Minh Tiến,bh_enterprise.staff_thukho

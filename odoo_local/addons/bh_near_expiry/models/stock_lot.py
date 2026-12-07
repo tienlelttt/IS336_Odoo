@@ -18,15 +18,15 @@ class StockLot(models.Model):
     bh_remaining_pct = fields.Float("% hạn dùng còn lại", digits=(5, 1))
     bh_days_left = fields.Integer("Số ngày còn lại")
     bh_stock_value = fields.Float("Giá trị tồn (giá vốn)", compute="_compute_bh_stock_value")
-    bh_customer_qty = fields.Float("SL đang ở điểm bán", compute="_compute_bh_customer_qty",
-                                   help="Đã giao cho khách mà chưa trả lại.")
+    bh_customer_qty = fields.Float("SL đã giao chưa trả (cần xác minh)", compute="_compute_bh_customer_qty",
+                                   help="Đã giao trừ đã trả; chưa trừ lượng khách đã bán hoặc sử dụng. Không phải tồn thực tế tại điểm bán.")
 
     def _compute_bh_stock_value(self):
         for lot in self:
             lot.bh_stock_value = lot.product_qty * lot.product_id.standard_price
 
     def _bh_qty_by_customer(self):
-        """{partner: số lượng của lô đang nằm ở khách} = đã giao - đã trả về."""
+        """Ước lượng cần xác minh với khách = đã giao - đã trả; không có dữ liệu bán lẻ."""
         self.ensure_one()
         result = defaultdict(float)
         lines = self.env["stock.move.line"].sudo().search([("lot_id", "=", self.id), ("state", "=", "done")])

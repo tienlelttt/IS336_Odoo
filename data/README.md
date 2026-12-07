@@ -1,29 +1,60 @@
-# Dữ liệu nền (master data) – Bảo Hân
+# Bộ master data vận hành Bảo Hân
 
-Nguồn gốc duy nhất: `scripts/seed_data.py`. Thông tin công ty là thông tin công khai; nhân sự, khách hàng (KH mẫu), nhà cung cấp (NCC mẫu), giá, định mức là **giả định** phục vụ học tập.
+Phiên bản `enterprise_20261206_v2`, ngày 06/12/2026, dùng cho Odoo 19 Community và database `baohan`.
 
-## File trong thư mục này (dùng cho tiêu chí Import/Export)
+## Quy mô đã đối chiếu
 
-| File | Model Odoo | Nội dung |
-|---|---|---|
-| master_data_bao_han.xlsx | nhiều sheet | Gộp 4 file CSV dưới, mỗi sheet một loại |
-| san_pham_thanh_pham.csv | product.template | 12 thành phẩm, theo lô, có hạn dùng |
-| nguyen_vat_lieu.csv | product.template | 23 nguyên vật liệu và bao bì, kèm nhà cung cấp, giá mua, thời gian giao |
-| khach_hang.csv | res.partner | 8 khách mẫu, bảng giá, điều khoản thanh toán, hạn mức nợ, tuyến giao, nhãn trả tiền mặt |
-| nha_cung_cap.csv | res.partner | 6 nhà cung cấp mẫu |
+| Nhóm | Số lượng | Chi tiết |
+|---|---:|---|
+| Thành phẩm | 30 | FG01–FG30, quy cách số bánh/gói, khối lượng tịnh/cả bì, thể tích, lô/hạn dùng |
+| Nguyên liệu | 45 | RM01–RM45, gồm nước sản xuất, gelatin, mascarpone, bánh sâm panh, bột lúa mạch đen |
+| Bao bì | 15 | PK01–PK15, định lượng theo đơn vị bán |
+| Phụ phẩm | 1 | BP01, theo kg |
+| Khách hàng / nhà cung cấp | 60 / 20 | Điều khoản, bảng giá, tuyến giao và hạn mức |
+| Người liên hệ B2B | 80 | Gắn đúng công ty cha; công ty và người liên hệ có điện thoại/email/địa chỉ |
+| Nhân sự | 11 | 8 tài khoản nghiệp vụ có sẵn + 3 liên hệ Danh bạ |
+| BoM đang dùng | 30 | Revision `2026-12-R2`: 324 thành phần, 118 công đoạn, 30 dòng phụ phẩm |
+| BoM lịch sử lưu trữ | 30 | 267 thành phần, 99 công đoạn, 24 dòng phụ phẩm; giữ liên kết chứng từ cũ |
+| Trung tâm sản xuất | 6 | Thêm WC06 phòng lạnh định hình |
+| Quy tắc bổ sung | 89 | 60 nguyên liệu/bao bì + 29 thành phẩm; OEM dùng MTO |
+| Giá nhà cung cấp trong gói | 60 | Database có thêm 9 dòng thuộc thỏa thuận mua cũ |
+| QC | 5 bộ | 16 câu hỏi, 22 đáp án; phân biệt sau nướng, lạnh và cấp đông |
+| Quy tắc cận hạn | 7 | Chung và theo nhóm sản phẩm |
 
-Cột là tên kỹ thuật của trường nên Odoo tự khớp. Đã chạy thử import (dry-run) cả 4 file trên DB `baohan`: không lỗi.
-Cách import trên giao diện: vào danh sách tương ứng > biểu tượng bánh răng > Nhập bản ghi > tải file > Kiểm tra > Nhập.
-Lưu ý: DB `baohan` đã có sẵn dữ liệu này, import lần nữa sẽ tạo bản trùng. Để demo import, xóa bớt vài dòng trong Odoo trước hoặc dùng DB mới.
+Tổng 91 mã hàng nghiệp vụ; cộng dịch vụ giao hàng hệ thống là 92 sản phẩm. Danh bạ có 176 bản ghi. Gói xuất giữ cả BoM đang dùng và BoM đã lưu trữ: 60 BoM, 591 thành phần, 217 công đoạn, 54 dòng phụ phẩm.
 
-## Nạp lại toàn bộ dữ liệu nền
+## Sửa ánh xạ và kiểm soát nghiệp vụ
 
-```bash
-cd odoo_local
-cat ../scripts/seed_data.py ../scripts/seed_odoo.py | MSYS_NO_PATHCONV=1 docker compose run --rm -T odoo -- shell -d baohan --no-http --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons,/mnt/oca/manufacture,/mnt/oca/account-financial-reporting,/mnt/oca/server-ux,/mnt/oca/reporting-engine,/mnt/oca/stock-logistics-barcode
-```
+- Khối lượng tịnh thành phẩm được tính từ số bánh/đơn vị bán × gram/bánh; trường tính toán không đưa vào CSV để ghi ngược. Nguyên liệu theo L/đơn vị có khối lượng thực phẩm quy đổi riêng, tách khối lượng bao bì.
+- Cả 30 BoM R2 được kiểm cân bằng nguyên liệu → thành phẩm + phụ phẩm + hao hụt trong giới hạn khai báo. Tất cả 45 nguyên liệu và 15 bao bì có tham gia công thức. Ngưỡng hao hụt và nhiệt độ là giả định dự án cần doanh nghiệp xác nhận khi triển khai.
+- Đơn vị nhiệt độ là °C độc lập. QC hàng lạnh và hàng cấp đông có bộ câu hỏi riêng; hàng cấp đông ghi cả nhiệt độ sau nướng và sau cấp đông.
+- Đường/muối/dầu không theo dõi lô vẫn bắt buộc QC theo phiếu nhập và sản phẩm; kiểm tổng số lượng trên các dòng nhận. Hàng theo lô phải có QC đúng lô. Không tự cấp chứng nhận QC cho lịch sử.
+- Lưu BoM cũ thay vì sửa công thức của chứng từ cũ. Lệnh sản xuất chưa hoàn tất còn trỏ BoM đã lưu trữ cần người phụ trách lập lại/chọn BoM R2 trước khi tiếp tục; hệ thống chặn hoàn tất bằng phiên bản đã lưu trữ.
+- Độ chính xác số lượng, khối lượng và thể tích là 6 chữ số thập phân. Odoo 19 tính `uom.rounding` từ độ chính xác chung `Product Unit`, không ghi đè trường tính toán theo từng đơn vị hoặc đưa vào CSV. Đơn vị cơ sở và thùng 20 cùng được phép dùng cho thành phẩm; kiểm quy đổi hai chiều 1 thùng = 20 đơn vị.
+- Xác nhận nhập hàng qua SMS và email tự động đang tắt trong môi trường local.
 
-Chạy lại nhiều lần không tạo trùng.
+## File bàn giao và import
+
+`master_data_bao_han.xlsx` có 27 sheet; `master_data_bao_han.json`, 27 CSV UTF-8 BOM và `master_data_manifest.json` cùng một nguồn, tổng **1.433 dòng dữ liệu** (không tính tiêu đề). Manifest ghi model, số dòng, hash và thứ tự phụ thuộc. Workbook giữ các sheet chính ở đầu cho việc tra cứu; thứ tự import phải theo manifest.
+
+Cột `id` là External ID ổn định `bh_enterprise.*`, không phải ID số nội bộ. Cột `.../id` tham chiếu External ID. Giữ nguyên các ID khi nhập lại để cập nhật đúng bản ghi. Một số quan hệ template dùng tên sản phẩm đã kiểm duy nhất trong database.
+
+Gói dành cho `baohan` hoặc bản sao đã bootstrap đúng addon/cấu hình; không phải bộ cài Odoo trắng. Cần `bh_process_control` 19.0.2.0.0 và các addon trong docker-compose, kế toán Việt Nam, kho, tuyến cung ứng và OCA QC. Các ID chuẩn cần có nằm trong manifest. Mật khẩu, token, tồn kho, công nợ và chứng từ không nằm trong gói master.
+
+Vào danh sách đúng model → Nhập bản ghi → chọn CSV → kiểm tra ánh xạ → Kiểm tra → Nhập. Danh mục kỹ thuật không có menu import dùng importer/Odoo shell. Không xóa dữ liệu trước khi import. File tài khoản chỉ cập nhật tên/liên hệ của 8 tài khoản đã có, không đổi mật khẩu/quyền.
+
+## Tái lập và kiểm chứng
+
+- `seed_data.py` mặc định core; `BH_MASTER_SCOPE=enterprise` nạp thêm `business_profiles.py`.
+- `seed_enterprise_master.py`: chạy trong Odoo shell với `BH_ENTERPRISE_DB` đúng đích, `__file__` trỏ script và các file nguồn cùng thư mục. Nạp có chọn lọc, commit một lần; chạy lại không tạo trùng.
+- `automation_rules.py`: đồng bộ BH1/BH5 theo QC nhập hàng, nướng/lạnh/cấp đông. Chạy sau master khi cập nhật môi trường đã có.
+- `export_enterprise_master.py` → JSON; `export_import_files.py --input <snapshot.json>` → CSV/manifest; `export_master_workbook.mjs` → Excel bằng Artifact Tool và so sánh mọi giá trị sau lưu.
+- `verify_enterprise_master.py`: 17 đối chiếu master và import lại toàn bộ 27 bảng không tăng bản ghi.
+- `verify_odoo_csv_templates.py`: kiểm từng cột qua schema, tự ánh xạ, xuất gốc và `base_import.import.execute_import(dryrun=True)` của Odoo; rollback.
+- `verify_business_workflows.py`: đủ 30 thành phẩm, mua từ 20 NCC → QC → nhập → sản xuất → giao → hóa đơn; thanh toán đủ/một phần, không âm kho; rollback toàn bộ chứng từ thử.
+- `audit_master_preservation.py`: hash 18 bảng giao dịch trước/sau; loại metadata ghi sửa, cache hạn dùng và nhãn tên đối tác hóa đơn, giữ đối chiếu số tiền/số lượng/khóa liên kết. Khi bật rõ `BH_MASTER_REFRESH_DERIVED=1`, bỏ thêm `shipping_weight` và `is_outdated_bom` được Odoo tính lại từ master; phải đối chiếu và lưu riêng thay đổi hai trường này trước.
+
+Bản sao lưu DB/filestore trước R2 và bằng chứng kiểm chứng nằm ở `backups/baohan_business_fix_20261206_165854/`. Bộ master không phát sinh lịch sử giao dịch 6 tháng. `rebuild_all.sh` xóa database để dựng lại, không dùng cập nhật database cần giữ. Báo cáo Word/nguồn `baocao/` vẫn chờ duyệt riêng.
 
 ## Tài khoản thử nghiệm (CHỈ dùng cho Odoo local)
 
@@ -40,7 +71,3 @@ Chạy lại nhiều lần không tạo trùng.
 | qc@baohan.local | QC | Kiểm soát chất lượng (người dùng), Kho |
 | thukho@baohan.local | Thủ kho | Kho (người dùng) |
 | ketoan@baohan.local | Kế toán | Kế toán (quản lý), xem Bán và Mua |
-
-## Đã cấu hình bởi script
-
-Công ty (MST, địa chỉ, logo chữ tự tạo), hệ thống tài khoản Việt Nam, tiền VND, tiếng Việt + tiếng Anh, mẫu chứng từ khung "Boxed" màu caramel, máy chủ mail Gmail (đang tắt, chờ điền App Password), avatar admin, kho "Xưởng Hiệp Bình Chánh" nhận hàng 2 bước và giao hàng 2 bước, 7 vị trí kho con, quy tắc cất hàng theo nhóm sản phẩm, xuất FEFO, 5 công đoạn sản xuất (work center), 12 BoM có công đoạn và phụ phẩm, quy tắc tái đặt hàng cho NVL và thành phẩm, 3 bảng giá, 3 phiếu kiểm tra chất lượng (OCA), website "Bảo Hân Bakery".

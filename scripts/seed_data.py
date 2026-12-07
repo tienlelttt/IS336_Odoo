@@ -1,5 +1,5 @@
 # Master data của case Bảo Hân. Thông tin công ty là thông tin công khai; còn lại là GIẢ ĐỊNH phục vụ học tập.
-# Khách hàng và nhà cung cấp đều là tên mẫu (KH/NCC mẫu), không phải doanh nghiệp thật, để không bịa giao dịch với công ty thật.
+# Tên nhân sự do người dùng cung cấp; vai trò, đối tác và giao dịch là bộ dữ liệu dự án giả lập.
 # File được dùng bởi seed_odoo.py (nạp vào Odoo) và export_import_files.py (xuất CSV/XLSX cho phần Import).
 
 COMPANY = {
@@ -18,16 +18,17 @@ TEST_PASSWORD = "BaoHan#2026"
 
 # login, tên, chức danh, danh sách xmlid nhóm quyền
 USERS = [
-    ("giamdoc@baohan.local", "Nguyễn Văn Giám Đốc (mẫu)", "Giám đốc", [
+    ("giamdoc@baohan.local", "Nguyễn Tuấn Vũ", "Giám đốc", [
         "sales_team.group_sale_manager", "purchase.group_purchase_manager", "stock.group_stock_manager",
-        "mrp.group_mrp_manager", "account.group_account_manager", "quality_control_oca.group_quality_control_manager"]),
-    ("kinhdoanh1@baohan.local", "Trần Thị Kinh Doanh 1 (mẫu)", "Nhân viên kinh doanh", ["sales_team.group_sale_salesman"]),
-    ("kinhdoanh2@baohan.local", "Lê Văn Kinh Doanh 2 (mẫu)", "Trưởng nhóm kinh doanh", ["sales_team.group_sale_salesman_all_leads"]),
-    ("muahang@baohan.local", "Phạm Thị Mua Hàng (mẫu)", "Nhân viên mua hàng", ["purchase.group_purchase_user", "stock.group_stock_user"]),
-    ("quandoc@baohan.local", "Hoàng Văn Quản Đốc (mẫu)", "Quản đốc sản xuất", ["mrp.group_mrp_manager", "stock.group_stock_user"]),
-    ("qc@baohan.local", "Võ Thị Kiểm Soát (mẫu)", "Nhân viên QC", ["quality_control_oca.group_quality_control_user", "stock.group_stock_user"]),
-    ("thukho@baohan.local", "Đặng Văn Thủ Kho (mẫu)", "Thủ kho", ["stock.group_stock_user"]),
-    ("ketoan@baohan.local", "Bùi Thị Kế Toán (mẫu)", "Kế toán", ["account.group_account_manager", "sales_team.group_sale_salesman_all_leads",
+        "mrp.group_mrp_manager", "account.group_account_manager", "quality_control_oca.group_quality_control_manager",
+        "bh_process_control.group_bh_approver"]),
+    ("kinhdoanh1@baohan.local", "Nguyễn Trần Thủy Tiên", "Nhân viên kinh doanh", ["sales_team.group_sale_salesman"]),
+    ("kinhdoanh2@baohan.local", "Lê Thị Thanh Tiền", "Trưởng nhóm kinh doanh", ["sales_team.group_sale_salesman_all_leads"]),
+    ("muahang@baohan.local", "Đoàn Thị Thùy Trang", "Nhân viên mua hàng", ["purchase.group_purchase_user", "stock.group_stock_user"]),
+    ("quandoc@baohan.local", "Nguyễn Tuấn Hải", "Quản đốc sản xuất", ["mrp.group_mrp_manager", "stock.group_stock_user"]),
+    ("qc@baohan.local", "Bùi Phan Giáng Trân", "Nhân viên QC", ["quality_control_oca.group_quality_control_user", "stock.group_stock_user"]),
+    ("thukho@baohan.local", "Nguyễn Minh Tiến", "Thủ kho", ["stock.group_stock_user"]),
+    ("ketoan@baohan.local", "Nguyễn Thị Thùy Trâm", "Kế toán", ["account.group_account_manager", "sales_team.group_sale_salesman_all_leads",
                                                                "purchase.group_purchase_user"]),
 ]
 
@@ -167,27 +168,27 @@ EXPIRY_RULES = [
 # Bảng giá: tên, % giảm so với giá niêm yết
 PRICELISTS = [("Giá sỉ quán", 0), ("Giá siêu thị - bếp ăn", 5), ("Giá OEM theo hợp đồng", 8)]
 
-# Nhà cung cấp mẫu: mã, tên, nhóm hàng
+# Nhà cung cấp: mã, tên, nhóm hàng
 VENDORS = [
-    ("NCC01", "NCC mẫu 01 - Bột mì, đường, dầu"),
-    ("NCC02", "NCC mẫu 02 - Men, phụ gia, socola"),
-    ("NCC03", "NCC mẫu 03 - Bơ sữa"),
-    ("NCC04", "NCC mẫu 04 - Trứng gà"),
-    ("NCC05", "NCC mẫu 05 - Xúc xích, sốt"),
-    ("NCC06", "NCC mẫu 06 - Bao bì"),
+    ("NCC01", "Nguyên liệu An Phú"),
+    ("NCC02", "Phụ gia Tân Thành"),
+    ("NCC03", "Bơ sữa Thanh Bình"),
+    ("NCC04", "Trứng gia cầm Phú An"),
+    ("NCC05", "Thực phẩm Minh Phát"),
+    ("NCC06", "Bao bì An Khang"),
 ]
 VENDOR_LEAD_DAYS = {"NCC01": 2, "NCC02": 3, "NCC03": 1, "NCC04": 1, "NCC05": 2, "NCC06": 5}
 
-# Khách hàng mẫu: mã, tên, bảng giá, điều khoản (immediate/30), hạn mức nợ, tuyến (0-2), trả tiền mặt cho tài xế?
+# Khách hàng: mã, tên, bảng giá, điều khoản (immediate/30), hạn mức nợ, tuyến (0-2), trả tiền mặt cho tài xế?
 CUSTOMERS = [
-    ("KH01", "Quán cà phê Mộc (KH mẫu)", "Giá sỉ quán", "immediate", 0, 0, True),
-    ("KH02", "Chuỗi trà sữa Lá Xanh (KH mẫu)", "Giá sỉ quán", "immediate", 10000000, 0, False),
-    ("KH03", "Siêu thị mini Hiệp Bình (KH mẫu)", "Giá siêu thị - bếp ăn", "30", 30000000, 1, False),
-    ("KH04", "Bếp ăn công nghiệp KCN (KH mẫu)", "Giá siêu thị - bếp ăn", "30", 80000000, 1, False),
-    ("KH05", "Trường THPT Linh Trung (KH mẫu)", "Giá siêu thị - bếp ăn", "30", 30000000, 2, False),
-    ("KH06", "Thương hiệu bánh OEM Sao Mai (KH mẫu)", "Giá OEM theo hợp đồng", "30", 120000000, 2, False),
-    ("KH07", "Tạp hóa Bà Sáu (KH mẫu)", "Giá sỉ quán", "immediate", 0, 0, True),
-    ("KH08", "Quán cà phê Sân Thượng (KH mẫu)", "Giá sỉ quán", "immediate", 0, 2, True),
+    ("KH01", "Quán cà phê Mộc", "Giá sỉ quán", "immediate", 0, 0, True),
+    ("KH02", "Chuỗi trà sữa Lá Xanh", "Giá sỉ quán", "immediate", 10000000, 0, False),
+    ("KH03", "Siêu thị mini Hiệp Bình", "Giá siêu thị - bếp ăn", "30", 30000000, 1, False),
+    ("KH04", "Suất ăn công nghiệp An Phúc", "Giá siêu thị - bếp ăn", "30", 80000000, 1, False),
+    ("KH05", "Bếp ăn học đường Linh Trung", "Giá siêu thị - bếp ăn", "30", 30000000, 2, False),
+    ("KH06", "Thương hiệu bánh OEM Sao Mai", "Giá OEM theo hợp đồng", "30", 120000000, 2, False),
+    ("KH07", "Tạp hóa Bà Sáu", "Giá sỉ quán", "immediate", 0, 0, True),
+    ("KH08", "Quán cà phê Sân Thượng", "Giá sỉ quán", "immediate", 0, 2, True),
 ]
 
 # Đơn cố định hằng ngày (thứ 2 = 0 … thứ 6 = 4): mã KH: {thứ: [(mã SP, SL)]}; None = mọi ngày làm việc
@@ -216,3 +217,127 @@ QC_TESTS = [
         ("Khối lượng mẫu trong dung sai ±3%", "qualitative", None, None, None),
         ("Nhãn đủ ngày sản xuất, hạn dùng, số lô", "qualitative", None, None, None)]),
 ]
+
+# Bản core giữ kịch bản tuần cũ tái lập được; bản enterprise nạp bằng seed_enterprise_master.py.
+import os as _master_os
+if _master_os.environ.get("BH_MASTER_SCOPE", "core") == "enterprise":
+    # Danh mục vận hành mở rộng, phiên bản 2026-12. Không phải hồ sơ giao dịch của doanh nghiệp thật.
+    # Giữ mã FG/RM/PK/KH/NCC cũ để bảo toàn liên kết chứng từ đã có.
+    STAFF_CONTACTS = [
+        ("NS09", "Hồ Thị Phương Thùy", "Điều phối giao hàng"),
+        ("NS10", "Nguyễn Tiến An", "Tài xế tuyến 1"),
+        ("NS11", "Hồ Thanh Tùng", "Tài xế tuyến 2 và 3"),
+    ]
+    VENDORS = [
+        ("NCC01", "Nguyên liệu An Phú"), ("NCC02", "Phụ gia Tân Thành"),
+        ("NCC03", "Bơ sữa Thanh Bình"), ("NCC04", "Trứng gia cầm Phú An"),
+        ("NCC05", "Thực phẩm Minh Phát"), ("NCC06", "Bao bì An Khang"),
+        ("NCC07", "Hạt và ngũ cốc Bình Minh"), ("NCC08", "Chocolate Thiên Hương"),
+        ("NCC09", "Trái cây chế biến An Nhiên"), ("NCC10", "Nguyên liệu bánh Hưng Thịnh"),
+        ("NCC11", "Sữa và kem Ngọc Hà"), ("NCC12", "Thực phẩm đông lạnh Việt An"),
+        ("NCC13", "Bao bì giấy Phúc Lộc"), ("NCC14", "Bao bì thực phẩm Thành Đạt"),
+        ("NCC15", "Gia vị Ánh Dương"), ("NCC16", "Bột và tinh bột Đại Phát"),
+        ("NCC17", "Thực phẩm xanh Vườn Việt"), ("NCC18", "Nguyên liệu Nhật Minh"),
+        ("NCC19", "Dụng cụ và bao gói Hoàng Gia"), ("NCC20", "Nông sản Hòa Phú"),
+    ]
+    VENDOR_LEAD_DAYS.update({f"NCC{i:02}": 1 + i % 4 for i in range(7, 21)})
+    CUSTOMERS = [(c, n.replace(" (KH mẫu)", "").replace("Bếp ăn công nghiệp KCN", "Suất ăn công nghiệp An Phúc")
+                  .replace("Trường THPT Linh Trung", "Bếp ăn học đường Linh Trung"), *rest)
+                 for c, n, *rest in CUSTOMERS]
+    CUSTOMER_NAMES = [
+        "Cà phê Tháng Sáu", "Cà phê An Nhiên", "Cà phê Góc Nhỏ", "Cà phê Bình Minh",
+        "Cà phê Mây Trắng", "Cà phê Phố Vườn", "Cà phê Lộc Vừng", "Cà phê Hiên Nhà",
+        "Trà sữa An Hòa", "Trà sữa Mộc Trà", "Trà sữa Nhà Lá", "Trà sữa Hạ Vàng",
+        "Tạp hóa Minh Châu", "Tạp hóa Thanh Hà", "Tạp hóa Phúc An", "Tạp hóa Hồng Phát",
+        "Tạp hóa Ngọc Mai", "Tạp hóa Gia Hân", "Tạp hóa Tuấn Phong", "Tạp hóa Bảo Ngọc",
+        "Siêu thị mini An Khang", "Siêu thị mini Phú Thịnh", "Siêu thị mini Bình An", "Siêu thị mini Đông Hòa",
+        "Siêu thị mini Tân Lộc", "Siêu thị mini Gia Phúc", "Bếp ăn Thành Công", "Bếp ăn Hòa Bình",
+        "Bếp ăn Phúc Thịnh", "Bếp ăn Đại An", "Bếp ăn Minh Tâm", "Bếp ăn Tân Phát",
+        "Bếp ăn học đường Hoa Mai", "Bếp ăn học đường Tuổi Xanh", "Bếp ăn học đường Mặt Trời", "Bếp ăn học đường An Bình",
+        "Bánh và cà phê Hương Quê", "Bánh và cà phê Nắng Mai", "Bánh và cà phê Mộc An", "Bánh và cà phê Trúc Xanh",
+        "Bánh và cà phê Cỏ Thơm", "Bánh và cà phê Vườn Nhỏ", "Tiệm bánh Lam Anh", "Tiệm bánh Khánh Linh",
+        "Tiệm bánh Minh Khang", "Tiệm bánh Hương Giang", "Tiệm bánh Phương Nam", "Tiệm bánh An Lạc",
+        "Suất ăn văn phòng Vạn Phúc", "Suất ăn văn phòng An Tâm", "Suất ăn văn phòng Minh Đức", "Suất ăn văn phòng Thiên Phúc",
+    ]
+    for i, name in enumerate(CUSTOMER_NAMES, 9):
+        business = "Bếp ăn" in name or "Suất ăn" in name or "Siêu thị" in name
+        CUSTOMERS.append((f"KH{i:02}", name, "Giá siêu thị - bếp ăn" if business else "Giá sỉ quán",
+                          "30" if business else "immediate", 60000000 if business else 15000000,
+                          (i - 1) % 3, not business and i % 2 == 0))
+
+    RAW += [
+        ("RM18", "Hạnh nhân lát", "NVL khô", "kg", 190000, 180, "NCC07", 5, 20),
+        ("RM19", "Hạt óc chó", "NVL khô", "kg", 230000, 180, "NCC07", 3, 12),
+        ("RM20", "Yến mạch cán dẹt", "NVL khô", "kg", 55000, 180, "NCC20", 10, 40),
+        ("RM21", "Chocolate đen 55%", "NVL khô", "kg", 165000, 365, "NCC08", 8, 30),
+        ("RM22", "Chocolate trắng", "NVL khô", "kg", 145000, 365, "NCC08", 5, 20),
+        ("RM23", "Nho khô", "NVL khô", "kg", 95000, 180, "NCC09", 5, 20),
+        ("RM24", "Mứt việt quất", "NVL khô", "kg", 125000, 180, "NCC09", 5, 20),
+        ("RM25", "Mứt dâu", "NVL khô", "kg", 85000, 180, "NCC09", 5, 20),
+        ("RM26", "Bột quế", "NVL khô", "kg", 180000, 365, "NCC15", 1, 5),
+        ("RM27", "Tinh chất vani", "NVL khô", "L", 160000, 365, "NCC15", 1, 5),
+        ("RM28", "Bột bắp", "NVL khô", "kg", 28000, 180, "NCC16", 10, 40),
+        ("RM29", "Bột custard", "NVL khô", "kg", 65000, 180, "NCC10", 5, 20),
+        ("RM30", "Bột phô mai", "NVL khô", "kg", 135000, 180, "NCC10", 3, 12),
+        ("RM31", "Kem phô mai", "NVL mát", "kg", 145000, 120, "NCC11", 10, 40),
+        ("RM32", "Sữa đặc", "NVL khô", "kg", 55000, 180, "NCC11", 10, 40),
+        ("RM33", "Chà bông heo", "NVL khô", "kg", 180000, 90, "NCC12", 5, 20),
+        ("RM34", "Thịt nguội", "NVL mát", "kg", 120000, 30, "NCC12", 5, 20),
+        ("RM35", "Dừa sấy", "NVL khô", "kg", 65000, 180, "NCC20", 5, 20),
+        ("RM36", "Bột trà xanh", "NVL khô", "kg", 320000, 365, "NCC18", 1, 5),
+        ("RM37", "Cà phê hòa tan làm bánh", "NVL khô", "kg", 210000, 365, "NCC18", 1, 5),
+        ("RM38", "Nước cam cô đặc", "NVL mát", "L", 65000, 60, "NCC17", 3, 12),
+        ("RM39", "Mè trắng", "NVL khô", "kg", 70000, 180, "NCC20", 5, 20),
+        ("RM40", "Men bánh ngọt chịu đường", "NVL khô", "kg", 135000, 365, "NCC02", 2, 8),
+        ("PK07", "Túi giấy croissant", "Bao bì", "Đơn vị", 450, 0, "NCC13", 1000, 4000),
+        ("PK08", "Cốc giấy muffin", "Bao bì", "Đơn vị", 350, 0, "NCC13", 1000, 4000),
+        ("PK09", "Hộp giấy brownie", "Bao bì", "Đơn vị", 2800, 0, "NCC13", 300, 1200),
+        ("PK10", "Hộp cookies 200g", "Bao bì", "Đơn vị", 2200, 0, "NCC14", 500, 2000),
+        ("PK11", "Hộp bánh lạnh 6 ngăn", "Bao bì", "Đơn vị", 4500, 0, "NCC14", 300, 1200),
+        ("PK12", "Tem niêm phong", "Bao bì", "Đơn vị", 120, 0, "NCC14", 2000, 8000),
+        ("PK13", "Túi hút chân không", "Bao bì", "Đơn vị", 700, 0, "NCC19", 1000, 4000),
+        ("PK14", "Khay nhôm tart", "Bao bì", "Đơn vị", 300, 0, "NCC19", 2000, 8000),
+        ("PK15", "Túi giấy burger", "Bao bì", "Đơn vị", 500, 0, "NCC19", 1000, 4000),
+    ]
+
+    # mã, tên, nhóm, giá bán, hạn dùng, xuất website, SL mẻ, thành phần thêm, bao bì
+    EXTRA_FINISHED = [
+        ("FG13", "Croissant bơ 70g", "Bánh mì tươi", 12000, 3, True, 100, [("RM18", .4)], "PK07"),
+        ("FG14", "Danish nho 90g", "Bánh ngọt", 14000, 3, True, 100, [("RM23", 1), ("RM29", .4)], "PK07"),
+        ("FG15", "Bánh cuộn quế 90g", "Bánh ngọt", 13000, 3, True, 100, [("RM26", .08), ("RM22", .5)], "PK07"),
+        ("FG16", "Bánh mì phô mai 100g", "Bánh mì tươi", 15000, 3, True, 100, [("RM30", .3), ("RM31", 1)], "PK01"),
+        ("FG17", "Bánh mì chà bông 100g", "Bánh mì tươi", 15000, 3, True, 100, [("RM33", 1), ("RM34", .5)], "PK01"),
+        ("FG18", "Bánh mì xúc xích 110g", "Bánh mì tươi", 16000, 3, True, 100, [("RM12", 1.5), ("RM39", .1)], "PK01"),
+        ("FG19", "Bông lan cam 250g", "Bánh ngọt", 25000, 5, True, 40, [("RM38", 1), ("RM27", .03)], "PK02"),
+        ("FG20", "Bông lan socola 250g", "Bánh ngọt", 28000, 5, True, 40, [("RM21", .8), ("RM16", .3)], "PK02"),
+        ("FG21", "Muffin việt quất 90g", "Bánh ngọt", 14000, 5, True, 100, [("RM24", 1), ("RM28", .4)], "PK08"),
+        ("FG22", "Muffin socola 90g", "Bánh ngọt", 14000, 5, True, 100, [("RM15", .8), ("RM21", .4)], "PK08"),
+        ("FG23", "Brownie (hộp 6 miếng)", "Bánh ngọt", 48000, 7, True, 20, [("RM21", 1.5), ("RM19", .5)], "PK09"),
+        ("FG24", "Cookies hạnh nhân (hộp 200g)", "Bánh khô", 35000, 90, True, 40, [("RM18", 1), ("RM35", .5)], "PK10"),
+        ("FG25", "Cookies yến mạch (hộp 200g)", "Bánh khô", 32000, 90, True, 40, [("RM20", 1.5), ("RM23", .5)], "PK10"),
+        ("FG26", "Tart trứng (hộp 6 cái)", "Bánh lạnh", 45000, 3, True, 20, [("RM29", .6), ("RM32", 1)], "PK14"),
+        ("FG27", "Cheesecake trà xanh (hộp 6 miếng)", "Bánh lạnh", 65000, 4, True, 20, [("RM31", 2), ("RM36", .1)], "PK11"),
+        ("FG28", "Tiramisu (hộp 6 miếng)", "Bánh lạnh", 68000, 3, True, 20, [("RM31", 1.5), ("RM37", .1)], "PK11"),
+        ("FG29", "Đế tart mini (khay 24)", "Cấp đông", 55000, 180, False, 20, [("RM28", .5), ("RM27", .03)], "PK13"),
+        ("FG30", "Bánh mì burger (túi 6 cái)", "Bánh mì tươi", 28000, 5, True, 20, [("RM39", .2), ("RM40", .1)], "PK15"),
+    ]
+    for code, name, cat, price, days, web, batch, extra, pack in EXTRA_FINISHED:
+        FINISHED.append((code, name, cat, price, days, web))
+        bread = cat == "Bánh mì tươi"
+        # Khoảng 8–11 kg nguyên liệu mỗi mẻ; quy cách đầu ra đã thể hiện trên tên sản phẩm.
+        components = [("RM01" if bread else "RM02", 4.5), ("RM03", .8), ("RM07", 1.2),
+                      ("RM08", 20), ("RM09", 1), ("RM05" if bread else "RM06", .08),
+                      *extra, (pack, batch), ("PK12", batch)]
+        operations = [("Cân và trộn", "WC01", 25), ("Nướng", "WC03", 30), ("Làm nguội và đóng gói", "WC04", 25)]
+        if cat == "Cấp đông":
+            operations.append(("Cấp đông", "WC05", 60))
+        BOMS.append((code, batch, components, operations, .1))
+        FG_PLANNING[code] = ("tuoi", 0, 0) if days <= 7 else ("tru", batch, batch * 3)
+
+    DATASET_VERSION = "enterprise_20261206_v1"
+    DATASET_START = "2026-06-01"
+    DATASET_END = "2026-12-06"
+    from pathlib import Path as _BusinessPath
+    _profile_path = _BusinessPath(__file__).with_name("business_profiles.py")
+    exec(compile(_profile_path.read_text(encoding="utf-8"), str(_profile_path), "exec"), globals())
+    apply_business_profiles(globals())

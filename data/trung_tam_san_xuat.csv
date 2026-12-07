@@ -1,0 +1,7 @@
+﻿id,code,name,costs_hour,time_efficiency
+bh_enterprise.workcenter_WC01,WC01,Khu trộn và nhào,180000.0,100.0
+bh_enterprise.workcenter_WC02,WC02,Phòng ủ bột,60000.0,100.0
+bh_enterprise.workcenter_WC03,WC03,Lò nướng đối lưu,250000.0,100.0
+bh_enterprise.workcenter_WC04,WC04,Khu làm nguội và đóng gói,150000.0,100.0
+bh_enterprise.workcenter_WC05,WC05,Tủ cấp đông nhanh,120000.0,100.0
+bh_enterprise.workcenter_WC06,WC06,Phòng lạnh định hình,80000.0,100.0

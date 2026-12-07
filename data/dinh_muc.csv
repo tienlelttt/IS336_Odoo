@@ -1,0 +1,61 @@
+﻿id,product_tmpl_id,product_id/id,product_qty,type,consumption,active,bh_revision,bh_loss_min_pct,bh_loss_max_pct
+bh_enterprise.bom_FG01,Bánh mì Hoppi (gói 6 cái),bh_enterprise.product_variant_FG01,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG01_r2,Bánh mì Hoppi (gói 6 cái),bh_enterprise.product_variant_FG01,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG02,Bánh mì sandwich trắng 400g,bh_enterprise.product_variant_FG02,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG02_r2,Bánh mì sandwich trắng 400g,bh_enterprise.product_variant_FG02,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG03,Bánh mì sandwich đen 400g,bh_enterprise.product_variant_FG03,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG03_r2,Bánh mì sandwich đen 400g,bh_enterprise.product_variant_FG03,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG04,Bánh mì nguyên cám 400g,bh_enterprise.product_variant_FG04,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG04_r2,Bánh mì nguyên cám 400g,bh_enterprise.product_variant_FG04,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG05,Bông lan cắt lát OEM (hộp 10 miếng),bh_enterprise.product_variant_FG05,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG05_r2,Bông lan cắt lát OEM (hộp 10 miếng),bh_enterprise.product_variant_FG05,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG06,Bánh tiệc trà (khay 20 cái),bh_enterprise.product_variant_FG06,50.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG06_r2,Bánh tiệc trà (khay 20 cái),bh_enterprise.product_variant_FG06,50.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG07,Bánh lạnh mousse (hộp 6 cái),bh_enterprise.product_variant_FG07,50.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG07_r2,Bánh lạnh mousse (hộp 6 cái),bh_enterprise.product_variant_FG07,50.0,normal,warning,True,2026-12-R2,0.0,15.0
+bh_enterprise.bom_FG08,Cookies bơ socola (túi 250g),bh_enterprise.product_variant_FG08,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG08_r2,Cookies bơ socola (túi 250g),bh_enterprise.product_variant_FG08,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG09,Đế pizza nhỏ 18cm (gói 5),bh_enterprise.product_variant_FG09,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG09_r2,Đế pizza nhỏ 18cm (gói 5),bh_enterprise.product_variant_FG09,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG10,Đế pizza lớn 28cm (gói 3),bh_enterprise.product_variant_FG10,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG10_r2,Đế pizza lớn 28cm (gói 3),bh_enterprise.product_variant_FG10,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG11,Pizza xúc xích 18cm,bh_enterprise.product_variant_FG11,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG11_r2,Pizza xúc xích 18cm,bh_enterprise.product_variant_FG11,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG12,Vỏ bánh tart (khay 24),bh_enterprise.product_variant_FG12,50.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG12_r2,Vỏ bánh tart (khay 24),bh_enterprise.product_variant_FG12,50.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG13,Croissant bơ 70g,bh_enterprise.product_variant_FG13,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG13_r2,Croissant bơ 70g,bh_enterprise.product_variant_FG13,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG14,Danish nho 90g,bh_enterprise.product_variant_FG14,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG14_r2,Danish nho 90g,bh_enterprise.product_variant_FG14,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG15,Bánh cuộn quế 90g,bh_enterprise.product_variant_FG15,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG15_r2,Bánh cuộn quế 90g,bh_enterprise.product_variant_FG15,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG16,Bánh mì phô mai 100g,bh_enterprise.product_variant_FG16,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG16_r2,Bánh mì phô mai 100g,bh_enterprise.product_variant_FG16,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG17,Bánh mì chà bông 100g,bh_enterprise.product_variant_FG17,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG17_r2,Bánh mì chà bông 100g,bh_enterprise.product_variant_FG17,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG18,Bánh mì xúc xích 110g,bh_enterprise.product_variant_FG18,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG18_r2,Bánh mì xúc xích 110g,bh_enterprise.product_variant_FG18,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG19,Bông lan cam 250g,bh_enterprise.product_variant_FG19,40.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG19_r2,Bông lan cam 250g,bh_enterprise.product_variant_FG19,40.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG20,Bông lan socola 250g,bh_enterprise.product_variant_FG20,40.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG20_r2,Bông lan socola 250g,bh_enterprise.product_variant_FG20,40.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG21,Muffin việt quất 90g,bh_enterprise.product_variant_FG21,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG21_r2,Muffin việt quất 90g,bh_enterprise.product_variant_FG21,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG22,Muffin socola 90g,bh_enterprise.product_variant_FG22,100.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG22_r2,Muffin socola 90g,bh_enterprise.product_variant_FG22,100.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG23,Brownie (hộp 6 miếng),bh_enterprise.product_variant_FG23,20.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG23_r2,Brownie (hộp 6 miếng),bh_enterprise.product_variant_FG23,20.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG24,Cookies hạnh nhân (hộp 200g),bh_enterprise.product_variant_FG24,40.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG24_r2,Cookies hạnh nhân (hộp 200g),bh_enterprise.product_variant_FG24,40.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG25,Cookies yến mạch (hộp 200g),bh_enterprise.product_variant_FG25,40.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG25_r2,Cookies yến mạch (hộp 200g),bh_enterprise.product_variant_FG25,40.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG26,Tart trứng (hộp 6 cái),bh_enterprise.product_variant_FG26,20.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG26_r2,Tart trứng (hộp 6 cái),bh_enterprise.product_variant_FG26,20.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG27,Cheesecake trà xanh (hộp 6 miếng),bh_enterprise.product_variant_FG27,20.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG27_r2,Cheesecake trà xanh (hộp 6 miếng),bh_enterprise.product_variant_FG27,20.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG28,Tiramisu (hộp 6 miếng),bh_enterprise.product_variant_FG28,20.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG28_r2,Tiramisu (hộp 6 miếng),bh_enterprise.product_variant_FG28,20.0,normal,warning,True,2026-12-R2,0.0,15.0
+bh_enterprise.bom_FG29,Đế tart mini (khay 24),bh_enterprise.product_variant_FG29,20.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG29_r2,Đế tart mini (khay 24),bh_enterprise.product_variant_FG29,20.0,normal,warning,True,2026-12-R2,3.0,30.0
+bh_enterprise.bom_FG30,Bánh mì burger (túi 6 cái),bh_enterprise.product_variant_FG30,20.0,normal,warning,False,,0.0,0.0
+bh_enterprise.bom_FG30_r2,Bánh mì burger (túi 6 cái),bh_enterprise.product_variant_FG30,20.0,normal,warning,True,2026-12-R2,3.0,30.0

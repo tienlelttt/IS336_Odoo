@@ -1,0 +1,11 @@
+﻿id,name,location_id/id,usage,bh_is_quarantine
+bh_enterprise.location_view,BH,,view,False
+bh_enterprise.location_7,Khu cách ly,bh_enterprise.location_view,internal,True
+bh_enterprise.location_production,Khu sản xuất,bh_enterprise.location_view,internal,False
+bh_enterprise.location_stock,Tồn kho,bh_enterprise.location_view,internal,False
+bh_enterprise.location_1,Kho khô,bh_enterprise.location_stock,internal,False
+bh_enterprise.location_2,Kho mát,bh_enterprise.location_stock,internal,False
+bh_enterprise.location_3,Kho bao bì,bh_enterprise.location_stock,internal,False
+bh_enterprise.location_4,TP nhiệt độ thường,bh_enterprise.location_stock,internal,False
+bh_enterprise.location_5,TP lạnh,bh_enterprise.location_stock,internal,False
+bh_enterprise.location_6,TP đông,bh_enterprise.location_stock,internal,False

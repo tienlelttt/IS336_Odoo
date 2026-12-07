@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_location_quarantine" model="ir.ui.view">
+        <field name="name">stock.location.bh.quarantine</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='usage']" position="after"><field name="bh_is_quarantine"/></xpath>
+        </field>
+    </record>
+    <record id="sale_order_process_control" model="ir.ui.view">
+        <field name="name">sale.order.bh.process.control</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_bh_approve_credit" type="object" string="Duyệt công nợ"
+                        groups="bh_process_control.group_bh_approver" invisible="state not in ('draft', 'sent')"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group string="Kiểm soát công nợ">
+                    <field name="bh_credit_approval_reason"/>
+                    <field name="bh_credit_approved_by"/>
+                    <field name="bh_credit_approved_at"/>
+                    <field name="bh_credit_approval_valid"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="product_template_qc_required" model="ir.ui.view">
+        <field name="name">product.template.bh.qc.required</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="bh_qc_required"/>
+                <field name="bh_material_kind"/>
+                <field name="bh_qc_temperature_mode"/>
+                <field name="bh_pieces_per_unit"/>
+                <field name="bh_piece_weight_g"/>
+                <field name="bh_unit_material_kg"/>
+                <field name="bh_net_weight_kg" readonly="1"/>
+                <field name="bh_profile_note"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="bom_business_profile" model="ir.ui.view">
+        <field name="name">mrp.bom.bh.business.profile</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside"><group string="Kiểm tra khối lượng định mức">
+                <field name="bh_revision"/><field name="bh_loss_min_pct"/><field name="bh_loss_max_pct"/>
+                <field name="bh_input_net_kg"/><field name="bh_output_net_kg"/>
+                <field name="bh_byproduct_net_kg"/><field name="bh_loss_pct"/><field name="bh_mass_balance_ok"/>
+            </group></xpath>
+        </field>
+    </record>
+    <record id="partner_business_provenance" model="ir.ui.view">
+        <field name="active" eval="False"/>
+        <field name="name">res.partner.bh.business.provenance</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside"><group string="Nguồn thông tin dự án">
+                <field name="bh_is_simulated"/><field name="bh_data_provenance"/>
+            </group></xpath>
+        </field>
+    </record>
+    <record id="qc_inspection_process_control" model="ir.ui.view">
+        <field name="name">qc.inspection.bh.process.control</field>
+        <field name="model">qc.inspection</field>
+        <field name="inherit_id" ref="quality_control_oca.qc_inspection_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_bh_release" type="object" string="Xác nhận lượng đạt"
+                        groups="quality_control_oca.group_quality_control_user"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group string="Kết quả để nhập kho / hoàn tất sản xuất">
+                    <field name="bh_picking_id"/><field name="bh_production_id"/><field name="bh_lot_id"/>
+                    <field name="bh_accepted_qty"/><field name="bh_rejected_qty"/>
+                    <field name="bh_defect_scope"/><field name="bh_disposition_note"/>
+                    <field name="bh_released_by"/><field name="bh_released_at"/><field name="bh_release_valid"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -6,9 +6,9 @@ Tên file nộp: `Thao tác ERP - MSSV - Họ và tên.mp4`, dài 10–12 phút.
 
 | Bạn | Quy trình quay | API cá nhân | Tài khoản dùng trong video |
 |---|---|---|---|
-| Lê Thị Thanh Tiền – 24521769 | QT1 Bán hàng | REST qua module bh_api | admin, kinhdoanh2, giamdoc, thukho, ketoan |
+| Lê Thị Thanh Tiền – 24521769 | QT1 Bán hàng | REST; JSON-2 (script do Tiền phụ trách) | admin, kinhdoanh2, giamdoc, thukho, ketoan |
 | Đoàn Thị Thùy Trang – 24521817 | QT2 Mua hàng | XML-RPC | admin, muahang, giamdoc, qc, thukho, ketoan |
-| Phạm Tuấn Hải – 24520442 | QT3 Sản xuất | JSON-2 | admin, quandoc, thukho, qc |
+| Phạm Tuấn Hải – 24520442 | QT3 Sản xuất | – (phụ trách quy trình QT3/QT4) | admin, quandoc, thukho, qc |
 
 Mọi bước trong 3 kịch bản đã được **chạy thử bằng đúng các tài khoản trên** (ngày 19/11, có hoàn tác nên không đổi dữ liệu): đơn bị chặn đúng thông báo, giao thiếu không tạo đơn chờ, hóa đơn theo số giao, QC đạt, nhận thiếu không tạo đơn chờ, quản đốc đặt lệnh từ Bổ sung hàng, làm thiếu đóng lệnh, loại bỏ đúng lô. Số tiền, số lượng ghi trong kịch bản là kết quả lần chạy thử đó.
 
@@ -60,7 +60,7 @@ Mở hình `bpmn/QT1_ban_hang.png` 15 giây trước khi làm. **Nói:** "Quy tr
 | C2.3 | Tab Thông tin khác > Ngày giao hàng: ngày mai 06:00 | "Ngày giao là sáng mai, đơn này sẽ thành nhu cầu cho kế hoạch sản xuất chiều nay." | |
 | C2.4 | Tab Chi tiết đơn hàng > Thêm sản phẩm: `Bánh tiệc trà (khay 20 cái)` số lượng 2; `Cookies bơ socola (túi 250g)` số lượng 10 | "Quán lấy 2 khay bánh tiệc trà và 10 túi cookies." | Tổng 682.000 đ |
 | C2.5 | Xác nhận | "Khách không có nợ quá hạn nên đơn được xác nhận ngay." | Trạng thái Đơn bán hàng, có nút Giao hàng |
-| C2.6 | Mới. Khách: `Siêu thị mini Hiệp Bình`. Sản phẩm `Cookies bơ socola` 30. Xác nhận | "Bây giờ là khách siêu thị mini, khách này đang có hóa đơn quá hạn. Em bấm xác nhận." | Hộp lỗi: "Không thể xác nhận đơn S000xx: khách Siêu thị mini Hiệp Bình (KH mẫu) có 1 hóa đơn quá hạn. Cần giám đốc gắn nhãn 'Đã duyệt công nợ'." |
+| C2.6 | Mới. Khách: `Siêu thị mini Hiệp Bình`. Sản phẩm `Cookies bơ socola` 30. Xác nhận | "Bây giờ là khách siêu thị mini, khách này đang có hóa đơn quá hạn. Em bấm xác nhận." | Hộp lỗi: "Không thể xác nhận đơn S000xx: khách Siêu thị mini Hiệp Bình (KH mẫu) có 1 hóa đơn quá hạn. Cần người có quyền bấm Duyệt công nợ." |
 | C2.7 | Đóng hộp lỗi, kéo xuống khung trao đổi bên phải | "Đây là quy tắc tự động BH2 nhóm em viết: chặn xác nhận đơn khi khách nợ quá hạn hoặc vượt hạn mức, đồng thời giao việc cho giám đốc. Trước đây giám đốc phải nhớ trong đầu khách nào đang nợ." | Hoạt động "Duyệt công nợ: có 1 hóa đơn quá hạn" giao giám đốc |
 | C2.8 | Cửa sổ thường: đăng xuất admin, đăng nhập `giamdoc@baohan.local`. Biểu tượng đồng hồ (hoạt động) góc trên > mở việc Duyệt công nợ | "Giám đốc thấy việc cần duyệt. Sau khi gọi khách, giám đốc đồng ý cho giao đơn này." | Mở đúng đơn của siêu thị |
 | C2.9 | Trường Thẻ: chọn `Đã duyệt công nợ`. Khung trao đổi: Ghi chú "Khách hẹn trả ngày 25". Lưu. Bấm Xác nhận | "Giám đốc gắn nhãn Đã duyệt công nợ và ghi lý do. Có nhãn thì đơn mới xác nhận được, và lịch sử lưu lại ai duyệt, lý do gì." | Đơn chuyển trạng thái Đơn bán hàng |
@@ -185,7 +185,7 @@ Mở `bpmn/QT3_san_xuat.png` 15 giây. **Nói:** "Ở Bảo Hân, thợ làm bá
 | E3.2 | Sản xuất > Hoạt động > Lệnh sản xuất: Bộ lọc Hoàn tất, Nhóm theo Sản phẩm; Yêu thích > Lưu bộ lọc hiện tại "Lệnh đã xong theo sản phẩm" | "Quản đốc xem lại sản lượng tuần mỗi thứ Hai." | Bộ lọc trong Yêu thích |
 | E3.3 | Chế độ Pivot: hàng Sản phẩm, cột Ngày; đo Số lượng đã sản xuất. Sản xuất > Báo cáo > Công đoạn | "Sản lượng theo sản phẩm theo ngày và tải các khu vực sản xuất, lò nướng là nút thắt." | Pivot, biểu đồ tải |
 
-### E4. API cá nhân: JSON-2 (khoảng 1 phút 30)
+### E4. Phần minh họa JSON-2 do Tiền phụ trách (khoảng 1 phút 30)
 
 | Bước | Bấm | Nói | Thấy |
 |---|---|---|---|
@@ -205,3 +205,14 @@ Mở `bpmn/QT3_san_xuat.png` 15 giây. **Nói:** "Ở Bảo Hân, thợ làm bá
 - Có import (kiểm thử), lọc, nhóm, lưu bộ lọc, pivot.
 - Có gọi API cá nhân và thấy kết quả trong Odoo.
 - Đặt tên đúng: `Thao tác ERP - MSSV - Họ và tên.mp4`.
+
+## Cập nhật kiểm soát liên quy trình — 06/12/2026
+
+- Cài bh_process_control cùng các module hiện có; rebuild_all.sh đã thêm module. Database cũ phải sao lưu rồi nâng cấp bh_api, bh_near_expiry và cài bh_process_control, không chạy script rebuild xóa DB chỉ để nâng cấp.
+- Chạy seed/automation khi dựng mới. Khi nâng cấp dữ liệu cũ, chỉ cập nhật các cấu hình liên quan; không tự cấp lại bằng chứng phê duyệt hoặc QC cho chứng từ lịch sử. Đơn đang chờ phải được duyệt bằng nút mới; nhãn cũ không mở chặn.
+- BH1 chuẩn bị QC khi phiếu nhập sẵn sàng, không phát hiện được việc xe đến. QC chọn phiếu/lệnh và lô, nhập lượng đạt/loại, phạm vi lỗi, căn cứ xử lý rồi xác nhận. Thủ kho chỉ nhận số được chấp thuận. Lô thành phẩm không đạt không được hoàn tất.
+- Cần đặt NVL trước ngày cần theo lead time; sau hàng về đạt phải kiểm lại mới sản xuất. Theo dõi công suất lò, giờ làm nguội/đóng gói và giờ xe xuất phát.
+- Giao một bước vẫn phải có phiếu xe nhận, giao thực tế và mang về. Hàng đã đi xe không được hủy trắng rồi coi là tồn bán được; kiểm lại chất lượng/lô và ghi nhận bàn giao.
+- Đối chiếu PO – nhập đạt – hóa đơn trước ghi sổ; phiếu trả kho và giấy báo có là hai chứng từ liên kết riêng. Thanh toán NCC theo hạn, không chặn sản xuất.
+- Không vượt hộp thoại lô hết hạn để chạy demo. Tuần dựng mới mặc định lấy thứ Bảy kế tiếp; có thể đặt BH_DEMO_START_DATE (YYYY-MM-DD, thứ Bảy) cho môi trường mô phỏng phù hợp. Ảnh/thống kê tháng 11 là snapshot, không phải số liệu mới sau mỗi lần dựng.
+- Đề xuất bổ sung điều kiện bàn giao, trách nhiệm, bài toán tối ưu và ngoại lệ xuyên suốt vào báo cáo đang chờ duyệt; chưa sửa báo cáo.

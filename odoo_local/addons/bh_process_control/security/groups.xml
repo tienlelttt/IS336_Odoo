@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_bh_approver" model="res.groups">
+        <field name="name">Bảo Hân: Duyệt công nợ và hủy hàng</field>
+    </record>
+</odoo>

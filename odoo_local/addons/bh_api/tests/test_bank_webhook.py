@@ -1,5 +1,6 @@
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 from odoo.tests import tagged
+from odoo.exceptions import UserError
 
 
 @tagged("post_install", "-at_install")
@@ -29,4 +30,27 @@ class TestBankWebhook(AccountTestInvoicingCommon):
     def test_unmatched(self):
         txn = self.env["bh.bank.txn"]._process({"id": 9003, "transferAmount": 50.0, "content": "CHUYEN TIEN"})
         self.assertEqual(txn.state, "unmatched")
+        self.assertFalse(txn.payment_id)
+
+    def test_overpayment_preserves_full_money(self):
+        invoice = self._invoice(1000.0)
+        total = invoice.amount_total
+        txn = self.env["bh.bank.txn"]._process({"id": 9004, "transferAmount": total + 50,
+                                                "content": invoice.name})
+        self.assertAlmostEqual(txn.payment_id.amount, total + 50)
+        self.assertAlmostEqual(txn.allocated_amount, total)
+        self.assertAlmostEqual(txn.unallocated_amount, 50)
+
+    def test_invalid_money_is_rejected(self):
+        for payload in ({"transferAmount": 10}, {"id": 9005, "transferAmount": -1},
+                        {"id": 9006, "transferAmount": "nan"}):
+            with self.assertRaises(UserError):
+                self.env["bh.bank.txn"]._process(payload)
+
+    def test_multiple_invoice_references_need_manual_allocation(self):
+        first, second = self._invoice(100), self._invoice(200)
+        txn = self.env["bh.bank.txn"]._process({"id": 9007, "transferAmount": 300,
+            "content": first.name + " " + second.name})
+        self.assertEqual(txn.state, "unmatched")
+        self.assertEqual(txn.unallocated_amount, 300)
         self.assertFalse(txn.payment_id)

@@ -54,6 +54,9 @@
                             <field name="resolution"/>
                             <field name="loss_value"/>
                             <field name="scrap_id"/>
+                            <field name="scrap_ids" widget="many2many_tags"/>
+                            <field name="return_picking_id"/>
+                            <field name="resolution_note"/>
                         </group>
                     </group>
                 </sheet>

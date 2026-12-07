@@ -172,24 +172,27 @@ print("7. Sản phẩm")
 prod = {}
 route_mfg = ref("mrp.route_warehouse0_manufacture")
 route_buy = ref("purchase_stock.route_warehouse0_buy")
+(route_mfg | route_buy | mto).write({"active": True, "product_selectable": True})
 for code, name, cat, price, days, web in FINISHED:
     routes = [route_mfg.id] + ([mto.id] if FG_PLANNING[code][0] == "oem" else [])
     vals = {"name": name, "default_code": code, "categ_id": categ[cat].id, "type": "consu", "is_storable": True,
-            "sale_ok": True, "purchase_ok": False, "list_price": price, "uom_id": unit.id, "uom_ids": [(6, 0, [thung.id])],
+            "sale_ok": True, "purchase_ok": False, "list_price": price, "uom_id": unit.id, "uom_ids": [(6, 0, [unit.id, thung.id])],
             "invoice_policy": "delivery", "tracking": "lot", "use_expiration_date": True, "expiration_time": days,
             "use_time": max(round(days * .1), 1), "removal_time": max(round(days * .1), 1),
             "alert_time": max(round(days * .35), 1), "route_ids": [(6, 0, routes)], "is_published": web}
     if code in FG_IMAGES:
         vals["image_1920"] = img(FG_IMAGES[code])
     prod[code] = get_or_create("product.product", [("default_code", "=", code)], vals)
+    prod[code].product_tmpl_id.write({"route_ids": vals["route_ids"]})
 for code, name, cat, uom, cost, days, vendor, mn, mx in RAW:
     vals = {"name": name, "default_code": code, "categ_id": categ[cat].id, "type": "consu", "is_storable": True,
             "sale_ok": False, "purchase_ok": True, "purchase_method": "receive", "uom_id": uoms[uom].id,
-            "standard_price": cost, "tracking": "lot" if days else "none", "use_expiration_date": bool(days),
+            "standard_price": cost, "list_price": 0, "tracking": "lot" if days else "none", "use_expiration_date": bool(days),
             "expiration_time": days, "alert_time": max(round(days * .25), 1) if days else 0,
             "removal_time": max(round(days * .1), 1) if days else 0, "use_time": max(round(days * .1), 1) if days else 0,
             "route_ids": [(6, 0, [route_buy.id])]}
     p = prod[code] = get_or_create("product.product", [("default_code", "=", code)], vals)
+    p.product_tmpl_id.write({"route_ids": vals["route_ids"]})
     p.seller_ids.unlink()
     p.seller_ids = [(0, 0, {"partner_id": partner[vendor].id, "price": cost, "delay": VENDOR_LEAD_DAYS[vendor],
                             "currency_id": vnd.id})]
@@ -285,6 +288,8 @@ print("12. Website")
 website = env["website"].search([], limit=1)
 website.write({"name": "Bảo Hân Bakery", "logo": img("logo_baohan.png"), "company_id": company.id})
 
+env["product.template"].search([("categ_id.name", "in", ["NVL mát", "NVL khô", "Bánh mì tươi", "Bánh ngọt", "Bánh lạnh", "Bánh khô", "Cấp đông"])]).write({"bh_qc_required": True})
+env["stock.location"].search([("name", "=", "Khu cách ly")]).write({"bh_is_quarantine": True})
 env.cr.commit()
 print("XONG. Sản phẩm:", len(prod), "| BoM:", env["mrp.bom"].search_count([]), "| Người dùng:",
       env["res.users"].search_count([("login", "like", "@baohan.local")]), "| Hợp đồng giá:",

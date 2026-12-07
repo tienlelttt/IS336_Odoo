@@ -1,7 +1,7 @@
 {
     "name": "Bảo Hân - Quản lý hàng cận hạn",
     "summary": "Chính sách cận hạn nhiều mức theo % hạn dùng còn lại, giao việc, thu hồi, hủy và báo cáo tổn thất",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Inventory/Inventory",
     "author": "Nhóm 06 - IS336.R12 - UIT",
     "license": "LGPL-3",

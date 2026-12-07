@@ -8,6 +8,7 @@
 #   Thứ Tư 18/11 (hôm nay): buổi sáng xong; chiều đang nhận đơn cho thứ Năm, chưa lập kế hoạch sản xuất, chưa lập hóa đơn.
 # Mỗi phần đánh dấu bằng tham số 'bh_week.<phần>' nên chạy lại chỉ làm phần chưa xong.
 import hashlib
+import os
 from datetime import date, datetime, timedelta
 
 from odoo import fields
@@ -18,7 +19,13 @@ STOCK = wh.lot_stock_id
 CASH = env["account.journal"].search([("type", "=", "cash")], limit=1)
 BANK = env["account.journal"].search([("type", "=", "bank")], limit=1)
 U = {u.login.split("@")[0]: u for u in env["res.users"].search([("login", "like", "@baohan.local")])}
-APPROVED = env["crm.tag"].search([("name", "=", "Đã duyệt công nợ")], limit=1)
+# Tuần mô phỏng mới mặc định bắt đầu thứ Bảy kế tiếp; không vượt cảnh báo lô hết hạn.
+today = fields.Date.context_today(env.user)
+DEMO_START = date.fromisoformat(os.environ["BH_DEMO_START_DATE"]) if os.environ.get("BH_DEMO_START_DATE") else today + timedelta(days=(5 - today.weekday()) % 7)
+if DEMO_START.weekday() != 5:
+    raise ValueError("BH_DEMO_START_DATE phải là thứ Bảy")
+def demo_date(year, month, day):
+    return DEMO_START + (date(year, month, day) - date(2026, 11, 14))
 ACC_OPEN = env["account.account"].search([("code", "=like", "4211%")], limit=1)  # TK đối ứng số dư đầu kỳ
 
 
@@ -84,8 +91,10 @@ def wizards(res, no_backorder=True):
             res = wiz.process_cancel_backorder() if no_backorder else wiz.process()
         elif model == "mrp.production.backorder":
             res = wiz.action_close_mo() if no_backorder else wiz.action_backorder()
+        elif model == "expiry.picking.confirmation":
+            raise ValueError("Không được tự vượt cảnh báo lô hết hạn; kiểm lại tuần mô phỏng và lô")
         else:
-            res = wiz.process() if hasattr(wiz, "process") else wiz.action_confirm()
+            raise ValueError("Hộp thoại cần người quyết định: " + model)
 
 
 def validate(picking, done_qty=None, lots=None, no_backorder=True):
@@ -100,8 +109,10 @@ def validate(picking, done_qty=None, lots=None, no_backorder=True):
                 env["stock.move.line"].create({
                     "move_id": move.id, "picking_id": picking.id, "product_id": move.product_id.id,
                     "product_uom_id": move.product_uom.id, "location_id": move.location_id.id,
-                    "location_dest_id": move.location_dest_id.id, "lot_name": lots[code][0],
-                    "expiration_date": lots[code][1], "quantity": qty})
+                    "location_dest_id": move.location_dest_id.id,
+                    "lot_id": env["stock.lot"].search([("name", "=", lots[code][0]),
+                                                      ("product_id", "=", move.product_id.id)], limit=1).id,
+                    "quantity": qty})
         elif qty != move.quantity and move.product_id.tracking == "none":
             move.quantity = qty
         elif qty < move.quantity:  # giao thiếu hàng theo lô: bớt dòng cuối
@@ -117,12 +128,13 @@ def validate(picking, done_qty=None, lots=None, no_backorder=True):
     return picking
 
 
-def fill_qc(insp, ok=True, temp=95.0):
+def fill_qc(insp, ok=True, temp=None):
     for line in insp.inspection_lines:
         if line.question_type == "quantitative":
             if not line.uom_id:
                 line.uom_id = line.test_uom_id or env.ref("uom.product_uom_unit")
-            line.quantitative_value = temp if ok or "Nhiệt" not in line.name else 88.0
+            value=temp if temp is not None and line.min_value<=temp<=line.max_value else (line.min_value+line.max_value)/2
+            line.quantitative_value = value if ok else line.max_value+1
         else:
             vals = line.test_line.ql_values
             good = vals.filtered("ok")[:1]
@@ -198,12 +210,19 @@ def plan_production(plan_day, prod_day, short=None, fail_qc=None, scrap_after=No
     for mo in mos:
         code = mo.product_id.default_code
         insp = env["qc.inspection"].search([("internal_notes", "ilike", mo.name)], limit=1)
-        if insp:
-            fill_qc(insp, ok=code != (fail_qc or ""))
         mo.action_assign()
         lot = lot_for(mo.product_id, made_at, f"{code}-{prod_day:%y%m%d}")
         mo.lot_producing_ids = lot
         mo.qty_producing = mo.product_qty - (short or {}).get(code, 0)
+        if insp:
+            insp.write({"qty": mo.qty_producing, "bh_production_id": mo.id, "bh_lot_id": lot.id,
+                        "bh_accepted_qty": mo.qty_producing if code != fail_qc else 0,
+                        "bh_rejected_qty": mo.qty_producing if code == fail_qc else 0})
+            fill_qc(insp, ok=code != (fail_qc or ""))
+            insp.action_bh_release()
+            if code == fail_qc:
+                mo.message_post(body="QC không đạt: cách ly, chưa hoàn tất; quản đốc lập phương án xử lý NVL và làm lại")
+                continue
         for m in mo.move_raw_ids | mo.move_byproduct_ids:
             if m.quantity < m.product_uom_qty and m.product_id.tracking == "none":
                 m.quantity = m.product_uom_qty
@@ -238,7 +257,10 @@ def deliver(d, actual=None):
         for p in group:
             spec = (actual or {}).get(p.partner_id.ref)
             if spec and not any(spec.values()):
-                # Khách không nhận: hàng chưa rời kho về sổ sách → hủy phiếu giao và đơn
+                # Một bước xuất: chưa ghi xuất sổ, nhưng lưu được lô/lượng xe đã nhận và mang về.
+                handover = [(l.product_id.default_code, l.lot_id.name, l.quantity) for l in p.move_line_ids]
+                p.message_post(body="Mô phỏng bàn giao xe: khách đóng cửa; hàng mang về đủ theo lô/lượng "
+                               + str(handover) + ". QC kiểm lại trước giải phóng giữ hàng; phiếu giao thực tế bằng 0.")
                 p.action_cancel()
                 p.sale_id._action_cancel()
                 p.sale_id.message_post(body="Khách đóng cửa, không nhận hàng; tài xế mang về kho.")
@@ -261,12 +283,22 @@ def receive(d, reject=None):
     picks = env["stock.picking"].search([("picking_type_code", "=", "incoming"), ("state", "=", "assigned"),
                                          ("scheduled_date", "<", at(d + timedelta(days=1), 0))])
     for p in picks:
-        for insp in env["qc.inspection"].search([("internal_notes", "ilike", p.name), ("state", "=", "ready")]):
-            bad = reject and insp.product_id.default_code in reject
-            fill_qc(insp, ok=not bad, temp=3.5)
-        lots = {m.product_id.default_code: (f"NCC-{m.product_id.default_code}-{d:%y%m%d}",
-                                            at(d, 7) + timedelta(days=m.product_id.expiration_time))
-                for m in p.move_ids if m.product_id.tracking == "lot"}
+        lots = {}
+        for move in p.move_ids:
+            product = move.product_id
+            code = product.default_code
+            if product.tracking != "lot":
+                continue
+            name = f"NCC-{code}-{d:%y%m%d}"
+            lot = env["stock.lot"].create({"name": name, "product_id": product.id,
+                                          "expiration_date": at(d, 7) + timedelta(days=product.expiration_time)})
+            lots[code] = (name, lot.expiration_date)
+            for insp in env["qc.inspection"].search([("bh_picking_id", "=", p.id), ("product_id", "=", product.id)]):
+                bad_qty, reason = (reject or {}).get(code, (0, "Kiểm đạt"))
+                insp.write({"bh_lot_id": lot.id, "bh_accepted_qty": move.product_uom_qty - bad_qty,
+                            "bh_rejected_qty": bad_qty, "bh_defect_scope": "unit", "bh_disposition_note": reason})
+                fill_qc(insp, ok=not bad_qty, temp=3.5)
+                insp.action_bh_release()
         qty = {c: q for c, (q, _why) in (reject or {}).items()}
         validate(p, {c: m.product_uom_qty - qty[c] for m in p.move_ids for c in [m.product_id.default_code] if c in qty},
                  lots)
@@ -274,6 +306,16 @@ def receive(d, reject=None):
             p.message_post(body="; ".join(f"{c}: trả lại {q} – {why}" for c, (q, why) in reject.items()))
         backdate(p, at(d, 7, 30))
         print("   nhận", p.name, p.partner_id.ref, p.state)
+        # Đối chiếu đủ chuỗi PO -> nhập đạt -> hóa đơn -> trả NCC, không dùng công nợ đầu kỳ.
+        orders = p.move_ids.purchase_line_id.order_id
+        for po in orders.filtered(lambda o: o.invoice_status == "to invoice"):
+            po.action_create_invoice()
+            bills = po.invoice_ids.filtered(lambda m: m.move_type == "in_invoice" and m.state == "draft")
+            bills.invoice_date = d
+            bills.action_post()
+            if po.partner_id.ref == "NCC04":
+                pay(bills, CASH, d)
+
 
 
 def purchase(day, deliver_on):
@@ -305,7 +347,7 @@ def end_of_day(d):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-SAT, SUN, MON, TUE, WED, THU = (date(2026, 11, d) for d in (14, 15, 16, 17, 18, 19))
+SAT, SUN, MON, TUE, WED, THU = (DEMO_START + timedelta(days=n) for n in (0, 1, 2, 3, 4, 5))
 
 
 @section("00_dau_ky")
@@ -323,10 +365,10 @@ def _():
         env["stock.quant"].with_context(inventory_mode=True).create(vals).action_apply_inventory()
     # Thành phẩm tồn lúc kiểm kê (có lô cũ để thấy việc cận hạn)
     fg = [("FG02", 30, SAT, "TP nhiệt độ thường"), ("FG01", 20, SAT, "TP nhiệt độ thường"),
-          ("FG07", 6, date(2026, 11, 15), "TP lạnh"), ("FG08", 60, date(2026, 7, 15), "TP nhiệt độ thường"),
-          ("FG08", 120, date(2026, 11, 2), "TP nhiệt độ thường"), ("FG06", 25, date(2026, 11, 10), "TP nhiệt độ thường"),
-          ("FG09", 150, date(2026, 10, 20), "TP đông"), ("FG10", 140, date(2026, 10, 22), "TP đông"),
-          ("FG11", 90, date(2026, 11, 5), "TP đông"), ("FG12", 60, date(2026, 10, 28), "TP đông")]
+          ("FG07", 6, demo_date(2026, 11, 15), "TP lạnh"), ("FG08", 60, demo_date(2026, 7, 15), "TP nhiệt độ thường"),
+          ("FG08", 120, demo_date(2026, 11, 2), "TP nhiệt độ thường"), ("FG06", 25, demo_date(2026, 11, 10), "TP nhiệt độ thường"),
+          ("FG09", 150, demo_date(2026, 10, 20), "TP đông"), ("FG10", 140, demo_date(2026, 10, 22), "TP đông"),
+          ("FG11", 90, demo_date(2026, 11, 5), "TP đông"), ("FG12", 60, demo_date(2026, 10, 28), "TP đông")]
     for code, qty, made, where_ in fg:
         p = P(code)
         lot = lot_for(p, at(made, 5), f"{code}-{made:%y%m%d}")
@@ -336,14 +378,14 @@ def _():
     moves.write({"date": at(SAT, 15)})
     moves.move_line_ids.write({"date": at(SAT, 15)})
     # Công nợ chuyển từ sổ cũ: hóa đơn tháng 10 chưa thu, hóa đơn NCC chưa trả (đối ứng TK 4211)
-    for ref_, d, amount in (("KH03", date(2026, 10, 5), 18500000), ("KH04", date(2026, 10, 23), 30200000),
-                            ("KH06", date(2026, 10, 26), 11400000)):
+    for ref_, d, amount in (("KH03", demo_date(2026, 10, 5), 18500000), ("KH04", demo_date(2026, 10, 23), 30200000),
+                            ("KH06", demo_date(2026, 10, 26), 11400000)):
         inv = env["account.move"].create({
             "move_type": "out_invoice", "partner_id": C(ref_).id, "invoice_date": d, "ref": "Số dư đầu kỳ (sổ cũ)",
             "invoice_line_ids": [(0, 0, {"name": f"Công nợ chuyển từ sổ cũ - hàng giao tháng 10/2026",
                                          "quantity": 1, "price_unit": amount, "account_id": ACC_OPEN.id, "tax_ids": []})]})
         inv.action_post()
-    for ref_, d, amount in (("NCC01", date(2026, 10, 25), 24600000), ("NCC03", date(2026, 11, 2), 9800000)):
+    for ref_, d, amount in (("NCC01", demo_date(2026, 10, 25), 24600000), ("NCC03", demo_date(2026, 11, 2), 9800000)):
         bill = env["account.move"].create({
             "move_type": "in_invoice", "partner_id": C(ref_).id, "invoice_date": d, "ref": "Số dư đầu kỳ (sổ cũ)",
             "invoice_line_ids": [(0, 0, {"name": "Công nợ NCC chuyển từ sổ cũ", "quantity": 1, "price_unit": amount,
@@ -358,7 +400,8 @@ def _():
     so = env["sale.order"].search([("partner_id", "=", C("KH03").id), ("state", "=", "draft")], limit=1)
     if so:
         # Giám đốc gọi KH03, khách hứa chuyển 50% sáng thứ Hai → gắn nhãn duyệt, kinh doanh xác nhận lại
-        so.tag_ids = [(4, APPROVED.id)]
+        so.bh_credit_approval_reason = "Khách cam kết trả 50%; duyệt số lượng và ngày giao hiện tại"
+        so.with_user(U["giamdoc"]).action_bh_approve_credit()
         so.activity_ids.action_feedback(feedback="KH03 hứa chuyển 50% sáng thứ Hai; đồng ý giao.")
         so.action_confirm()
         so.date_order = at(SAT, 16, 10)
@@ -417,15 +460,38 @@ def _():
     deliver(WED)
     receive(WED)
     # 10:30 KH01 trả 6 ổ bánh mì sandwich không bán hết (theo thỏa thuận) → Khu cách ly, giấy báo có
-    out = env["stock.picking"].search([("partner_id", "=", C("KH01").id), ("picking_type_code", "=", "outgoing"),
-                                       ("state", "=", "done")], order="id", limit=1)
+    candidates = env["stock.picking"].search([("partner_id", "=", C("KH01").id),
+        ("picking_type_code", "=", "outgoing"), ("state", "=", "done")], order="id")
+    candidates = candidates.filtered(lambda p: p.sale_id.invoice_ids.filtered(
+        lambda m: m.move_type == "out_invoice" and m.state == "posted"))
+    def delivered_sandwich(picking):
+        return sum(l.quantity for l in picking.move_line_ids if l.product_id.default_code == "FG02" and l.lot_id)
+    out = candidates.sorted(delivered_sandwich, reverse=True)[:1]
+    returned_qty = min(6, delivered_sandwich(out)) if out else 0
+    if returned_qty <= 0:
+        raise ValueError("Chưa có số giao và hóa đơn gốc phù hợp để mô phỏng trả hàng")
     wiz = env["stock.return.picking"].with_context(active_id=out.id, active_ids=out.ids, active_model="stock.picking").create({})
     for line in wiz.product_return_moves:
-        line.quantity = 6 if line.product_id.default_code == "FG02" else 0
+        line.quantity = returned_qty if line.product_id.default_code == "FG02" else 0
     ret = wiz.action_create_returns()
     ret_pick = env["stock.picking"].browse(ret["res_id"])
     ret_pick.location_dest_id = L("Khu cách ly")
     ret_pick.move_ids.write({"location_dest_id": L("Khu cách ly").id})
+    # Customer locations cannot supply a reservation automatically: retain the actual delivered lot.
+    for move in ret_pick.move_ids:
+        move.move_line_ids.unlink()
+        remaining = move.product_uom_qty
+        for source in out.move_line_ids.filtered(lambda l: l.product_id == move.product_id and l.lot_id):
+            take = min(remaining, source.quantity)
+            if take <= 0:
+                continue
+            env["stock.move.line"].create({"picking_id": ret_pick.id, "move_id": move.id,
+                "product_id": move.product_id.id, "product_uom_id": move.product_uom.id,
+                "location_id": ret_pick.location_id.id, "location_dest_id": ret_pick.location_dest_id.id,
+                "lot_id": source.lot_id.id, "quantity": take})
+            remaining -= take
+        if remaining > 0:
+            raise ValueError("Số trả vượt số giao theo lô; cần kiểm lại chứng từ gốc")
     validate(ret_pick)
     backdate(ret_pick, at(WED, 10, 40))
     so = out.sale_id
@@ -433,7 +499,8 @@ def _():
     refund = env["account.move"].create({
         "move_type": "out_refund", "partner_id": C("KH01").id, "invoice_date": WED,
         "ref": f"Trả hàng {ret_pick.name}",
-        "invoice_line_ids": [(0, 0, {"product_id": P("FG02").id, "quantity": 6, "price_unit": price})]})
+        "reversed_entry_id": so.invoice_ids.filtered(lambda m: m.move_type == "out_invoice" and m.state == "posted")[:1].id,
+        "invoice_line_ids": [(0, 0, {"product_id": P("FG02").id, "quantity": returned_qty, "price_unit": price})]})
     refund.action_post()
     print("   trả hàng", ret_pick.name, "giấy báo có", refund.name)
 
@@ -447,7 +514,7 @@ def _():
         "commitment_date": at(THU, 6), "order_line": [(0, 0, {"product_id": P("FG01").id, "product_uom_qty": 90})]})
     # Đơn OEM bông lan 300 hộp giao thứ Sáu: route MTO tự sinh lệnh sản xuất riêng
     oem = env["sale.order"].create({
-        "partner_id": C("KH06").id, "client_order_ref": "PO OEM-SAOMAI-1125", "commitment_date": at(date(2026, 11, 20), 9),
+        "partner_id": C("KH06").id, "client_order_ref": "PO OEM-SAOMAI-1125", "commitment_date": at(demo_date(2026, 11, 20), 9),
         "order_line": [(0, 0, {"product_id": P("FG05").id, "product_uom_qty": 300})]})
     oem.action_confirm()
     print("   báo giá", so.name, "| OEM", oem.name, oem.mrp_production_ids.mapped("name"))
@@ -480,7 +547,8 @@ def quarantine_lots(stages=("recall", "expired")):
 
 @section("07_kiem_tra_can_han")
 def _():
-    env["stock.lot"]._bh_cron_check_expiry()
+    # Evaluate the simulated Wednesday explicitly; do not change the server clock or bypass stock locks.
+    env["stock.lot"].search([("expiration_date", "!=", False)])._bh_evaluate(now=at(WED, 16))
     quarantine_lots()
     print("   việc cận hạn:", [(l.lot_id.name, l.stage, l.partner_id.ref or "kho", l.qty) for l in env["bh.expiry.log"].search([])])
 

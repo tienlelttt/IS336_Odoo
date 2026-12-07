@@ -1,0 +1,6 @@
+﻿id,name,active
+bh_enterprise.qc_test_1,Kiểm nguyên liệu mát đầu vào,True
+bh_enterprise.qc_test_2,Kiểm nguyên liệu khô đầu vào,True
+bh_enterprise.qc_test_3,Kiểm mẫu thành phẩm theo lô,True
+bh_enterprise.qc_test_cold,Kiểm thành phẩm lạnh theo lô,True
+bh_enterprise.qc_test_frozen,Kiểm thành phẩm cấp đông theo lô,True

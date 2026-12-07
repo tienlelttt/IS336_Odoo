@@ -145,4 +145,15 @@ Sửa các file `baocao/*.md` (tiêu đề `#` là chương, `##` mục, `###` t
 python tools/md2docx.py "Report - Nhóm 06.docx" baocao/00_mo_dau.md baocao/chuong1.md baocao/chuong2.md baocao/chuong3.md baocao/chuong4.md baocao/chuong5.md baocao/chuong6.md baocao/chuong7.md baocao/chuong8.md baocao/chuong9.md baocao/99_tham_khao_phu_luc.md baocao/phuluc_A_phong_van.md
 ```
 
-Bìa, lề, kiểu chữ lấy từ `tools/mau_bao_cao.docx` (tạo từ báo cáo mẫu IS201 bằng `python tools/tao_mau_bao_cao.py <file mẫu>.docx`; sửa chữ trên bìa trong script đó). Mở file trong Word, đồng ý "cập nhật trường" để mục lục tự sinh (hoặc nhấn chuột phải vào mục lục → Update Field → Update entire table). Điền họ tên 2 bạn, bảng phân công, tỷ lệ đóng góp ở chương 9 trước khi nộp. Nếu Khoa có template riêng: chép nội dung sang template, dùng Heading 1–3 để mục lục vẫn tự động.
+Bìa, lề, kiểu chữ lấy từ `tools/mau_bao_cao.docx` (tạo từ báo cáo mẫu IS201 bằng `python tools/tao_mau_bao_cao.py <file mẫu>.docx`; sửa chữ trên bìa trong script đó). Mở file trong Word, đồng ý "cập nhật trường" để mục lục tự sinh (hoặc nhấn chuột phải vào mục lục → Update Field → Update entire table). Đối chiếu bảng phân công và mức độ hoàn thành ở chương 9 với sheet trước khi nộp. Nếu Khoa có template riêng: chép nội dung sang template, dùng Heading 1–3 để mục lục vẫn tự động.
+
+## Cập nhật kiểm soát liên quy trình — 06/12/2026
+
+- Cài bh_process_control cùng các module hiện có; rebuild_all.sh đã thêm module. Database cũ phải sao lưu rồi nâng cấp bh_api, bh_near_expiry và cài bh_process_control, không chạy script rebuild xóa DB chỉ để nâng cấp.
+- Chạy seed/automation khi dựng mới. Khi nâng cấp dữ liệu cũ, chỉ cập nhật các cấu hình liên quan; không tự cấp lại bằng chứng phê duyệt hoặc QC cho chứng từ lịch sử. Đơn đang chờ phải được duyệt bằng nút mới; nhãn cũ không mở chặn.
+- BH1 chuẩn bị QC khi phiếu nhập sẵn sàng, không phát hiện được việc xe đến. QC chọn phiếu/lệnh và lô, nhập lượng đạt/loại, phạm vi lỗi, căn cứ xử lý rồi xác nhận. Thủ kho chỉ nhận số được chấp thuận. Lô thành phẩm không đạt không được hoàn tất.
+- Cần đặt NVL trước ngày cần theo lead time; sau hàng về đạt phải kiểm lại mới sản xuất. Theo dõi công suất lò, giờ làm nguội/đóng gói và giờ xe xuất phát.
+- Giao một bước vẫn phải có phiếu xe nhận, giao thực tế và mang về. Hàng đã đi xe không được hủy trắng rồi coi là tồn bán được; kiểm lại chất lượng/lô và ghi nhận bàn giao.
+- Đối chiếu PO – nhập đạt – hóa đơn trước ghi sổ; phiếu trả kho và giấy báo có là hai chứng từ liên kết riêng. Thanh toán NCC theo hạn, không chặn sản xuất.
+- Không vượt hộp thoại lô hết hạn để chạy demo. Tuần dựng mới mặc định lấy thứ Bảy kế tiếp; có thể đặt BH_DEMO_START_DATE (YYYY-MM-DD, thứ Bảy) cho môi trường mô phỏng phù hợp. Ảnh/thống kê tháng 11 là snapshot, không phải số liệu mới sau mỗi lần dựng.
+- Đề xuất bổ sung điều kiện bàn giao, trách nhiệm, bài toán tối ưu và ngoại lệ xuyên suốt vào báo cáo đang chờ duyệt; chưa sửa báo cáo.

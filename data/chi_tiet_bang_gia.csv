@@ -1,0 +1,3 @@
+﻿id,pricelist_id/id,applied_on,compute_price,percent_price
+bh_enterprise.pricelist_item_2_1,bh_enterprise.pricelist_2,3_global,percentage,5.0
+bh_enterprise.pricelist_item_3_1,bh_enterprise.pricelist_3,3_global,percentage,8.0

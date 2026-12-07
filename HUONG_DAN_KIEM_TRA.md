@@ -115,3 +115,19 @@ Dữ liệu trong Odoo mô phỏng **tuần đầu đưa Odoo vào vận hành**
 |---|---|---|---|
 | 1 | | | |
 | 2 | | | |
+
+## Kiểm tra bổ sung liên quy trình
+
+| Ca | Thao tác | Kết quả phải có |
+|---|---|---|
+| Công nợ | Nhân viên bán tự gắn nhãn duyệt; thử bấm nút duyệt | Nhãn không mở chặn; người thiếu quyền không duyệt được |
+| Đổi đơn sau duyệt | Giám đốc duyệt, sau đó tăng số lượng/đổi ngày giao | Phê duyệt mất hiệu lực, phải duyệt lại |
+| QC nhận hàng | Chưa QC mà xác nhận nhập; QC nhận một phần; sửa kết quả sau xác nhận | Chặn khi thiếu QC hoặc kết quả đổi; chỉ nhận lượng xác nhận đạt |
+| QC cả lô | Kết quả thất bại, phạm vi cả lô nhưng cố nhập lượng đạt > 0 | Không xác nhận lượng đạt được |
+| Hóa đơn NCC | Nhập quá lượng đã nhận hoặc sai giá PO; sau đó nhập đúng | Sai bị chặn ghi sổ; đúng ghi sổ, không lập trùng lượng đã xuất hóa đơn |
+| Hết hạn | Cố xác nhận giao lô hết hạn, kể cả bỏ qua cảnh báo chuẩn | Bị khóa ở máy chủ |
+| Thành phẩm | Cố hoàn tất lệnh chưa có lượng QC đạt | Bị khóa; lô lỗi đi nhánh cách ly/xử lý |
+| Ngân hàng | Trả thừa; sai nội dung; nhiều số hóa đơn; lặp mã giao dịch | Ghi đủ tiền và phần chưa phân bổ; không thu hai lần |
+| Thu hồi/hủy | Dùng lượng ước tính chưa xác minh; hủy nhiều vị trí; bấm hủy lại | Cập nhật số thực tế, có chứng từ; không âm kho hoặc hủy trùng |
+
+Chạy bộ test trên database riêng theo README của bh_process_control. Không chạy test/rebuild trên database baohan đang dùng.

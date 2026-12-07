@@ -140,5 +140,8 @@ class BhApiController(http.Controller):
             return _json({"success": False, "error": "invalid_json"}, 422)
         if payload.get("transferType", "in") != "in":
             return _json({"success": True, "ignored": "outgoing"})
-        txn = request.env["bh.bank.txn"].sudo()._process(payload)
+        try:
+            txn = request.env["bh.bank.txn"].sudo()._process(payload)
+        except (UserError, ValueError, TypeError) as exc:
+            return _json({"success": False, "error": "invalid_request", "message": str(exc)}, 422)
         return _json({"success": True, "state": txn.state, "invoice": txn.move_id.name or None})

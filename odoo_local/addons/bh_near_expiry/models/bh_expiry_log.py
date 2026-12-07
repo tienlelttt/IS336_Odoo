@@ -38,6 +38,9 @@ class NpExpiryLog(models.Model):
     loss_value = fields.Float("Tổn thất", tracking=True,
                               help="Giá trị mất đi: toàn bộ giá vốn nếu hủy, phần chênh nếu bán giảm giá.")
     scrap_id = fields.Many2one("stock.scrap", "Phiếu hủy", readonly=True)
+    scrap_ids = fields.Many2many("stock.scrap", string="Các phiếu hủy theo vị trí", readonly=True)
+    return_picking_id = fields.Many2one("stock.picking", string="Phiếu thu hồi / trả NCC")
+    resolution_note = fields.Text("Bằng chứng / ghi chú xử lý")
 
     @api.depends("qty", "unit_cost")
     def _compute_value(self):
@@ -47,23 +50,33 @@ class NpExpiryLog(models.Model):
     def action_scrap(self):
         """Tạo và xác nhận phiếu hủy cho phần hàng đang ở kho công ty."""
         for log in self:
+            if log.state == "done":
+                raise UserError("Việc đã hoàn tất, không được hủy lại.")
             if log.partner_id:
                 raise UserError("Hàng đang ở điểm bán: cần thu hồi về kho trước khi hủy.")
-            qty = min(log.qty, log.lot_id.product_qty)
+            qty = log.qty
             if qty <= 0:
                 raise UserError(f"Lô {log.lot_id.name} không còn tồn trong kho.")
-            quant = self.env["stock.quant"].search([
-                ("lot_id", "=", log.lot_id.id), ("location_id.usage", "=", "internal"), ("quantity", ">", 0)], limit=1)
-            scrap = self.env["stock.scrap"].create({
-                "product_id": log.product_id.id,
-                "lot_id": log.lot_id.id,
-                "scrap_qty": qty,
-                "product_uom_id": log.product_id.uom_id.id,
-                "location_id": quant.location_id.id,
-                "origin": f"Cận hạn {log.lot_id.name}",
-            })
-            scrap.action_validate()
-            log.write({"scrap_id": scrap.id, "state": "done", "resolution": "scrapped",
+            quants = self.env["stock.quant"].search([
+                ("lot_id", "=", log.lot_id.id), ("location_id.usage", "=", "internal"), ("quantity", ">", 0)])
+            if sum(max(q.quantity - q.reserved_quantity, 0) for q in quants) < qty:
+                raise UserError("Tồn hoặc lượng giữ hàng đã thay đổi: xác minh và cập nhật lượng cần hủy trước.")
+            scraps = self.env["stock.scrap"]
+            remaining = qty
+            for quant in quants:
+                take = min(remaining, max(quant.quantity - quant.reserved_quantity, 0))
+                if take <= 0:
+                    continue
+                scrap = self.env["stock.scrap"].create({
+                    "product_id": log.product_id.id, "lot_id": log.lot_id.id, "scrap_qty": take,
+                    "product_uom_id": log.product_id.uom_id.id, "location_id": quant.location_id.id,
+                    "origin": f"Cận hạn {log.lot_id.name}"})
+                scrap.action_validate()
+                scraps |= scrap
+                remaining -= take
+                if remaining <= 0:
+                    break
+            log.write({"scrap_id": scraps[:1].id, "scrap_ids": [(6, 0, scraps.ids)], "state": "done", "resolution": "scrapped",
                        "loss_value": qty * log.unit_cost})
         return True
 
@@ -71,5 +84,17 @@ class NpExpiryLog(models.Model):
         for log in self:
             if not log.resolution:
                 raise UserError("Chọn 'Cách xử lý' trước khi đánh dấu hoàn tất.")
+            if log.resolution == "scrapped" and not log.scrap_id:
+                raise UserError("Phải có phiếu hủy thực tế; dùng chức năng Hủy lô.")
+            if log.resolution in ("recalled", "returned_vendor"):
+                picking = log.return_picking_id
+                destination = "supplier" if log.resolution == "returned_vendor" else "internal"
+                lines = picking.move_line_ids.filtered(lambda l: l.lot_id == log.lot_id
+                    and l.location_dest_id.usage == destination
+                    and (log.resolution != "recalled" or l.location_id.usage == "customer"))
+                if picking.state != "done" or sum(lines.mapped("quantity")) < log.qty:
+                    raise UserError("Phải có phiếu thu hồi / trả NCC đã hoàn tất, đúng lô và đủ lượng xác minh.")
+            elif log.resolution != "scrapped" and not log.resolution_note:
+                raise UserError("Ghi bằng chứng xử lý trước khi đóng việc.")
         self.write({"state": "done"})
         return True

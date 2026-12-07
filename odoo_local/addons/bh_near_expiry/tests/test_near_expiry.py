@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from odoo import fields
 from odoo.tests import TransactionCase, tagged
+from odoo.exceptions import UserError
 
 
 @tagged("post_install", "-at_install")
@@ -10,6 +11,9 @@ class TestNearExpiry(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        approver = cls.env.ref("bh_process_control.group_bh_approver", raise_if_not_found=False)
+        if approver:
+            cls.env.user.group_ids |= approver
         cls.stock = cls.env.ref("stock.stock_location_stock")
         cls.product = cls.env["product.product"].create({
             "name": "Bánh bông lan test",
@@ -53,3 +57,15 @@ class TestNearExpiry(TransactionCase):
         self.assertEqual(log.state, "done")
         self.assertEqual(log.loss_value, 4 * 5000)
         self.assertEqual(lot.product_qty, 0)
+
+    def test_scrap_across_locations_and_no_repeat(self):
+        lot = self._lot(3, qty=2)
+        other = self.env["stock.location"].create({"name": "Cách ly kiểm thử", "usage": "internal",
+                                                   "location_id": self.stock.location_id.id})
+        self.env["stock.quant"]._update_available_quantity(self.product, other, 3, lot_id=lot)
+        log = lot._bh_evaluate()
+        log.action_scrap()
+        self.assertEqual(len(log.scrap_ids), 2)
+        self.assertEqual(lot.product_qty, 0)
+        with self.assertRaises(UserError):
+            log.action_scrap()

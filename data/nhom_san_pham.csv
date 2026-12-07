@@ -1,0 +1,12 @@
+﻿id,name,parent_id/id,property_cost_method,property_valuation,removal_strategy_id
+bh_enterprise.category_1,Thành phẩm,,average,real_time,Hết hạn trước xuất trước (FEFO)
+bh_enterprise.category_10,Bao bì,,average,real_time,
+bh_enterprise.category_11,Phụ phẩm,,average,real_time,
+bh_enterprise.category_7,Nguyên vật liệu,,average,real_time,Hết hạn trước xuất trước (FEFO)
+bh_enterprise.category_2,Bánh mì tươi,bh_enterprise.category_1,average,real_time,Hết hạn trước xuất trước (FEFO)
+bh_enterprise.category_3,Bánh ngọt,bh_enterprise.category_1,average,real_time,Hết hạn trước xuất trước (FEFO)
+bh_enterprise.category_4,Bánh lạnh,bh_enterprise.category_1,average,real_time,Hết hạn trước xuất trước (FEFO)
+bh_enterprise.category_5,Bánh khô,bh_enterprise.category_1,average,real_time,Hết hạn trước xuất trước (FEFO)
+bh_enterprise.category_6,Cấp đông,bh_enterprise.category_1,average,real_time,Hết hạn trước xuất trước (FEFO)
+bh_enterprise.category_8,NVL khô,bh_enterprise.category_7,average,real_time,Hết hạn trước xuất trước (FEFO)
+bh_enterprise.category_9,NVL mát,bh_enterprise.category_7,average,real_time,Hết hạn trước xuất trước (FEFO)

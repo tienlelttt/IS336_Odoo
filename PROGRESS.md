@@ -2,6 +2,70 @@
 
 Đọc file này trước khi làm tiếp. Hướng dẫn tự kiểm tra: HUONG_DAN_KIEM_TRA.md; cài đặt: HUONG_DAN_CAI_DAT.md; ôn vấn đáp: KIEN_THUC_VAN_DAP.md.
 
+## Nhập CSV và kiểm chứng trước khi push — 07/12/2026
+
+- Đã nhập thực 27 CSV / 1.433 dòng vào `baohan` bằng importer gốc Odoo; commit thành công, chỉ cập nhật External ID đã có, không tăng số bản ghi.
+- Theo yêu cầu mới, bỏ cột/ghi chú nguồn khỏi gói CSV/JSON/Excel, xóa ghi chú đối tác và tắt nhóm hiển thị nguồn trên form. Quy cách sản phẩm giữ thông tin kỹ thuật. Script seed/export đã đồng bộ để lần chạy sau cho cùng kết quả.
+- Gói hiện có 243 cột trên 22 model; tự ánh xạ, External ID, export và native dry-run đều đạt. 17 kiểm tra master đạt; HTTP 5 vai trò / 9 biểu mẫu đạt. Bộ kiểm thử 36 ca và luồng 30 SKU của R2 vẫn áp dụng cho các kiểm soát nghiệp vụ không thay đổi.
+- Đối chiếu 18 bảng / 1.065 dòng: số tiền, số lượng và liên kết chứng từ giữ nguyên. Import làm Odoo tính lại `shipping_weight` trên 30 phiếu và `is_outdated_bom` trên 1 lệnh dùng BoM cũ; đã phục hồi backup vào DB riêng để xác minh chính xác từng trường, không ghi đè các giá trị tính đúng này bằng số 0 cũ. Khác biệt chi tiết và hash nghiệp vụ nằm trong `backups/baohan_import_20261206/`.
+- Đã fast-forward 3 commit BPMN mới trên GitHub đến `2471033`, giữ nguyên sơ đồ mới; bản BPMN và đặc tả dựng cục bộ trước đồng bộ đã lưu trong backup. Commit này tập trung vào addon, cấu hình, dữ liệu và công cụ import/kiểm chứng.
+- Báo cáo Word và thay đổi cục bộ trong `baocao/` tiếp tục chờ duyệt, không đưa vào commit code. Backup và tệp tạm cũng không đưa lên GitHub.
+
+## Master data R2 và sửa lỗi nghiệp vụ — 06/12/2026
+
+- Đã nâng cấp `bh_process_control` 19.0.2.0.0 và đồng bộ `enterprise_20261206_v2` vào `baohan` sau khi kiểm chứng trên bản sao. Odoo đã khởi động lại và đăng nhập được.
+- Có 91 mã nghiệp vụ (30 FG, 45 RM, 15 PK, 1 BP), cộng dịch vụ giao hàng thành 92 sản phẩm; 60 khách, 20 NCC, 80 người liên hệ, 11 nhân sự; 89 quy tắc bổ sung; 6 trung tâm sản xuất. Thêm nước sản xuất, gelatin, mascarpone, bánh sâm panh và bột lúa mạch đen.
+- Cả 30 thành phẩm có quy cách, khối lượng tịnh/cả bì, thể tích và công thức riêng theo nhóm. 30 BoM R2: 324 thành phần, 118 công đoạn, 30 dòng phụ phẩm, đạt cân bằng khối lượng và giới hạn hao hụt. Giữ 30 BoM cũ ở trạng thái lưu trữ; lệnh chưa hoàn tất còn dùng bản cũ cần lập lại/chọn R2. Không ghi lại lịch sử sản xuất.
+- Đã sửa QC nguyên liệu không theo lô theo phiếu/sản phẩm và tổng lượng nhận; QC theo lô giữ kiểm đúng lô. Thêm QC lạnh/cấp đông và đơn vị °C: 5 bộ, 16 câu hỏi, 22 đáp án. Đây là ngưỡng/công thức giả định cần xác nhận khi triển khai thật.
+- Địa chỉ/điện thoại/email mô phỏng đã bổ sung cho 80 công ty + 80 liên hệ theo chấp thuận của người dùng, đánh dấu nguồn giả lập, email `.example`. Tắt xác nhận nhập qua SMS/email trong môi trường local. Không tạo MST hoặc tài khoản ngân hàng giả.
+- Odoo 19 tính `uom.rounding` từ `Product Unit`; đã loại trường chỉ đọc này khỏi CSV, không ghi đè giá trị tính toán. Cấu hình số lượng/khối lượng/thể tích 6 chữ số và kiểm quy đổi thùng 20 ↔ đơn vị. Khối lượng tịnh là trường tính từ dữ liệu nguồn, không nhập ngược.
+- Gói bàn giao: 27 CSV UTF-8 BOM, JSON/manifest và Excel 27 sheet, tổng 1.433 dòng. Import gốc Odoo trên cả bản sao và `baohan`: 249 cột/22 model tự ánh xạ chính xác, không lỗi, đủ External ID; export gốc có đúng cấu trúc. Thứ tự nhập theo manifest; gói yêu cầu database đã bootstrap.
+- Kiểm thử: 36/36 ca addon đạt trên DB riêng; 17 kiểm tra master và 13 kiểm soát nghiệp vụ đạt trên `baohan` có rollback. Luồng vai trò thật cho đủ 30 SKU đạt mua từ 20 NCC → QC/nhập → sản xuất → giao → hóa đơn, thanh toán đủ/một phần và không âm kho; chứng từ thử rollback. HTTP 5 vai trò/9 biểu mẫu và asset đều đạt.
+- Hash 18 bảng giao dịch, 1.065 dòng, trước/sau trùng khớp. Ngoại lệ đối chiếu chỉ gồm metadata ghi sửa, cache hạn dùng và nhãn tên đối tác hóa đơn; giữ số tiền/số lượng/khóa liên kết. Workbook lưu/mở lại so sánh mọi ô dữ liệu, kiểm font/công thức và preview đủ 27 sheet.
+- Đã dọn DB/filestore diễn tập, container bảo trì, dump/thư mục tạm và 115 cache đã xác minh có mã nguồn; giữ bản sao lưu và bằng chứng.
+- Sao lưu DB/filestore và bằng chứng: `backups/baohan_business_fix_20261206_165854/`. Chưa tạo lịch sử giao dịch 6 tháng; Word/nguồn `baocao/` giữ nguyên để chờ duyệt. Các mục bên dưới là nhật ký phiên bản trước.
+
+## Làm giàu và số hóa master data — 06/12/2026
+
+- Theo yêu cầu làm rõ của người dùng, bước này tập trung vào master data để import, giữ lịch sử giao dịch hiện có. Mốc 6 tháng đã thống nhất là phạm vi lịch sử dự kiến; chưa tạo thêm chứng từ của cả 6 tháng trong gói master này.
+- Đã sao lưu DB/filestore, phục hồi và thử trên bh_enterprise_stage_20261206 trước khi đồng bộ có chọn lọc vào baohan. Bản sao lưu: backups/baohan_enterprise_20261206_133210/.
+- Master hiện có 86 mã nghiệp vụ (30 FG, 40 RM, 15 PK, 1 BP), cộng 1 dịch vụ giao hàng hệ thống; 60 khách, 20 NCC, 80 liên hệ B2B, 11 nhân sự trong Danh bạ (8 tài khoản có sẵn + 3 liên hệ), 30 BoM với 267 dòng thành phần/99 công đoạn/24 dòng phụ phẩm; 84 quy tắc bổ sung; 64 dòng giá NCC gồm 55 thông thường và 9 từ thỏa thuận mua.
+- Dùng đủ 11 tên người dùng cung cấp để phân vai trong dữ liệu dự án. Giữ login/quyền, mã KH/NCC/FG/RM/PK và chứng từ. Tên đối tác tự nhiên, bỏ nhãn KH/NCC mẫu. Không tự bịa MST, điện thoại hay tài khoản ngân hàng. Dữ liệu kinh doanh vẫn là giả lập, được ghi rõ nguồn gốc trong data/README.md.
+- Đã chuẩn hóa External ID bh_enterprise.*, quan hệ cha/con và thứ tự nhập; xuất 26 CSV UTF-8 BOM, Excel 26 sheet và JSON có kiểu dữ liệu, tổng 896 dòng import. Sửa cờ product_selectable và ghi route trên template để tuyến Mua/Sản xuất/MTO hiển thị và xuất đúng. Nguyên liệu/bao bì không bán có giá bán 0 thay mặc định 1 đồng.
+- Kiểm tra trực tiếp: 13 kiểm chứng master/import đạt; import thử đủ 26 bảng/896 dòng, rollback và không tăng số bản ghi. Kiểm soát nghiệp vụ hiện có 13/13 đạt với rollback; HTTP 5 vai trò/6 biểu mẫu/3 bundle đạt. Workbook lưu/mở lại có cùng toàn bộ giá trị, đã kiểm font/công thức và xem preview các sheet.
+- Đối chiếu SHA-256 18 bảng giao dịch trước/sau trùng khớp, 1.065 dòng. Loại trừ write_date/write_uid, hai trường cache hạn dùng theo thời gian của stock_lot và invoice_partner_display_name (tên hiển thị tự đổi theo đối tác); không loại số tiền, số lượng hoặc khóa liên kết. Quy tắc bổ sung thuộc master nên không nằm trong 18 bảng giao dịch này.
+- Script: seed_enterprise_master.py, export_enterprise_master.py, export_import_files.py, export_master_workbook.mjs, verify_enterprise_master.py, audit_master_preservation.py. seed_data.py mặc định core để giữ tuần mô phỏng cũ; master mở rộng đặt BH_MASTER_SCOPE=enterprise. Rebuild bổ sung master sau demo core; không chạy rebuild trên DB cần giữ.
+- Báo cáo Word và nguồn baocao giữ nguyên bản đang chờ duyệt. Không dựng lại báo cáo trong lần làm giàu master.
+
+## Đã nâng cấp và kiểm chứng baohan — 06/12/2026
+
+- Đã sao lưu DB bằng pg_dump định dạng custom và filestore 522 tệp; phục hồi bản dump thành DB diễn tập để xác minh bản sao lưu dùng được, thử nâng cấp/cấu hình/kiểm chứng trước khi áp dụng DB chính.
+- Đã cài bh_process_control 19.0.1.0.0; nâng cấp bh_api và bh_near_expiry lên 19.0.1.1.0 trực tiếp trên baohan. Đã cấp quyền duyệt cho giám đốc, bật QC cho 29 sản phẩm, đánh dấu Khu cách ly, gắn 12 QC với phiếu/lệnh/lô theo chứng từ có sẵn, cập nhật 6 automation. Không cấp phê duyệt công nợ hoặc chứng nhận QC lịch sử.
+- Đã chạy 13 kiểm chứng trực tiếp trên baohan bằng vai trò thật, toàn bộ thao tác nghiệp vụ thử rollback: kiểm quyền, 6 biểu mẫu, chặn đơn nợ quá hạn, cấm người thiếu quyền duyệt, duyệt mất hiệu lực sau sửa đơn, chặn nhập thiếu QC, nhận một phần, chặn hóa đơn sai lượng/giá, ghi sổ hóa đơn khớp, chuyển khoản trả thừa/trùng, chặn hoàn tất lệnh chưa đủ điều kiện, cấm thủ kho tự duyệt hủy.
+- Đăng nhập HTTP thành công 5 vai trò (giám đốc, kinh doanh, QC, thủ kho, kế toán); tải 6 form và 3 bundle JS/CSS thành công. Dịch vụ odoo_local-odoo-1 đã hoạt động lại tại http://localhost:8069 cùng PostgreSQL.
+- Đối chiếu SHA-256 dữ liệu các cột nghiệp vụ cũ của 19 bảng trước/sau nâng cấp và sau kiểm chứng: trùng khớp; loại trừ write_date/write_uid và các cột mới để cập nhật metadata. Vẫn có 26 đơn bán, 3 đơn mua, 11 lệnh sản xuất, 16 hóa đơn/điều chỉnh; không lưu chứng từ thử. Thay đổi cấu hình, liên kết truy vết mới và nhật ký đăng nhập là kết quả nâng cấp/xác minh dự kiến.
+- Sau khi khởi động, cron tính lại bh_days_left và bh_remaining_pct cho 19 lô theo ngày hiện tại. Đã đối chiếu lại đủ 19 bảng với bản phục hồi từ backup: dữ liệu nghiệp vụ trùng khớp khi loại thêm hai trường thời gian tính sẵn này; hạn dùng gốc, số lượng tồn và chứng từ không đổi. Bằng chứng: business-verified.json và derived-changes.json.
+- Đã thêm -d baohan vào lệnh dịch vụ để cron chỉ dùng DB chính; đã xóa DB/filestore diễn tập và container bảo trì sau xác minh.
+- Bản sao lưu và biên bản: backups/baohan_process_control_20261206_124011/manifest.json (dump, filestore, dấu trước/sau, verification.json, http-verification.json, upgrade.log). Giữ bộ này để phục hồi và đối chiếu; không coi là tệp tạm.
+- Script tái lập: scripts/upgrade_process_control.py, scripts/verify_process_control_upgrade.py và scripts/verify_process_control_http.py. Không dùng rebuild_all.sh để nâng cấp DB cần giữ; không chạy bộ --test-enable trên baohan.
+- Báo cáo Word giữ nguyên SHA-256 cbdad166fbe8566a1162188182bd60b1f727aaef9a3843c2bdf1b8e32cd4398b; baocao/*.md chưa chỉnh tiếp, vẫn chờ người dùng duyệt.
+
+## Kiểm soát liên quy trình — 06/12/2026 (trước nâng cấp DB)
+
+- Đã bổ sung addon bh_process_control: duyệt công nợ theo quyền và nội dung đơn; chặn sửa cam kết trực tiếp sau xác nhận; QC gắn phiếu/lệnh/lô và lượng đạt/loại; khóa nhận/hoàn tất khi thiếu QC hoặc NVL; khóa lô hết hạn/rút kệ/thu hồi; hàng trả phải vào cách ly và kiểm lại trước giải phóng; khóa ghi sổ hóa đơn mua theo lượng nhận khi lệch NCC/giá/lượng.
+- bh_api ghi đủ khoản chuyển, giữ phần trả thừa/chưa phân bổ, chặn dữ liệu tiền sai và tránh tự khớp giao dịch có nhiều số hóa đơn. bh_near_expiry ghi lượng khách đã giao chưa trả là ước lượng; hủy theo từng vị trí, chống hủy trùng; đóng việc thu hồi cần chứng từ.
+- Đã đồng bộ 6 BPMN và PNG với nguồn tools/bpmn_specs.py. QT0 dùng các giai đoạn; nhánh hóa đơn NCC độc lập, thiếu NVL quay lại kiểm đủ, QC không đạt không đi tiếp vào thành phẩm bán được.
+- Kiểm thử trên DB riêng bh_flow_test_20261206: 33 test đạt, 0 lỗi (bh_api: 15, bh_near_expiry: 4, bh_process_control: 14). Đã chạy đủ 9 phần seed/demo: PO P00016 đặt 2.157 quả trứng, nhận đạt 2.097, hóa đơn 2.097, BILL/2026/12/0001 giá trị 7.150.770 đã trả; QC liên kết 12 phiếu/lệnh; hàng trả giữ lô gốc, có giấy báo có; cận hạn có phiếu cách ly. Đây là số liệu kiểm thử mới, không thay số snapshot tháng 11 trong báo cáo.
+- Chỉ thực thi trên DB kiểm thử, chưa cài/nâng cấp vào baohan. Khi áp dụng DB cũ phải sao lưu và nâng cấp bh_api,bh_near_expiry, cài bh_process_control rồi cập nhật quyền/flag QC/khu cách ly và automation có chọn lọc. Không chạy rebuild_all.sh trên DB cần giữ; không tự cấp bằng chứng duyệt/QC lịch sử.
+- Người dùng yêu cầu duyệt trước khi sửa báo cáo: đã khôi phục Word khớp SHA-256 bản trước lần sửa, giữ nguyên các sửa cục bộ ban đầu trong baocao/*.md. Chưa áp dụng đề xuất mục tích hợp, ngoại lệ và tối ưu vào báo cáo. Chỉ sửa nội dung báo cáo sau khi người dùng duyệt.
+
+## Đồng bộ và dọn tệp — 04/12/2026
+
+- Đã fetch/prune và pull `main` theo `--ff-only`: HEAD trùng `origin/main` tại `279a201`; không có commit mới cần áp dụng. Đồng bộ cấu hình và checkout 5 submodule OCA đúng commit ghim; cả 5 sạch.
+- Giữ nguyên 10 tệp đã sửa cục bộ trước nhiệm vụ, gồm báo cáo Word; giữ ghi chú cá nhân `PROMPT_PHIEN_MOI.md` và tài liệu/dữ liệu nguồn. Mục tiến độ này được bổ sung trong đợt dọn.
+- Rà soát cấu hình Docker, manifest addon, script tái dựng DB/báo cáo và tham chiếu tài liệu; giữ toàn bộ thư mục mã nguồn theo cấu trúc repository. Đã xóa 14 tệp bytecode Python trong addon tự viết (7 thư mục `__pycache__`); mã nguồn tương ứng đều còn đủ. `.gitignore` đã chặn bytecode và các tệp tạm thường gặp.
+- Đợt dọn toàn workspace và cấu trúc tổng thể được ghi tại `../../HANDOFF.md`. Không dựng lại DB, không chạy demo hoặc ghi lại báo cáo trong lần này.
+
 ## Quyết định đã chốt (18/11/2026)
 - Case: Công ty TNHH Bánh Bảo Hân (cơ sở thật, MST 0314345823, TP Thủ Đức). Thông tin công khai có trích nguồn; số liệu nội bộ ghi "(giả định)". KHÔNG viết biên bản phỏng vấn giả. Bộ câu hỏi: baocao/phuluc_A_phong_van.md.
 - Nhóm 3 người: 24521769 (Lê Thị Thanh Tiền), 24521817 (Đoàn Thị Thùy Trang), 24520442 (Phạm Tuấn Hải).
@@ -15,8 +79,8 @@
 
 ## Môi trường
 - odoo_local/docker-compose.yml: Postgres 16 + odoo:19.0, cổng 8069, mount ./addons và ./oca.
-- DB chính: `baohan` (đã cài sale_management, purchase, stock, mrp, account, l10n_vn, crm, website_sale, base_automation, product_expiry, bh_near_expiry, bh_api, theme_custom_website; tiếng Việt). Theme đã áp lên website.
-- Chỉ còn DB `baohan` (DB thử bh_test, np_test đã xóa 19/11). Server chạy với `--db-filter=^baohan$` để API/webhook không bị hỏi chọn DB.
+- DB chính: `baohan` (đã cài sale_management, purchase, stock, mrp, account, l10n_vn, crm, website_sale, base_automation, product_expiry, bh_near_expiry, bh_api, bh_process_control, theme_custom_website; tiếng Việt). Theme đã áp lên website.
+- Chỉ còn DB `baohan` (DB thử bh_test, np_test đã xóa 19/11). Server chạy với `--db-filter=^baohan$ -d baohan` để API/webhook không bị hỏi chọn DB và cron chỉ chạy DB chính.
 - Odoo 19: định giá kho 'Perpetual (at invoicing)' ghi bút toán kho lúc lập hóa đơn. use/removal/alert_time là số ngày TRƯỚC hạn dùng.
 - Lệnh chạy từ Git Bash phải có `MSYS_NO_PATHCONV=1`. Cài/test module: `docker compose run --rm -T odoo -- -d <db> -i <module> --test-tags /<module> --stop-after-init` (cách truyền mật khẩu DB trên dòng lệnh bị bộ phân loại quyền chặn).
 - Đổi SCSS mà trang vẫn báo lỗi cũ: `docker compose restart odoo` rồi xóa ir_attachment có url '/web/assets/%'. libsass của Odoo không tính được clamp() trộn rem+vw → bọc unquote("clamp(...)").
@@ -54,7 +118,8 @@ Lưu ý kỹ thuật thêm:
 
 - 19/11 (phiên sau): đã điền phân công chương 9 theo lựa chọn của nhóm: A – Đoàn Thị Thùy Trang (QT1, phải thu, bh_api, website), B – Lê Thị Thanh Tiền (QT3, cận hạn, JSON-2), C – Phạm Tuấn Hải (QT2, kho/kiểm kê, phải trả, Automation, XML-RPC); đóng góp Tiền 34%, Trang 33%, Hải 33%. Ghi tên vào bảng API 7.4.2, README, RA_SOAT mục 6.2 (Website chuyển sang A). Đã dựng lại docx. Việc tiếp: mở Word cập nhật mục lục, soát trang, xuất PDF.
 - 19/11: đổi định dạng báo cáo theo mẫu IS201 người dùng chỉ định (Drive, file 57 MB ở DoAn_Nhom6/, ngoài repo): tools/tao_mau_bao_cao.py tạo tools/mau_bao_cao.docx (bìa có khung, logo; lề 3,5/2/3/3,5 cm; số trang từ chương 1). Bỏ baocao/00_bia.md (bìa nằm trong mẫu, có thêm dòng GV hướng dẫn). Phần đầu theo mẫu: Lời cảm ơn → Nhận xét GV → Bảng phân công, đánh giá → Mục lục → Danh mục hình (52 hình, style Caption) → Tóm tắt. Không có danh mục bảng vì bảng chưa có chú thích. Người dùng yêu cầu chỉ làm Word, KHÔNG xuất PDF. Chưa soát hiển thị trong Word.
-- 19/11: sửa định dạng theo phản hồi: danh sách thụt treo 0,9 cm giãn 1,5 (bỏ List Paragraph của mẫu); bảng vừa khổ 15,5 cm, cột theo độ dài chữ, lặp dòng tiêu đề, chữ trong ô giãn 1,15; ảnh rộng 15,5 cm. Chú thích 'Hình x.y:' và 'Bảng x.y:' đánh số bằng trường SEQ ( 1 đầu mỗi chương); 58 bảng có chú thích (dòng 'Bảng: ...' trong md; bảng phân công ở trang đầu không đánh số như mẫu); Danh mục hình, Danh mục bảng là TOC \c. Logo mờ nền trang là của header mẫu, giữ nguyên.
+- 19/11: sửa định dạng theo phản hồi: danh sách thụt treo 0,9 cm giãn 1,5 (bỏ List Paragraph của mẫu); bảng vừa khổ 15,5 cm, cột theo độ dài chữ, lặp dòng tiêu đề, chữ trong ô giãn 1,15; ảnh rộng 15,5 cm. Chú thích 'Hình x.y:' và 'Bảng x.y:' đánh số bằng trường SEQ (
+ 1 đầu mỗi chương); 58 bảng có chú thích (dòng 'Bảng: ...' trong md; bảng phân công ở trang đầu không đánh số như mẫu); Danh mục hình, Danh mục bảng là TOC \c. Logo mờ nền trang là của header mẫu, giữ nguyên.
 - 19/11: theo phản hồi: chữ trong bảng 13 (bằng thân bài), dòng tiêu đề bảng canh giữa; ô có nhiều ý ngăn bằng '; ' tự tách mỗi ý một dòng có '-'; gạch đầu dòng thân bài đổi '•' thành '-'. Commit không kèm dòng Co-Authored-By (quy tắc CLAUDE.md của người dùng); đã viết lại 4 commit chưa push để bỏ dòng này.
 - 19/11: so với báo cáo Nhóm 10 (../Report - Nhóm 10.pdf), đã bổ sung: danh mục từ viết tắt; mục 1.11 các bên liên quan và nhân sự dự án; mục 1.12 sản phẩm chuyển giao và tiêu chí thành công; mục 2.2.5 ưu, nhược điểm Odoo; mục 3.8 BPMN tổng quan hệ thống (bpmn/QT0_tong_quan.bpmn + .png, phần tử callActivity cho 5 quy trình con) kèm bảng đặc tả. Phỏng vấn mô phỏng chuyển từ Phụ lục B lên mục 1.6 (trước quy trình hiện tại 1.7 và bài toán 1.8), Phụ lục B chỉ còn mẫu biên bản; mục 1.6-1.10 cũ đánh lại thành 1.7-1.11, căn cứ pháp lý thành 1.13. Sửa mục tiêu kiểm kê bỏ 'quét mã vạch' (Barcode ngoài phạm vi). BPMN QT0 chưa mở thử bằng Camunda desktop.
 - 19/11: BPMN vẽ lại kiểu sơ đồ mẫu người dùng đưa (../Quy trình bán hàng.bpmn): ảnh trắng đen; khách hàng, nhà cung cấp, ngân hàng là pool riêng nối bằng message flow (nét đứt); công ty có message start event 'Nhận đơn'; biểu tượng user/service/send như Camunda thay cho chữ; bộ sinh tự chọn đường tránh hộp, nhánh cổng ra từ đỉnh riêng, nhãn cổng tránh đường. QT4 sắp lại lane (kiểm kê ở lane dưới), nhánh giảm giá có kết thúc riêng. Trong Word mỗi sơ đồ BPMN nằm trên trang ngang riêng (section ngang, số trang chạy tiếp). Chưa mở thử bằng Camunda desktop.

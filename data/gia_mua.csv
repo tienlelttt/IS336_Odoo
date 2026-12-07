@@ -1,0 +1,61 @@
+﻿id,product_tmpl_id,partner_id/id,price,delay,min_qty,currency_id
+bh_enterprise.supplier_price_PK01,Túi in nhãn bánh mì,bh_enterprise.vendor_NCC06,600.0,5,0.0,VND
+bh_enterprise.supplier_price_PK02,Hộp nhựa bánh ngọt,bh_enterprise.vendor_NCC06,2500.0,5,0.0,VND
+bh_enterprise.supplier_price_PK03,Khay giấy,bh_enterprise.vendor_NCC06,1500.0,5,0.0,VND
+bh_enterprise.supplier_price_PK04,Túi zip cookies,bh_enterprise.vendor_NCC06,1200.0,5,0.0,VND
+bh_enterprise.supplier_price_PK05,Thùng carton,bh_enterprise.vendor_NCC06,6000.0,5,0.0,VND
+bh_enterprise.supplier_price_PK06,Màng co đế pizza,bh_enterprise.vendor_NCC06,400.0,5,0.0,VND
+bh_enterprise.supplier_price_PK07,Túi giấy croissant,bh_enterprise.vendor_NCC13,450.0,2,0.0,VND
+bh_enterprise.supplier_price_PK08,Cốc giấy muffin,bh_enterprise.vendor_NCC13,350.0,2,0.0,VND
+bh_enterprise.supplier_price_PK09,Hộp giấy brownie,bh_enterprise.vendor_NCC13,2800.0,2,0.0,VND
+bh_enterprise.supplier_price_PK10,Hộp cookies 200g,bh_enterprise.vendor_NCC14,2200.0,3,0.0,VND
+bh_enterprise.supplier_price_PK11,Hộp bánh lạnh 6 ngăn,bh_enterprise.vendor_NCC14,4500.0,3,0.0,VND
+bh_enterprise.supplier_price_PK12,Tem niêm phong,bh_enterprise.vendor_NCC14,120.0,3,0.0,VND
+bh_enterprise.supplier_price_PK13,Túi hút chân không,bh_enterprise.vendor_NCC19,700.0,4,0.0,VND
+bh_enterprise.supplier_price_PK14,Khay nhôm tart,bh_enterprise.vendor_NCC19,300.0,4,0.0,VND
+bh_enterprise.supplier_price_PK15,Túi giấy burger,bh_enterprise.vendor_NCC19,500.0,4,0.0,VND
+bh_enterprise.supplier_price_RM01,Bột mì số 11,bh_enterprise.vendor_NCC01,17500.0,2,0.0,VND
+bh_enterprise.supplier_price_RM02,Bột mì số 8 (bánh ngọt),bh_enterprise.vendor_NCC01,19500.0,2,0.0,VND
+bh_enterprise.supplier_price_RM03,Đường cát trắng,bh_enterprise.vendor_NCC01,21500.0,2,0.0,VND
+bh_enterprise.supplier_price_RM04,Muối tinh,bh_enterprise.vendor_NCC01,8000.0,2,0.0,VND
+bh_enterprise.supplier_price_RM05,Men khô instant,bh_enterprise.vendor_NCC02,120000.0,3,0.0,VND
+bh_enterprise.supplier_price_RM06,Bột nở,bh_enterprise.vendor_NCC02,90000.0,3,0.0,VND
+bh_enterprise.supplier_price_RM07,Bơ lạt,bh_enterprise.vendor_NCC03,205000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM08,Trứng gà,bh_enterprise.vendor_NCC04,3100.0,1,0.0,VND
+bh_enterprise.supplier_price_RM09,Sữa tươi không đường,bh_enterprise.vendor_NCC03,31000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM10,Kem tươi whipping,bh_enterprise.vendor_NCC03,118000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM11,Phô mai mozzarella,bh_enterprise.vendor_NCC03,190000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM12,Xúc xích,bh_enterprise.vendor_NCC05,110000.0,2,0.0,VND
+bh_enterprise.supplier_price_RM13,Sốt cà chua pizza,bh_enterprise.vendor_NCC05,60000.0,2,0.0,VND
+bh_enterprise.supplier_price_RM14,Dầu ăn,bh_enterprise.vendor_NCC01,44000.0,2,0.0,VND
+bh_enterprise.supplier_price_RM15,Socola chip,bh_enterprise.vendor_NCC02,180000.0,3,0.0,VND
+bh_enterprise.supplier_price_RM16,Bột cacao,bh_enterprise.vendor_NCC02,150000.0,3,0.0,VND
+bh_enterprise.supplier_price_RM17,Ngũ cốc nguyên cám,bh_enterprise.vendor_NCC01,39000.0,2,0.0,VND
+bh_enterprise.supplier_price_RM18,Hạnh nhân lát,bh_enterprise.vendor_NCC07,190000.0,4,0.0,VND
+bh_enterprise.supplier_price_RM19,Hạt óc chó,bh_enterprise.vendor_NCC07,230000.0,4,0.0,VND
+bh_enterprise.supplier_price_RM20,Yến mạch cán dẹt,bh_enterprise.vendor_NCC20,55000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM21,Chocolate đen 55%,bh_enterprise.vendor_NCC08,165000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM22,Chocolate trắng,bh_enterprise.vendor_NCC08,145000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM23,Nho khô,bh_enterprise.vendor_NCC09,95000.0,2,0.0,VND
+bh_enterprise.supplier_price_RM24,Mứt việt quất,bh_enterprise.vendor_NCC09,125000.0,2,0.0,VND
+bh_enterprise.supplier_price_RM25,Mứt dâu,bh_enterprise.vendor_NCC09,85000.0,2,0.0,VND
+bh_enterprise.supplier_price_RM26,Bột quế,bh_enterprise.vendor_NCC15,180000.0,4,0.0,VND
+bh_enterprise.supplier_price_RM27,Tinh chất vani,bh_enterprise.vendor_NCC15,160000.0,4,0.0,VND
+bh_enterprise.supplier_price_RM28,Bột bắp,bh_enterprise.vendor_NCC16,28000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM29,Bột custard,bh_enterprise.vendor_NCC10,65000.0,3,0.0,VND
+bh_enterprise.supplier_price_RM30,Bột phô mai,bh_enterprise.vendor_NCC10,135000.0,3,0.0,VND
+bh_enterprise.supplier_price_RM31,Kem phô mai,bh_enterprise.vendor_NCC11,145000.0,4,0.0,VND
+bh_enterprise.supplier_price_RM32,Sữa đặc,bh_enterprise.vendor_NCC11,55000.0,4,0.0,VND
+bh_enterprise.supplier_price_RM33,Chà bông heo,bh_enterprise.vendor_NCC12,180000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM34,Thịt nguội,bh_enterprise.vendor_NCC12,120000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM35,Dừa sấy,bh_enterprise.vendor_NCC20,65000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM36,Bột trà xanh,bh_enterprise.vendor_NCC18,320000.0,3,0.0,VND
+bh_enterprise.supplier_price_RM37,Cà phê hòa tan làm bánh,bh_enterprise.vendor_NCC18,210000.0,3,0.0,VND
+bh_enterprise.supplier_price_RM38,Nước cam cô đặc,bh_enterprise.vendor_NCC17,65000.0,2,0.0,VND
+bh_enterprise.supplier_price_RM39,Mè trắng,bh_enterprise.vendor_NCC20,70000.0,1,0.0,VND
+bh_enterprise.supplier_price_RM40,Men bánh ngọt chịu đường,bh_enterprise.vendor_NCC02,135000.0,3,0.0,VND
+bh_enterprise.supplier_price_RM41,Nước tinh khiết dùng sản xuất,bh_enterprise.vendor_NCC17,800.0,2,0.0,VND
+bh_enterprise.supplier_price_RM42,Gelatin bột thực phẩm,bh_enterprise.vendor_NCC10,280000.0,3,0.0,VND
+bh_enterprise.supplier_price_RM43,Phô mai mascarpone,bh_enterprise.vendor_NCC11,210000.0,4,0.0,VND
+bh_enterprise.supplier_price_RM44,Bánh sâm panh dùng tiramisu,bh_enterprise.vendor_NCC10,90000.0,3,0.0,VND
+bh_enterprise.supplier_price_RM45,Bột lúa mạch đen,bh_enterprise.vendor_NCC16,35000.0,1,0.0,VND

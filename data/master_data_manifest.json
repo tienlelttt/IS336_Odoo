@@ -1,0 +1,177 @@
+{
+  "version": "enterprise_20261206_v2",
+  "database": "baohan",
+  "external_prerequisites": [
+    "base.vn",
+    "mrp.route_warehouse0_manufacture",
+    "purchase_stock.route_warehouse0_buy",
+    "stock.route_warehouse0_mto",
+    "uom.product_uom_kgm",
+    "uom.product_uom_litre",
+    "uom.product_uom_unit"
+  ],
+  "tables": [
+    {
+      "file": "nhom_san_pham.csv",
+      "model": "product.category",
+      "rows": 11,
+      "sha256": "b34f322e724e41c258e05a816a62811e841f7d04c96a68556e7785d148574620"
+    },
+    {
+      "file": "tuyen_giao.csv",
+      "model": "res.partner.category",
+      "rows": 5,
+      "sha256": "7468ea1cf6eb01ecb61756d2828be056c703dc29f6ad2da711e024da83b8a771"
+    },
+    {
+      "file": "bang_gia.csv",
+      "model": "product.pricelist",
+      "rows": 3,
+      "sha256": "e2b9550e6c8e33a451e6e79f6e7f0c8f5c1b1c2b4dc57855171e2f345cbb8944"
+    },
+    {
+      "file": "trung_tam_san_xuat.csv",
+      "model": "mrp.workcenter",
+      "rows": 6,
+      "sha256": "2613fd49a62114d2e00d9689b7ea2fa07a58b86470ce08b9a7665494a699bde3"
+    },
+    {
+      "file": "dieu_khoan_thanh_toan.csv",
+      "model": "account.payment.term",
+      "rows": 2,
+      "sha256": "6afa044bf92fe3c23afb981aa48bb7692cc2e849867cc5c7e7ef27a364b1ad96"
+    },
+    {
+      "file": "kho.csv",
+      "model": "stock.warehouse",
+      "rows": 1,
+      "sha256": "90367895c0224d222ab18794a612354b39a883e1c648961ada2d84105e68e013"
+    },
+    {
+      "file": "vi_tri_kho.csv",
+      "model": "stock.location",
+      "rows": 10,
+      "sha256": "00afd3605fa6dfa9131fbf06e31c036c50f937107d37071c1752ddf394f8ce8a"
+    },
+    {
+      "file": "bo_kiem_tra_qc.csv",
+      "model": "qc.test",
+      "rows": 5,
+      "sha256": "ab4efe94ef271d48ef30594dabe1fd89048c5606b7b829281563d856964d87e9"
+    },
+    {
+      "file": "don_vi_tinh.csv",
+      "model": "uom.uom",
+      "rows": 2,
+      "sha256": "b51cdca1ec3864ff559b0cb3c6880e82650922d0096fee6b257a6789020a5e6a"
+    },
+    {
+      "file": "chi_tiet_bang_gia.csv",
+      "model": "product.pricelist.item",
+      "rows": 2,
+      "sha256": "b1afca5bd37ba90ac850b236233314ce8b6d0e4a437b9e202222b0a58414773c"
+    },
+    {
+      "file": "nha_cung_cap.csv",
+      "model": "res.partner",
+      "rows": 20,
+      "sha256": "6e9cf08669880f2ccef88a62c19f424c04a6c473f882a934e020501e55f665c6"
+    },
+    {
+      "file": "khach_hang.csv",
+      "model": "res.partner",
+      "rows": 60,
+      "sha256": "8aa47a1716bae554cebb5bce5d56a3a956491ebd8b410b4092b5dfbba83b7f3e"
+    },
+    {
+      "file": "nhan_su.csv",
+      "model": "res.partner",
+      "rows": 11,
+      "sha256": "0a98bb8d173a414e2ed542f62d6c243437299a38cce07673abbab253ddb2fd12"
+    },
+    {
+      "file": "san_pham_thanh_pham.csv",
+      "model": "product.product",
+      "rows": 30,
+      "sha256": "d5f97659d8e7054afee7d8cdf872ad402a2eb6d3d516a073546d6098d9acd1ff"
+    },
+    {
+      "file": "nguyen_vat_lieu.csv",
+      "model": "product.product",
+      "rows": 60,
+      "sha256": "42e4c571c195369d7aff6e7d7505dafdc2f019585df47363cc0d5d86bf560dda"
+    },
+    {
+      "file": "phu_pham.csv",
+      "model": "product.product",
+      "rows": 1,
+      "sha256": "85c38b409ea0ac33da486ac9e2acff6aac9479a6ce81c0ea7baab659b3b81757"
+    },
+    {
+      "file": "cau_hoi_qc.csv",
+      "model": "qc.test.question",
+      "rows": 16,
+      "sha256": "71c5de26f767611c2defa78e3f45b9bfe0b89dd5b8578a3c3fb42d872187b2d7"
+    },
+    {
+      "file": "quy_tac_can_han.csv",
+      "model": "bh.expiry.rule",
+      "rows": 7,
+      "sha256": "22f89e3c2ea5d926e5b3a7cbadde8e922358d7fabbfd883345d0383993ab440f"
+    },
+    {
+      "file": "nguoi_lien_he.csv",
+      "model": "res.partner",
+      "rows": 80,
+      "sha256": "3adafb7dd8cfd16afb1dd6a778e81475d1f029c3242e6ef7049d918fcfbf99eb"
+    },
+    {
+      "file": "tai_khoan.csv",
+      "model": "res.users",
+      "rows": 8,
+      "sha256": "7ff9acddda2e92dd629865f051245a896ffadcb3ba609efbb5beb0a81103f4bb"
+    },
+    {
+      "file": "gia_mua.csv",
+      "model": "product.supplierinfo",
+      "rows": 60,
+      "sha256": "3b77c5d675b03f460ca2e51155e80dae790f997f5e927d7793978fbdadcbfc73"
+    },
+    {
+      "file": "dinh_muc.csv",
+      "model": "mrp.bom",
+      "rows": 60,
+      "sha256": "a10bc7ed967437c2a995f338abc2ef6dfaa519314f18b98858b77dce649ad4d5"
+    },
+    {
+      "file": "bo_sung_hang.csv",
+      "model": "stock.warehouse.orderpoint",
+      "rows": 89,
+      "sha256": "168acd353c9392fc28a926f742abe7b1fd4fcac9143e156056960890d99a483e"
+    },
+    {
+      "file": "dap_an_qc.csv",
+      "model": "qc.test.question.value",
+      "rows": 22,
+      "sha256": "125cb51e9f4c3a6f3d17316e89d8b4b16aa53b89aff2a0a9d74087679f6190ef"
+    },
+    {
+      "file": "chi_tiet_dinh_muc.csv",
+      "model": "mrp.bom.line",
+      "rows": 591,
+      "sha256": "d51846ec84d649426a7ea6afb6431aa50eb361d426964deb233a5c035111b5c1"
+    },
+    {
+      "file": "cong_doan.csv",
+      "model": "mrp.routing.workcenter",
+      "rows": 217,
+      "sha256": "c5b8d3032a875bd3e3b9fd7687e374a60d7a3c291f2cca92d78ba4c628e3f0de"
+    },
+    {
+      "file": "phu_pham_dinh_muc.csv",
+      "model": "mrp.bom.byproduct",
+      "rows": 54,
+      "sha256": "1cc2792c47e235ff69e001785bc0a98aeb9297426163378cba85107d694975d4"
+    }
+  ]
+}

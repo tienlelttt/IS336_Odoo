@@ -1,7 +1,21 @@
-﻿ref,name,is_company,supplier_rank
-NCC01,"NCC mẫu 01 - Bột mì, đường, dầu",True,1
-NCC02,"NCC mẫu 02 - Men, phụ gia, socola",True,1
-NCC03,NCC mẫu 03 - Bơ sữa,True,1
-NCC04,NCC mẫu 04 - Trứng gà,True,1
-NCC05,"NCC mẫu 05 - Xúc xích, sốt",True,1
-NCC06,NCC mẫu 06 - Bao bì,True,1
+﻿id,ref,name,is_company,supplier_rank,property_supplier_payment_term_id/id,phone,email,street,street2,city,zip,country_id/id
+bh_enterprise.vendor_NCC01,NCC01,Nguyên liệu An Phú,True,2,bh_enterprise.payment_term_30,+842871000001,ncc01@nguyen-lieu-an-phu.example,12 Đường số 2,Khu vực giao nhận tuyến 1,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC02,NCC02,Phụ gia Tân Thành,True,1,bh_enterprise.payment_term_30,+842871000002,ncc02@phu-gia-tan-thanh.example,14 Đường số 3,Khu vực giao nhận tuyến 2,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC03,NCC03,Bơ sữa Thanh Bình,True,2,bh_enterprise.payment_term_30,+842871000003,ncc03@bo-sua-thanh-binh.example,16 Đường số 4,Khu vực giao nhận tuyến 3,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC04,NCC04,Trứng gia cầm Phú An,True,1,bh_enterprise.payment_term_immediate,+842871000004,ncc04@trung-gia-cam-phu-an.example,18 Đường số 5,Khu vực giao nhận tuyến 1,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC05,NCC05,Thực phẩm Minh Phát,True,1,bh_enterprise.payment_term_30,+842871000005,ncc05@thuc-pham-minh-phat.example,20 Đường số 6,Khu vực giao nhận tuyến 2,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC06,NCC06,Bao bì An Khang,True,1,bh_enterprise.payment_term_30,+842871000006,ncc06@bao-bi-an-khang.example,22 Đường số 7,Khu vực giao nhận tuyến 3,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC07,NCC07,Hạt và ngũ cốc Bình Minh,True,1,bh_enterprise.payment_term_30,+842871000007,ncc07@hat-va-ngu-coc-binh-minh.example,24 Đường số 8,Khu vực giao nhận tuyến 1,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC08,NCC08,Chocolate Thiên Hương,True,1,bh_enterprise.payment_term_30,+842871000008,ncc08@chocolate-thien-huong.example,26 Đường số 9,Khu vực giao nhận tuyến 2,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC09,NCC09,Trái cây chế biến An Nhiên,True,1,bh_enterprise.payment_term_30,+842871000009,ncc09@trai-cay-che-bien-an-nhien.example,28 Đường số 10,Khu vực giao nhận tuyến 3,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC10,NCC10,Nguyên liệu bánh Hưng Thịnh,True,1,bh_enterprise.payment_term_30,+842871000010,ncc10@nguyen-lieu-banh-hung-thinh.example,30 Đường số 11,Khu vực giao nhận tuyến 1,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC11,NCC11,Sữa và kem Ngọc Hà,True,1,bh_enterprise.payment_term_30,+842871000011,ncc11@sua-va-kem-ngoc-ha.example,32 Đường số 12,Khu vực giao nhận tuyến 2,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC12,NCC12,Thực phẩm đông lạnh Việt An,True,1,bh_enterprise.payment_term_30,+842871000012,ncc12@thuc-pham-dong-lanh-viet-an.example,34 Đường số 13,Khu vực giao nhận tuyến 3,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC13,NCC13,Bao bì giấy Phúc Lộc,True,1,bh_enterprise.payment_term_30,+842871000013,ncc13@bao-bi-giay-phuc-loc.example,36 Đường số 14,Khu vực giao nhận tuyến 1,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC14,NCC14,Bao bì thực phẩm Thành Đạt,True,1,bh_enterprise.payment_term_30,+842871000014,ncc14@bao-bi-thuc-pham-thanh-dat.example,38 Đường số 15,Khu vực giao nhận tuyến 2,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC15,NCC15,Gia vị Ánh Dương,True,1,bh_enterprise.payment_term_30,+842871000015,ncc15@gia-vi-anh-duong.example,40 Đường số 16,Khu vực giao nhận tuyến 3,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC16,NCC16,Bột và tinh bột Đại Phát,True,1,bh_enterprise.payment_term_30,+842871000016,ncc16@bot-va-tinh-bot-dai-phat.example,42 Đường số 17,Khu vực giao nhận tuyến 1,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC17,NCC17,Thực phẩm xanh Vườn Việt,True,1,bh_enterprise.payment_term_30,+842871000017,ncc17@thuc-pham-xanh-vuon-viet.example,44 Đường số 18,Khu vực giao nhận tuyến 2,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC18,NCC18,Nguyên liệu Nhật Minh,True,1,bh_enterprise.payment_term_30,+842871000018,ncc18@nguyen-lieu-nhat-minh.example,46 Đường số 1,Khu vực giao nhận tuyến 3,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC19,NCC19,Dụng cụ và bao gói Hoàng Gia,True,1,bh_enterprise.payment_term_30,+842871000019,ncc19@dung-cu-va-bao-goi-hoang-gia.example,48 Đường số 2,Khu vực giao nhận tuyến 1,TP. Hồ Chí Minh,70000,base.vn
+bh_enterprise.vendor_NCC20,NCC20,Nông sản Hòa Phú,True,1,bh_enterprise.payment_term_30,+842871000020,ncc20@nong-san-hoa-phu.example,50 Đường số 3,Khu vực giao nhận tuyến 2,TP. Hồ Chí Minh,70000,base.vn

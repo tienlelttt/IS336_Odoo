@@ -11,7 +11,7 @@ services:
     image: odoo:19.0
     depends_on: [db]
     ports: ["8069:8069"]
-    command: ["--", "--addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons,/mnt/oca/manufacture,/mnt/oca/account-financial-reporting,/mnt/oca/server-ux,/mnt/oca/reporting-engine,/mnt/oca/stock-logistics-barcode", "--db-filter=^baohan$"]
+    command: ["--", "--addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons,/mnt/oca/manufacture,/mnt/oca/account-financial-reporting,/mnt/oca/server-ux,/mnt/oca/reporting-engine,/mnt/oca/stock-logistics-barcode", "--db-filter=^baohan$", "-d", "baohan"]
     environment:
       HOST: db
       USER: odoo

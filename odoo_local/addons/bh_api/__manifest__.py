@@ -1,7 +1,7 @@
 {
     "name": "Bảo Hân - API cho đối tác",
     "summary": "REST API có token, phạm vi quyền, giới hạn tần suất, nhật ký; webhook nhận biến động số dư ngân hàng",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Sales/Sales",
     "author": "Nhóm 06 - IS336.R12 - UIT",
     "license": "LGPL-3",

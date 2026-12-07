@@ -40,19 +40,7 @@ env["base.automation"].with_context(active_test=False).search([("name", "=", "BH
 # Đoạn kiểm tra rủi ro công nợ dùng chung cho BH2a, BH2b
 RISK = '''
 def risk(order):
-    p = order.partner_id.commercial_partner_id
-    overdue = env["account.move"].search_count([
-        ("partner_id", "child_of", p.id), ("move_type", "=", "out_invoice"), ("state", "=", "posted"),
-        ("payment_state", "in", ("not_paid", "partial")), ("invoice_date_due", "<", datetime.date.today())])
-    over = p.use_partner_credit_limit and (p.credit + order.amount_total > p.credit_limit)
-    reasons = []
-    if overdue:
-        reasons.append("có " + str(overdue) + " hóa đơn quá hạn")
-    if over:
-        reasons.append("vượt hạn mức nợ " + "{:,.0f}".format(p.credit_limit))
-    return reasons
-
-approved = env["crm.tag"].search([("name", "=", "Đã duyệt công nợ")], limit=1)
+    return order.bh_credit_risk_reasons()
 '''
 
 # BH1. Xe NCC đến (phiếu nhập Sẵn sàng) → tạo phiếu QC cho từng NVL, giao việc QC; kiểm xong thủ kho mới xác nhận
@@ -65,12 +53,12 @@ for picking in records:
         if not test_name:
             continue
         # Trạng thái có thể được ghi nhiều lần: đã có phiếu cho phiếu nhập + sản phẩm này thì bỏ qua
-        if env["qc.inspection"].search_count([("internal_notes", "ilike", picking.name),
+        if env["qc.inspection"].sudo().search_count([("internal_notes", "ilike", picking.name),
                                               ("product_id", "=", move.product_id.id)]):
             continue
-        test = env["qc.test"].search([("name", "=", test_name)], limit=1)
-        insp = env["qc.inspection"].create({
-            "test": test.id, "object_id": "product.product,%s" % move.product_id.id, "qty": move.product_uom_qty,
+        test = env["qc.test"].sudo().search([("name", "=", test_name)], limit=1)
+        insp = env["qc.inspection"].sudo().create({
+            "bh_picking_id": picking.id, "test": test.id, "object_id": "product.product,%s" % move.product_id.id, "qty": move.product_uom_qty,
             "internal_notes": "Kiểm tại cửa kho trước khi nhận: " + picking.name + " (" + (picking.origin or "") + ")",
             "inspection_lines": [(0, 0, {"test_line": q.id, "name": q.name, "product_id": move.product_id.id,
                                          "question_type": q.type, "min_value": q.min_value, "max_value": q.max_value,
@@ -93,13 +81,13 @@ BH2A = RISK + '''
 gd = env["res.users"].search([("login", "=", "giamdoc@baohan.local")], limit=1)
 for order in records:
     reasons = risk(order)
-    if not reasons or approved in order.tag_ids:
+    if not reasons or order.bh_credit_approval_valid:
         continue
     if order.activity_ids.filtered(lambda a: a.summary and a.summary.startswith("Duyệt công nợ")):
         continue
     order.activity_schedule("mail.mail_activity_data_todo", user_id=gd.id or env.user.id,
                             summary="Duyệt công nợ: " + ", ".join(reasons),
-                            note="Xem công nợ khách. Đồng ý giao thì gắn nhãn 'Đã duyệt công nợ' lên đơn.")
+                            note="Xem công nợ khách. Đồng ý giao: ghi lý do và bấm Duyệt công nợ trên đúng nội dung đơn.")
 '''
 rule("BH2a - Khách có rủi ro công nợ: báo giám đốc", {
     "model_id": model("sale.order").id, "trigger": "on_create_or_write",
@@ -111,9 +99,9 @@ rule("BH2a - Khách có rủi ro công nợ: báo giám đốc", {
 BH2B = RISK + '''
 for order in records:
     reasons = risk(order)
-    if reasons and approved not in order.tag_ids:
+    if reasons and not order.bh_credit_approval_valid:
         raise UserError("Không thể xác nhận đơn " + order.name + ": khách " + order.partner_id.name + " "
-                        + ", ".join(reasons) + ". Cần giám đốc gắn nhãn 'Đã duyệt công nợ'.")
+                        + ", ".join(reasons) + ". Cần người có thẩm quyền bấm Duyệt công nợ.")
 '''
 rule("BH2b - Chặn xác nhận đơn khi chưa duyệt công nợ", {
     "model_id": model("sale.order").id, "trigger": "on_state_set",
@@ -143,12 +131,13 @@ rule("BH4 - Việc cận hạn mới: gửi sang Google Sheets", {
 # BH5. Lệnh sản xuất được xác nhận → phiếu kiểm mẫu thành phẩm theo lô, giao việc QC (lấy mẫu lúc 05:00)
 QC_MO = '''
 qc_user = env["res.users"].search([("login", "=", "qc@baohan.local")], limit=1)
-test = env["qc.test"].search([("name", "=", "Kiểm mẫu thành phẩm theo lô")], limit=1)
 for mo in records:
-    if env["qc.inspection"].search_count([("internal_notes", "ilike", mo.name)]):
+    test_name = {"cold": "Kiểm thành phẩm lạnh theo lô", "frozen": "Kiểm thành phẩm cấp đông theo lô"}.get(mo.product_id.bh_qc_temperature_mode, "Kiểm mẫu thành phẩm theo lô")
+    test = env["qc.test"].sudo().search([("name", "=", test_name)], limit=1)
+    if env["qc.inspection"].sudo().search_count([("internal_notes", "ilike", mo.name)]):
         continue
-    insp = env["qc.inspection"].create({
-        "test": test.id, "object_id": "product.product,%s" % mo.product_id.id, "qty": mo.product_qty,
+    insp = env["qc.inspection"].sudo().create({
+        "bh_production_id": mo.id, "test": test.id, "object_id": "product.product,%s" % mo.product_id.id, "qty": mo.product_qty,
         "internal_notes": "Kiểm mẫu lô của lệnh " + mo.name + " (" + (mo.origin or "kế hoạch") + ")",
         "inspection_lines": [(0, 0, {"test_line": q.id, "name": q.name, "product_id": mo.product_id.id,
                                      "question_type": q.type, "min_value": q.min_value, "max_value": q.max_value,
