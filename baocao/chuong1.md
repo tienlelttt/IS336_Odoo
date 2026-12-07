@@ -290,7 +290,7 @@ Không thuộc phạm vi (trình bày lý do ở chương 9): nhân sự và ti�
 - Phân hệ chuẩn: Sales, Purchase và Purchase Agreements, Inventory (lô, hạn dùng, gom phiếu theo tuyến), Manufacturing, Invoicing với hệ thống tài khoản Việt Nam, hóa đơn điện tử Viettel (cấu hình), Website/eCommerce, CRM, Automation Rules.
 - Module cộng đồng OCA cho Odoo 19: quality_control_oca (phiếu kiểm tra chất lượng), account_financial_report (sổ cái, cân đối phát sinh, tuổi nợ), partner_statement (sao kê công nợ).
 - Module tự viết: bh_near_expiry (quản lý hàng cận hạn), bh_api (API cho đối tác và webhook ngân hàng), theme_custom_website (giao diện website).
-- Tích hợp hệ thống ngoài: cổng biến động số dư ngân hàng (webhook), app đặt hàng của khách sỉ (REST API), Google Sheets (Apps Script), Telegram (Bot API).
+- Tích hợp hệ thống ngoài: Google Sheets đã kết nối thật qua Apps Script và Automation BH4 ngày 07/12/2026; cổng biến động số dư ngân hàng và app khách mới mô phỏng qua HTTP, Telegram có mã nhưng chưa cấu hình tài khoản.
 
 ## 1.10. Mục tiêu dự án
 
@@ -328,9 +328,9 @@ Bảng: Nhân sự nhóm dự án
 
 | Thành viên | MSSV | Vai trò trong dự án |
 |---|---|---|
-| Lê Thị Thanh Tiền | 24521769 | Phụ trách QT1 Bán hàng; API REST bh_api; kiểm luồng app đặt hàng; chốt dữ liệu demo, mẫu BPMN; gom tài liệu, dựng file Word |
-| Đoàn Thị Thùy Trang | 24521817 | Phụ trách QT2 Mua hàng và QT5 Công nợ; API XML-RPC; Automation phiếu QC, Google Sheets, website; hoàn thiện báo cáo |
-| Phạm Tuấn Hải | 24520442 | Trưởng nhóm, điều phối; phụ trách QT3 Sản xuất và QT4 Kho; API JSON-2; module bh_near_expiry, Telegram |
+| Lê Thị Thanh Tiền | 24521769 | QT1; phụ trách BPMN QT1 và QT3; REST `bh_api`, JSON-2, `bh_near_expiry`, dữ liệu và Telegram theo lịch sử repo; website eCommerce; dựng Word |
+| Đoàn Thị Thùy Trang | 24521817 | QT2/QT5; phụ trách BPMN QT2, QT4, QT5 và ghép sơ đồ tổng quan; XML-RPC; website theo tính năng, Automation QC, Google Sheets; theo dõi hạn và rà báo cáo |
+| Phạm Tuấn Hải | 24520442 | Đầu mối QT3 Sản xuất/QT4 Kho; review toàn bộ BPMN QT0–QT5 và chốt bộ sơ đồ cuối cùng; cập nhật cấu hình Chương 4 và bút toán sản xuất-kho; video QT3; review chéo |
 
 ## 1.12. Sản phẩm chuyển giao và tiêu chí thành công
 

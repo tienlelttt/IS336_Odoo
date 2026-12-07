@@ -65,6 +65,8 @@ Kiểm soát chất lượng nằm trong QT2 (nhận hàng) và QT3 (thành ph�
 - **Module `bh_api`** (tự viết, 15 test): REST API cho app đặt hàng của khách sỉ (token băm SHA-256, phạm vi quyền, giới hạn tần suất, nhật ký) và webhook nhận biến động số dư kiểu SePay, tự khớp số hóa đơn và ghi nhận thanh toán.
 - **Theme `theme_custom_website`**: website bán sỉ và gia công OEM, kiểm tra trên desktop và mobile.
 
+**Google Sheets đã kết nối thật ngày 07/12/2026:** Odoo tự gửi việc cận hạn mới qua Automation BH4 tới Apps Script, có khóa xác thực và chống trùng mã việc. [Bảng nhận dữ liệu](https://docs.google.com/spreadsheets/d/16ILCJW4CY4O3jZj6Rxxq5uqYWJrJQbtnwadasAX1CvE/edit) giữ riêng tư; đã đối chiếu các việc 1, 44, 45, 46 với Odoo, kiểm thử tự gửi và gửi lại. Xem [hướng dẫn tích hợp](integrations/HUONG_DAN_TICH_HOP.md) và [biên bản](integrations/evidence/google_sheets_20261207.json). Ngân hàng và app khách hiện mới có kịch bản mô phỏng HTTP; Telegram chưa cấu hình, nên chưa đủ ba nền tảng thật.
+
 ## Công nghệ sử dụng
 
 | Thành phần | Công nghệ |
@@ -83,12 +85,12 @@ Kiểm soát chất lượng nằm trong QT2 (nhận hàng) và QT3 (thành ph�
 ```mermaid
 flowchart LR
     U[Người dùng 8 vai trò<br/>trình duyệt] --> O[Odoo 19<br/>:8069]
-    APP[App đặt hàng<br/>khách sỉ] -- REST + token --> API[bh_api]
-    BANK[Cổng biến động<br/>số dư ngân hàng] -- webhook --> API
+    APP[Script mô phỏng<br/>app khách sỉ] -- REST + token --> API[bh_api]
+    BANK[Dữ liệu chuyển khoản<br/>mô phỏng] -- webhook --> API
     API --> O
     O --> NE[bh_near_expiry<br/>cron cận hạn]
-    NE -- Bot API --> TG[Telegram]
-    O -- webhook --> GS[Google Sheets<br/>Apps Script]
+    NE -. Chưa cấu hình .-> TG[Telegram]
+    O -- BH4 webhook thật --> GS[Google Sheets<br/>Apps Script]
     O --> DB[(PostgreSQL 16<br/>DB baohan)]
 ```
 

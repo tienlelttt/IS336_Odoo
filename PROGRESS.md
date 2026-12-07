@@ -1,5 +1,22 @@
 # Tiến độ hoàn thiện đồ án ERP – Nhóm 06 (IS336.R12)
 
+## Đồng bộ tài liệu Google Sheets — 08/12/2026
+
+- Đã cập nhật README, hướng dẫn cài đặt/kiểm tra, ôn vấn đáp, kịch bản video, nguồn Markdown phần tóm tắt/Chương 1/7/9 và hướng dẫn script theo kết nối Google Sheets đã kiểm chứng.
+- Ghi rõ phần đã đạt và còn thiếu: một nền tảng thật; ngân hàng/app khách mới mô phỏng, Telegram chưa cấu hình; bảng API cá nhân cần minh chứng riêng của Hải. Không đổi người phụ trách để che thiếu minh chứng.
+- Theo yêu cầu mới nhất, không chỉnh hoặc commit Word. Đã hoàn nguyên chính xác phần Word của nhiệm vụ này về SHA-256 trước sửa `cbdad166fbe8566a1162188182bd60b1f727aaef9a3843c2bdf1b8e32cd4398b`; giữ các chỉnh sửa Word cục bộ có sẵn.
+- Commit chỉ gồm tài liệu Markdown và bộ tích hợp Google Sheets; thay đổi checkout/seed ở công việc khác được giữ ngoài phạm vi.
+
+## Kết nối Google Sheets thật — 07/12/2026
+
+- Dùng tài khoản trường theo lựa chọn người dùng. Bảng riêng tư: `16ILCJW4CY4O3jZj6Rxxq5uqYWJrJQbtnwadasAX1CvE`, tab CanHan, My Drive/ChatGPT, múi giờ Asia/Bangkok, locale vi_VN.
+- Apps Script đã triển khai phiên bản 2. Người dùng duyệt riêng quyền Google và endpoint Internet có khóa bảo vệ; không công khai bảng tính/máy Odoo. Khóa chỉ giữ trong Script properties/cấu hình Odoo.
+- Đã bật riêng BH4 (rule 5, action 734), on_create của bh.expiry.log; việc mới tự gửi sau commit, không cần script nền. Bộ nhận kiểm tra dữ liệu, khóa ghi đồng thời và chống trùng ID. 19 kiểm tra cô lập đạt.
+- Đã kiểm chứng trên Google thật: sai khóa/dữ liệu sai bị từ chối; việc tạm 47 tự gửi qua BH4; gửi lại việc 1 không tạo dòng trùng. Đã dọn đúng việc và dòng thử 47. Bảng cuối giữ bốn việc có sẵn 1, 44, 45, 46, số lượng/giá trị khớp nguồn và giữ kiểu số.
+- Đây là nhật ký sự kiện lúc phát hiện, không phải tồn kho hiện tại. Webhook chuẩn Odoo timeout đọc 1 giây, không retry bền vững; cần đối chiếu bảng trước khi gửi lại. Không xác nhận toàn bộ giao dịch bất biến vì có hoạt động khác đồng thời trên database.
+- Mã tái cấu hình: scripts/configure_google_sheets.py; kiểm tra: scripts/tests/test_google_sheets_webhook.mjs; hướng dẫn/biên bản: integrations/HUONG_DAN_TICH_HOP.md và integrations/evidence/google_sheets_20261207.json.
+- Ngân hàng/app khách trước đó vẫn là mô phỏng; Telegram chưa cấu hình. Chưa đủ ba nền tảng thật. Word và nguồn baocao không sửa trong nhiệm vụ này.
+
 Đọc file này trước khi làm tiếp. Hướng dẫn tự kiểm tra: HUONG_DAN_KIEM_TRA.md; cài đặt: HUONG_DAN_CAI_DAT.md; ôn vấn đáp: KIEN_THUC_VAN_DAP.md.
 
 ## Nhập CSV và kiểm chứng trước khi push — 07/12/2026
@@ -95,8 +112,8 @@
 | Theme website | Xong, làm lại bản ấm hơn với 7 ảnh bánh giấy phép Pexels/Unsplash (nguồn: static/src/img/CREDITS.md); đã kiểm desktop 1280px và mobile 375px | odoo_local/addons/theme_custom_website |
 | Master data + cấu hình cơ bản | Xong: scripts/seed_data.py + seed_odoo.py (chạy lại không trùng), file import ở data/ (dry-run đạt), tài khoản thử ở data/README.md | data/, scripts/ |
 | Kịch bản demo | Bản 2: scripts/demo_week.py (tuần go-live). bản 1 đã xóa | scripts/ |
-| Automation Rules | Bản 2: BH1 (QC tại cửa), BH2a/BH2b (chặn đơn khi nợ quá hạn), BH3, BH4 (tắt), BH5 (QC thành phẩm); đã chạy thật trong tuần go-live | scripts/automation_rules.py |
-| Tích hợp hệ thống ngoài | Ngân hàng (webhook) và app đặt hàng (API) chạy thật; Google Sheets: Apps Script + hướng dẫn, phía Odoo đã kiểm với máy nhận tạm; Telegram: code, chờ token | integrations/ |
+| Automation Rules | BH1, BH2a/BH2b, BH3, BH5; BH4 đã bật cho Google Sheets thật từ 07/12/2026 | scripts/automation_rules.py |
+| Tích hợp hệ thống ngoài | Google Sheets đã kết nối thật và kiểm chứng tự gửi/chống trùng; ngân hàng/app khách mới mô phỏng HTTP; Telegram có code, chưa cấu hình | integrations/ |
 | BPMN 5 quy trình | Xong (QT3 vẽ lại theo mẻ hằng ngày, thêm QT5 kế toán công nợ): bpmn/QT1–QT4 .bpmn + .png xem trước (tools/bpmn_gen.py, tools/bpmn_specs.py); bpmn-js nạp 0 cảnh báo. Ảnh nộp bài nên xuất lại từ Camunda Modeler desktop | bpmn/ |
 | Báo cáo đầy đủ | Xong bản 1: baocao/00_mo_dau … chuong9, tham khảo, phụ lục → Report - Nhóm 06.docx (tools/md2docx.py, mục lục tự động). Ảnh: tools/chup_man_hinh.py → baocao/hinh | baocao/, Report - Nhóm 06.docx |
 | Hướng dẫn cài đặt, làm lại, quay video | Xong: HUONG_DAN_CAI_DAT.md | |

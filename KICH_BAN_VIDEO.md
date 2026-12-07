@@ -1,5 +1,13 @@
 # Kịch bản quay video thao tác ERP – Nhóm 06
 
+## Minh chứng Google Sheets thật — cập nhật 08/12/2026
+
+Mở bảng từ liên kết trong `integrations/HUONG_DAN_TICH_HOP.md` bằng tài khoản trường, tab `CanHan`. Đối chiếu mã việc 1, 44, 45, 46 với Odoo, gồm mức cận hạn, số lượng và giá trị. Đây là lịch sử sự kiện lúc phát hiện, không cộng các dòng để tính tồn kho hiện tại.
+
+Trình bày luồng đã kiểm chứng: tạo việc cận hạn trong Odoo → lưu thành công → BH4 gửi webhook → Apps Script ghi dòng; gửi lại cùng ID không tạo dòng trùng. Việc thử số lượng/giá trị 0 và dòng thử đã được dọn. Không sửa tồn kho hoặc hạn dùng để diễn tập, không quay giá trị URL có khóa hoặc Script properties.
+
+Nêu đúng phạm vi: Google Sheets đã kết nối thật; ngân hàng/app khách mới mô phỏng HTTP, Telegram chưa cấu hình. Chưa đủ ba nền tảng ngoài.
+
 Theo tiêu chí môn học: mỗi bạn tự quay, **có mặt (webcam) và giọng nói**, khớp với thao tác trên màn hình, thể hiện được (1) Odoo do chính mình cài, (2) biết thiết lập và nhập liệu căn bản, (3) làm trọn 1 quy trình. Thêm phần kỹ năng dữ liệu (import, lọc, nhóm, pivot) và API cá nhân.
 
 Tên file nộp: `Thao tác ERP - MSSV - Họ và tên.mp4`, dài 10–12 phút.

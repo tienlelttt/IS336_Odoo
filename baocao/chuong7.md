@@ -32,7 +32,7 @@ for order in records:
 
 ### 7.1.3. Kiểm thử
 
-Trong tuần go-live: S00003 và S00020 của KH03 bị chặn đúng thông báo; S00003 xác nhận được sau khi giám đốc gắn nhãn; mỗi lệnh sản xuất có một phiếu QC; phiếu nhập trứng có phiếu QC không đạt; BH4 kiểm bằng máy nhận webhook tạm (nhận đúng JSON).
+Trong tuần go-live: S00003 và S00020 của KH03 bị chặn đúng thông báo; S00003 xác nhận được sau khi giám đốc gắn nhãn; mỗi lệnh sản xuất có một phiếu QC; phiếu nhập trứng có phiếu QC không đạt. Ngày 07/12/2026, BH4 đã bật và gửi việc cận hạn tới Google Sheets thật qua Apps Script; việc mới tự gửi sau khi lưu, gửi lại cùng mã việc không tạo dòng trùng.
 
 Lưu ý kỹ thuật: code trong quy tắc chạy trong môi trường hạn chế (sandbox) – không gán thuộc tính trực tiếp (phải dùng `write`), không gọi hàm bắt đầu bằng dấu gạch dưới; trạng thái phiếu kho có thể được ghi hai lần khi xác nhận nên code phải chống tạo trùng.
 
@@ -140,8 +140,10 @@ Bảng: API cá nhân của từng thành viên
 | Thành viên | API | Ví dụ | Script |
 |---|---|---|---|
 | Lê Thị Thanh Tiền | REST, module API bh_api | App khách tạo đơn bán, xem công nợ | scripts/api_demo_calls.py |
-| Phạm Tuấn Hải | JSON-2 | Đọc lệnh sản xuất, lô thành phẩm cho báo cáo xưởng | scripts/api_ca_nhan/json2_doc_lenh_san_xuat.py |
+| Lê Thị Thanh Tiền | JSON-2 | Đọc lệnh sản xuất, lô thành phẩm cho báo cáo xưởng | scripts/api_ca_nhan/json2_doc_lenh_san_xuat.py |
 | Đoàn Thị Thùy Trang | XML-RPC | Tạo yêu cầu báo giá cho nhà cung cấp từ hệ thống ngoài | scripts/api_ca_nhan/xmlrpc_tao_don_mua.py |
+
+Bảng hiện có ba cách gọi API nhưng mới gắn với hai thành viên. Cần bổ sung API riêng và minh chứng tự gọi của Phạm Tuấn Hải trước khi kết luận đạt tiêu chí cá nhân.
 
 ## 7.5. Tích hợp với hệ thống bên ngoài
 
@@ -149,11 +151,15 @@ Bảng: Tích hợp với hệ thống bên ngoài
 
 | # | Hệ thống | Chiều | Cơ chế | Giá trị | Trạng thái |
 |---|---|---|---|---|---|
-| 1 | Ngân hàng (cổng biến động số dư kiểu SePay) | Ngoài → Odoo | Webhook vào bh_api | Tiền về là ghi nhận, không gõ tay | Chạy thật qua HTTP |
-| 2 | App đặt hàng của khách sỉ | Ngoài → Odoo | REST API có token | Khách tự đặt, tự xem nợ | Chạy thật qua HTTP |
-| 3 | Google Sheets | Odoo → ngoài | Automation BH4 → Apps Script | Quản lý xem việc cận hạn trên điện thoại | Phía Odoo kiểm thật; Apps Script cần tài khoản Google của nhóm |
+| 1 | Ngân hàng (cổng biến động số dư kiểu SePay) | Ngoài → Odoo | Webhook vào bh_api | Tiền về là ghi nhận, không gõ tay | Mô phỏng HTTP; chưa nối ngân hàng thật |
+| 2 | App đặt hàng của khách sỉ | Ngoài → Odoo | REST API có token | Khách tự đặt, tự xem nợ | Script mô phỏng HTTP; chưa có app riêng |
+| 3 | Google Sheets | Odoo → ngoài | Automation BH4 → Apps Script | Quản lý xem việc cận hạn trên điện thoại | Đã kết nối thật 07/12/2026; BH4 tự gửi, chống trùng ID |
 | 4 | Telegram | Odoo → ngoài | Bot API từ module cận hạn | Cảnh báo tức thời | Code sẵn, cần bot token |
 | 5 | Hóa đơn điện tử Viettel | Odoo → ngoài | Module l10n_vn_edi_viettel | Phát hành hóa đơn hợp lệ | Đã cài, cần tài khoản thật |
+
+Kiểm chứng Google Sheets: đã đọc lại bốn việc có sẵn ID 1, 44, 45, 46, số lượng và giá trị khớp Odoo. Một việc tạm có số lượng/giá trị bằng 0 đã tự kích hoạt BH4; sau kiểm tra đã dọn cả việc và dòng thử. Sai khóa, dữ liệu sai bị từ chối; 19 kiểm tra cô lập đạt. Khóa chỉ giữ trong cấu hình riêng.
+
+Bảng nhận dữ liệu: https://docs.google.com/spreadsheets/d/16ILCJW4CY4O3jZj6Rxxq5uqYWJrJQbtnwadasAX1CvE/edit. Đây là nhật ký sự kiện lúc phát hiện, không phải tồn kho hiện tại. Webhook chuẩn Odoo có timeout đọc 1 giây, chưa có hàng đợi retry bền vững; cần đối chiếu bảng trước khi gửi lại. Hiện mới có một nền tảng thật, chưa đủ tiêu chí ba hệ thống ngoài.
 
 ![Hình 7.4. Giao dịch ngân hàng nhận qua webhook](hinh/35_giao_dich_ngan_hang.png)
 

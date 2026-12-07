@@ -1,0 +1,102 @@
+{
+  "verified_at_utc": "2026-12-07 16:35:55 UTC",
+  "database": "baohan",
+  "platform": "Google Sheets",
+  "account": "24521769@gm.uit.edu.vn",
+  "spreadsheet_id": "16ILCJW4CY4O3jZj6Rxxq5uqYWJrJQbtnwadasAX1CvE",
+  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/16ILCJW4CY4O3jZj6Rxxq5uqYWJrJQbtnwadasAX1CvE/edit",
+  "sheet": "CanHan",
+  "spreadsheet_private": true,
+  "permission_metadata": {
+    "shared": false,
+    "roles": [
+      "owner"
+    ]
+  },
+  "apps_script_project_id": "1CZ2hnq87rkj1Niu1go_MNEz4ZofN-_jItsqYpv6GOBaPdMgNC8win_il",
+  "deployment_version": 2,
+  "public_endpoint_authorized_by_user": true,
+  "oauth_scope_authorized_by_user": true,
+  "automation": {
+    "rule_id": 5,
+    "action_id": 734,
+    "trigger": "on_create",
+    "rule_active": true,
+    "action_state": "webhook",
+    "url_matches_parameter": true,
+    "temporary_event_absent": true
+  },
+  "checks": {
+    "isolated_checks_passed": 19,
+    "real_health_ok": true,
+    "wrong_secret_rejected": true,
+    "invalid_payload_rejected": true,
+    "automatic_create_delivery_verified": true,
+    "retry_duplicate_ignored": true,
+    "temporary_odoo_record_removed": true,
+    "temporary_sheet_row_removed": true,
+    "native_values_match_source": true,
+    "native_visual_review_passed": true
+  },
+  "temporary_test": {
+    "record_id": 47,
+    "quantity": 0,
+    "value": 0,
+    "received_on_google": true,
+    "removed_after_check": true
+  },
+  "final_record_ids": [
+    1,
+    44,
+    45,
+    46
+  ],
+  "source_records": [
+    {
+      "id": 1,
+      "qty": 701.7,
+      "stage": "watch",
+      "value": 2195323.685338231,
+      "lot_id": 6,
+      "product_id": 21,
+      "remaining_pct": 45.2
+    },
+    {
+      "id": 44,
+      "qty": 2100,
+      "stage": "recall",
+      "value": 6570015.304560758,
+      "lot_id": 30,
+      "product_id": 21,
+      "remaining_pct": 12.8
+    },
+    {
+      "id": 45,
+      "qty": 6.55,
+      "stage": "recall",
+      "value": 720500,
+      "lot_id": 10,
+      "product_id": 25,
+      "remaining_pct": 14.2
+    },
+    {
+      "id": 46,
+      "qty": 2100,
+      "stage": "expired",
+      "value": 6570015.304560758,
+      "lot_id": 30,
+      "product_id": 21,
+      "remaining_pct": 0
+    }
+  ],
+  "limitations": [
+    "Standard Odoo webhook sends after commit with a 1-second read timeout and no durable retry queue.",
+    "Rows represent historical expiry events at detection, not current stock balances.",
+    "One real platform is connected; this does not establish three real external systems."
+  ],
+  "source_sha256": {
+    "integrations/google_sheets_apps_script.gs": "6aa549b17e3d86c5aceaa65b7b9af68d29748748b873b246a4c3a9e24b308c9a",
+    "scripts/configure_google_sheets.py": "0369890703f0502be44691b412a986f36365b72928d781ee1b12afcb9996f91f",
+    "scripts/tests/test_google_sheets_webhook.mjs": "fe05ba606a8ea0e5328c701750d2fd9c52f1f01fba9e7703eb84cbbeff13f9a5"
+  }
+}

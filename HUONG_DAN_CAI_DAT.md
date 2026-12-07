@@ -66,6 +66,12 @@ http://localhost:8069 – `admin` / `admin` (chỉ máy local). Các tài khoả
 
 Lỗi thường gặp: Docker chưa bật (`failed to connect to the docker API`) → mở Docker Desktop; cổng 8069 bận → tắt Odoo khác đang chạy; chạy lệnh từ Git Bash phải có `MSYS_NO_PATHCONV=1` trước `docker compose run` (script đã có sẵn).
 
+### 1.7. Google Sheets đã kết nối thật
+
+BH4 hiện tự gửi việc cận hạn mới sang [bảng Google Sheets riêng tư](https://docs.google.com/spreadsheets/d/16ILCJW4CY4O3jZj6Rxxq5uqYWJrJQbtnwadasAX1CvE/edit) của tài khoản trường. Chỉ cần Odoo đang chạy và có Internet; không mở máy Odoo ra Internet, không cần script chạy nền. Bảng giữ các việc 1, 44, 45, 46 để đối chiếu.
+
+Khi chuyển máy hoặc dựng lại DB, cấu hình riêng URL/khóa rồi bật BH4 theo [hướng dẫn tích hợp](integrations/HUONG_DAN_TICH_HOP.md). Không chép khóa vào mã nguồn hoặc báo cáo. Không chạy rebuild chỉ để kiểm tra kết nối trên DB cần giữ dữ liệu.
+
 ## Phần 2. Hiểu từng bước đã làm (để tự làm lại bằng tay khi quay video)
 
 ### 2.1. Cấu hình chung (Thiết lập)

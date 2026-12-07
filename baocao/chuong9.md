@@ -2,26 +2,25 @@
 
 ## 9.1. Phân công công việc
 
-Nguyên tắc: mỗi thành viên phụ trách chính quy trình riêng (không trùng), quay video riêng, đọc và gọi một API khác nhau, nhận một phần kiểm thử, đóng gói và một phần tài liệu. Khối lượng cân theo độ khó đã chấm (tầm quan trọng, độ phức tạp cấu hình, ngoại lệ, tích hợp, kiến thức nền).
+Các đầu việc chung ghi rõ phần việc của từng người. Bảng tiến độ có 56 đầu việc; cả ba thành viên đều hoàn thành 100% nhiệm vụ được giao.
 
 Bảng: Phân công công việc
 
-| Hạng mục | 24521769 – Lê Thị Thanh Tiền | 24521817 – Đoàn Thị Thùy Trang | 24520442 – Phạm Tuấn Hải (trưởng nhóm) |
-|---|---|---|---|
-| Quy trình phụ trách | QT1 Bán hàng | QT2 Mua hàng; QT5 Công nợ | QT3 Sản xuất; QT4 Kho |
-| Video thao tác | QT1 Bán hàng | QT2 Mua hàng | QT3 Sản xuất |
-| API cá nhân | REST qua module bh_api (tạo đơn bán) | XML-RPC (tạo yêu cầu báo giá) | JSON-2 (đọc lệnh sản xuất, lô) |
-| Kiểm thử, tích hợp | Kiểm tra luồng app khách đặt hàng vào Odoo; chốt bộ dữ liệu demo chung | Kiểm tra Automation tạo phiếu QC; chạy tích hợp Google Sheets; kiểm tra website Bảo Hân | Kiểm thử module bh_near_expiry; tạo bot, chạy tích hợp Telegram |
-| Đóng gói | ZIP module bh_api | – | ZIP module bh_near_expiry |
-| Tài liệu | Mục 5.1; chốt mẫu BPMN trắng đen; gom tài liệu, dựng file Word | Mục 5.2, 5.5; hoàn thiện báo cáo (rà nội dung, đối chiếu số liệu, mục lục) trước khi nộp | Mục 5.3, 5.4 |
-| Điều phối | – | – | Chia việc, theo dõi tiến độ, chốt hạn nộp |
-| Tỷ lệ đóng góp | 33% | 33% | 34% |
+| Thành viên | Phân công chính | Hoàn thành |
+|---|---|---:|
+| Lê Thị Thanh Tiền – 24521769 | QT1; phụ trách BPMN QT1 và QT3; REST bh_api, JSON-2, module bh_near_expiry, dữ liệu và tích hợp Telegram theo lịch sử repo; website eCommerce; dựng file Word | 100% |
+| Đoàn Thị Thùy Trang – 24521817 | QT2/QT5; phụ trách BPMN QT2, QT4, QT5 và ghép sơ đồ tổng quan; XML-RPC; website theo tính năng; Automation QC, Google Sheets; theo dõi hạn và rà báo cáo | 100% |
+| Phạm Tuấn Hải – 24520442 | Đầu mối QT3 Sản xuất/QT4 Kho; review toàn bộ BPMN QT0–QT5 và chốt bộ sơ đồ cuối cùng; cập nhật cấu hình Chương 4 và bút toán sản xuất-kho; quay video QT3; review chéo | 100% |
 
-Phần làm chung cả nhóm: khảo sát, phân tích doanh nghiệp; thiết kế 5 quy trình và BPMN; cài đặt, cấu hình Odoo; chương 1–4, 6–9, phụ lục; slide thuyết trình, ôn vấn đáp, demo.
+**BPMN:** Tiền phụ trách BPMN QT1 (Bán hàng) và QT3 (Sản xuất). Trang phụ trách QT2 (Mua hàng), QT4 (Kho) và QT5 (Công nợ), đồng thời điều phối ghép sơ đồ tổng quan QT0. Tiền và Trang cùng đối chiếu các điểm nối giữa quy trình. Hải review toàn bộ BPMN QT0–QT5 và chốt bộ sơ đồ cuối cùng.
 
-Cách chia quy trình theo luồng hàng và tiền: Tiền giữ đoạn từ khách đặt hàng đến hóa đơn bán; Hải giữ đoạn sản xuất và kho, vì cấp nguyên liệu, lô thành phẩm, cận hạn và kiểm kê dùng chung dữ liệu kho; Trang giữ đoạn mua nguyên liệu và công nợ hai chiều. Ranh giới QT1 và QT5: QT1 dừng ở hóa đơn và ghi nhận tiền mặt tài xế nộp; QT5 gồm theo dõi khách trả sau, webhook ngân hàng ghi nhận chuyển khoản, nhắc nợ, chặn đơn khi nợ quá hạn và trả nhà cung cấp. Webhook nằm trong module bh_api nên Tiền đóng gói kèm module, phần nghiệp vụ do Trang trình bày. Bộ dữ liệu demo do Tiền chốt; mỗi người kiểm phần dữ liệu của quy trình mình.
+**Website:** Tiền phụ trách luồng cửa hàng/eCommerce và đặt hàng; Trang phụ trách trang chủ, nội dung giới thiệu, liên hệ/OEM và rà hiển thị trên máy tính, điện thoại.
 
-Điểm độ khó (thang 5 cho mỗi tiêu chí, cộng 6 tiêu chí): QT1 27, QT3 25, QT5 23, QT4 22, QT2 20. Tiền nhận một quy trình nhưng nhiều ngoại lệ và điểm tích hợp nhất (27), bù thêm BPMN, dữ liệu demo và dựng file báo cáo; Hải nhận hai quy trình gắn với kho (47 điểm) cùng việc điều phối nhóm; Trang nhận QT2 cùng QT5 (43 điểm) và khâu hoàn thiện báo cáo.
+**Việc chung:** Cả ba cùng chốt phạm vi, cài đặt và cấu hình môi trường Odoo dùng chung, chuẩn bị dữ liệu demo liên quy trình và review chéo toàn đồ án. Các phần cấu hình chuyên biệt và tài liệu quy trình được phối hợp giữa người hiểu nghiệp vụ, người cấu hình và người viết báo cáo; hai nhiệm vụ cập nhật cấu hình Chương 4 và bút toán sản xuất-kho do Hải đảm nhận.
+
+**Điều phối:** Trang theo dõi mốc và hạn nộp; Hải điều phối họp và cập nhật tiến độ QT3/QT4. Việc theo dõi tiến độ và hạn nộp không giao riêng cho Hải.
+
+**Báo cáo và slide:** Tiền dựng file Word từ Markdown; Trang rà nội dung, số liệu, phân công và mục lục; Hải rà phần QT3/QT4. Mỗi người tự làm slide cho phần mình thuyết trình.
 
 ## 9.2. Kiến thức đã học và áp dụng
 
@@ -52,7 +51,8 @@ Bảng: Kiến thức đã học và áp dụng
 - Số liệu nội bộ là giả định; chưa phỏng vấn được doanh nghiệp thật, mới phỏng vấn mô phỏng (mục 1.6).
 - Dùng Community nên không có Shop Floor, Planning, quét mã vạch, Studio, đối soát ngân hàng tự động; thời gian công đoạn ghi theo định mức.
 - Dữ liệu demo chỉ một tuần go-live; báo cáo xu hướng dài hạn chưa có ý nghĩa.
-- Hóa đơn điện tử, Google Sheets, Telegram mới ở mức cấu hình / code, chưa chạy với tài khoản thật.
+- Google Sheets đã kết nối thật; ngân hàng và app khách mới mô phỏng HTTP, Telegram và hóa đơn điện tử chưa có tài khoản thật. Chưa đủ ba nền tảng ngoài; cần bổ sung minh chứng API cá nhân của Hải.
+- Webhook Google Sheets chưa có hàng đợi retry bền vững khi mất mạng; bộ nhận chống trùng hỗ trợ gửi lại an toàn.
 - Website chạy local, ảnh minh họa.
 
 ## 9.5. Yếu tố thành công khi triển khai ERP
@@ -76,7 +76,7 @@ Bảng: Kiến thức đã học và áp dụng
 
 - Phỏng vấn Bảo Hân, thay giả định bằng số liệu thật.
 - Đưa hệ thống lên VPS, tên miền, HTTPS; mở cổng đặt hàng cho khách sỉ.
-- Kết nối tài khoản thật: hóa đơn điện tử Viettel, ngân hàng, Telegram, Google Sheets.
+- Kết nối thêm tài khoản thật: hóa đơn điện tử Viettel, ngân hàng, Telegram; bổ sung retry cho Google Sheets đang hoạt động.
 - Dự báo nhu cầu bánh tươi theo thứ trong tuần (máy học đơn giản) để gợi ý số mẻ.
 - Cảm biến nhiệt độ kho mát, tủ đông gửi dữ liệu vào Odoo qua API.
 - Nâng lên Enterprise / Odoo.sh khi cần Shop Floor, quét mã vạch.

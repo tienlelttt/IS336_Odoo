@@ -164,7 +164,7 @@ Không. Truy vấn luôn lọc theo khách gắn với token (child_of commercia
 JSON-2 (mới ở Odoo 19): `POST /json/2/<model>/<method>`, API key trong header Bearer, tham số đặt tên. XML-RPC: đăng nhập `/xmlrpc/2/common`, gọi `execute_kw` ở `/xmlrpc/2/object`, sẽ bị thay dần. Nhóm có script cho cả hai.
 
 **7.4. Ba hệ thống tích hợp là gì?**
-Ngân hàng (webhook vào, chạy thật), app đặt hàng của khách (REST API, chạy thật), Google Sheets (webhook ra qua Automation BH4 + Apps Script), thêm Telegram và hóa đơn điện tử Viettel.
+Hiện Google Sheets đã kết nối thật: BH4 tự gửi việc cận hạn tới Apps Script, bảng riêng tư, có khóa và chống trùng ID. Ngân hàng/app khách mới mô phỏng HTTP; Telegram và hóa đơn điện tử chưa có tài khoản thật. Chưa đủ ba nền tảng ngoài, cần trình bày đúng phạm vi đã kiểm chứng.
 
 **7.5. Mật khẩu, backup, audit trail?**
 Mật khẩu tối thiểu 10 ký tự, 2FA cho giám đốc/kế toán, đổi mật khẩu admin. Audit: tracking trên chứng từ, nhật ký API, giao dịch ngân hàng, hóa đơn đã xác nhận không sửa trực tiếp. Backup: pg_dump hằng ngày, quy tắc 3-2-1, thử khôi phục hằng tháng; RPO 1 ngày, RTO 4 giờ.
@@ -205,7 +205,7 @@ Khách đăng nhập → giá theo bảng giá của khách → giỏ hàng → 
 | Sản phẩm | 12 thành phẩm, 23 NVL và bao bì, 1 phụ phẩm, 12 BoM, 5 khu vực sản xuất |
 | Người dùng | 8 (+ admin) |
 | Khách / NCC | 8 khách mẫu, 3 tuyến / 6 NCC, 3 hợp đồng giá |
-| Quy tắc tự động | 6 (BH1, BH2a, BH2b, BH3, BH4 tắt, BH5) |
+| Quy tắc tự động | 6 (BH1, BH2a, BH2b, BH3, BH4 đã bật cho Google Sheets thật, BH5) |
 | Module tự viết | 3 (bh_near_expiry 3 test, bh_api 12 test, theme) |
 | Tuần go-live | 27 đơn bán, 11 lệnh sản xuất, 9 đợt giao, 10 việc cận hạn |
 | Ngưỡng | Duyệt đơn mua 20 triệu; bánh mì thu hồi ≤ 40% hạn còn lại |

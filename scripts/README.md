@@ -20,7 +20,9 @@ Script xóa DB `baohan` rồi chạy lần lượt: cài module → áp theme �
 |---|---|
 | seed_data.py | Dữ liệu nền (một nguồn duy nhất): sản phẩm, định mức theo khối lượng thực tế, khách theo tuyến, đơn cố định, hợp đồng giá, quy tắc cận hạn theo nhóm |
 | seed_odoo.py | Nạp cấu hình và dữ liệu nền; chạy lại không trùng |
-| automation_rules.py | 6 quy tắc tự động BH1, BH2a, BH2b, BH3, BH4 (tắt), BH5 |
+| automation_rules.py | 6 quy tắc BH1, BH2a, BH2b, BH3, BH4, BH5; BH4 chỉ bật khi có URL riêng, hiện đã nối Google Sheets thật |
+| configure_google_sheets.py | Kiểm tra endpoint, cập nhật riêng BH4 và gửi lại một việc có sẵn; đọc khóa từ cấu hình Odoo, không dựng lại DB |
+| tests/test_google_sheets_webhook.mjs | 19 kiểm tra cô lập bộ nhận Apps Script; chạy bằng node, không ghi Google Sheets |
 | demo_week.py | Kịch bản tuần đầu go-live; phần đã chạy đánh dấu `bh_week.<phần>` |
 | api_demo_calls.py | Gọi Module API và webhook ngân hàng qua HTTP |
 | export_import_files.py | Xuất CSV và manifest từ snapshot master có External ID; workbook dùng export_master_workbook.mjs |

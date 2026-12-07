@@ -31,15 +31,15 @@ Báo cáo sử dụng thông tin công khai của Công ty TNHH Bánh Bảo Hân
 
 ^^**BẢNG PHÂN CÔNG, ĐÁNH GIÁ THÀNH VIÊN**
 
-Mỗi thành viên phụ trách chính quy trình riêng (chạy thử, mô tả trong báo cáo, quay video), một API khác nhau, một phần kiểm thử, đóng gói và tài liệu. Trưởng nhóm Phạm Tuấn Hải điều phối, theo dõi tiến độ. Chi tiết ở mục 9.1.
+Các đầu việc chung ghi rõ phần việc của từng người. Tiền, Trang và Hải đều hoàn thành 100% nhiệm vụ được giao. Chi tiết ở mục 9.1.
 
 | Họ và tên | MSSV | Phân công | Đánh giá |
 |---|---|---|---|
-| Lê Thị Thanh Tiền | 24521769 | QT1 Bán hàng (5.1, quay video); API REST qua module bh_api tạo đơn bán (7.4); kiểm tra luồng app khách đặt hàng vào Odoo; chốt bộ dữ liệu demo chung; đóng gói ZIP module bh_api; chốt mẫu BPMN trắng đen; gom tài liệu, dựng file Word | Hoàn thành tốt nhiệm vụ được giao (33%) |
-| Đoàn Thị Thùy Trang | 24521817 | QT2 Mua hàng (5.2, quay video) và QT5 Công nợ (5.5); API XML-RPC tạo yêu cầu báo giá (7.4); kiểm tra Automation tạo phiếu QC; chạy tích hợp Google Sheets; kiểm tra website Bảo Hân; hoàn thiện báo cáo trước khi nộp | Hoàn thành tốt nhiệm vụ được giao (33%) |
-| Phạm Tuấn Hải | 24520442 | Trưởng nhóm: chia việc, theo dõi tiến độ; QT3 Sản xuất (5.3, quay video) và QT4 Kho (5.4); API JSON-2 đọc lệnh sản xuất (7.4); kiểm thử, đóng gói module bh_near_expiry; tạo bot và chạy tích hợp Telegram | Hoàn thành tốt nhiệm vụ được giao (34%) |
+| Lê Thị Thanh Tiền | 24521769 | QT1; phụ trách BPMN QT1 và QT3; REST `bh_api`, JSON-2, module `bh_near_expiry`, dữ liệu và tích hợp Telegram theo lịch sử repo; luồng eCommerce website; dựng file Word | Hoàn thành nhiệm vụ được giao (100%) |
+| Đoàn Thị Thùy Trang | 24521817 | QT2/QT5; phụ trách BPMN QT2, QT4, QT5 và ghép sơ đồ tổng quan; XML-RPC; website theo tính năng, Automation QC, Google Sheets; theo dõi hạn nộp và rà báo cáo | Hoàn thành nhiệm vụ được giao (100%) |
+| Phạm Tuấn Hải | 24520442 | Đầu mối QT3 Sản xuất/QT4 Kho; review toàn bộ BPMN QT0–QT5 và chốt bộ sơ đồ cuối cùng; cập nhật cấu hình Chương 4 và bút toán sản xuất-kho; quay video QT3; review chéo | Hoàn thành nhiệm vụ được giao (100%) |
 
-Ngoài phần riêng, cả nhóm cùng làm: khảo sát và phân tích doanh nghiệp, thiết kế quy trình và BPMN, cài đặt và cấu hình Odoo, chương 1–4, 6–9, phụ lục, slide thuyết trình.
+Ngoài phần riêng, cả nhóm cùng làm: khảo sát và phân tích doanh nghiệp, chốt phạm vi, cài đặt và cấu hình môi trường Odoo, dữ liệu demo liên quy trình, review chéo toàn đồ án và ôn vấn đáp. Từng quy trình, BPMN, website, chương báo cáo và slide được gán người phụ trách cụ thể tại mục 9.1.
 
 [[PAGEBREAK]]
 
@@ -111,10 +111,10 @@ Ngoài phần riêng, cả nhóm cùng làm: khảo sát và phân tích doanh n
 - 6 quy tắc tự động (Automation Rules): chuẩn bị phiếu QC khi đơn mua xác nhận, chặn đơn khi nợ quá hạn, nhắc nợ, tạo phiếu QC thành phẩm, gửi webhook.
 - 2 module tự viết: **bh_near_expiry** quản lý hàng cận hạn nhiều mức theo nhóm, tìm lô đang ở điểm bán để thu hồi (3 test đạt); **bh_api** cung cấp REST API có token băm, phạm vi quyền, giới hạn tần suất, nhật ký và webhook ngân hàng tự đối soát (12 test đạt).
 - Theme website riêng (SCSS, QWeb, Be Vietnam Pro, đạt WCAG AA) có phân tích thiết kế, cổng đặt hàng cho khách sỉ.
-- Tích hợp hệ thống ngoài: ngân hàng (webhook), app đặt hàng của khách (API), Google Sheets (Apps Script), Telegram.
+- Tích hợp hệ thống ngoài: Google Sheets đã kết nối thật qua Apps Script và Automation BH4 (07/12/2026), tự nhận việc cận hạn, chống gửi trùng; ngân hàng và app khách mới mô phỏng HTTP, Telegram chưa cấu hình.
 
 **Kết quả chính.** Mỗi chứng từ trên Odoo thay một giấy tờ đang có; giá vốn ghi đúng 632/155 khi lập hóa đơn; lô thành phẩm truy được về lô nguyên liệu; quản đốc lập kế hoạch từ màn hình Bổ sung hàng trong vài phút.
 
-**Phần việc cá nhân.** Mỗi thành viên phụ trách chính một quy trình và quay video riêng, đọc và gọi một API khác nhau (chương 7, chương 9).
+**Phần việc cá nhân.** Phân công quy trình, video và API trình bày ở chương 7, chương 9. Cần bổ sung API riêng và minh chứng gọi API của Phạm Tuấn Hải để đủ tiêu chí cá nhân.
 
 [[SECTION]]

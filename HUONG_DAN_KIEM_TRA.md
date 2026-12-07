@@ -91,7 +91,8 @@ Dữ liệu trong Odoo mô phỏng **tuần đầu đưa Odoo vào vận hành**
 | ☐ | Import thử | Khách hàng > bánh răng > Nhập bản ghi > `data/khach_hang.csv` > Kiểm tra (không bấm Nhập) | Hợp lệ (đã chạy thử dry-run) |
 | ☐ | Bộ lọc, nhóm, lưu | Đơn bán: lọc Tuyến 2, nhóm theo khách, Lưu tìm kiếm | Bộ lọc trong Yêu thích |
 | ☐ | Phân tích bán / mua / hóa đơn | Menu Báo cáo của từng app | Pivot, đồ thị theo khách, sản phẩm, ngày |
-| ☐ | Quy tắc tự động | http://localhost:8069/odoo/action-base_automation.base_automation_act | BH1, BH2a, BH2b, BH3, BH5 bật; BH4 tắt |
+| ☐ | Quy tắc tự động | http://localhost:8069/odoo/action-base_automation.base_automation_act | BH1, BH2a, BH2b, BH3, BH4, BH5 bật; BH4 gửi Google Sheets thật |
+| ☐ | Google Sheets | Mở bảng theo liên kết trong integrations/HUONG_DAN_TICH_HOP.md bằng tài khoản trường | Tab CanHan có các việc 1, 44, 45, 46 khớp Odoo; gửi lại cùng ID không thêm dòng |
 | ☐ | API đối tác | http://localhost:8069/odoo/action-bh_api.bh_api_client_action | Client KH02, nhật ký 401/200/201/422; đơn S00026, S00027 do app tạo |
 | ☐ | Website | http://localhost:8069/ , /shop , /contactus | Theme Bảo Hân, hotline thật, cửa hàng có ảnh |
 | ☐ | BPMN | Mở `bpmn/*.bpmn` bằng Camunda Modeler desktop | 5 file mở được; xuất ảnh chính thức |
