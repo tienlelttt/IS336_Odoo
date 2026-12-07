@@ -152,7 +152,7 @@
       <bpmn:incoming>Seq_25</bpmn:incoming>
       <bpmn:outgoing>Seq_27</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:endEvent id="Node_handoff" name="Bàn giao QT5">
+    <bpmn:endEvent id="Node_handoff" name="Đã ghi hóa đơn NCC">
       <bpmn:incoming>Seq_27</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:task id="Node_adjust" name="Yêu cầu NCC điều chỉnh">
@@ -343,7 +343,7 @@
       <bpmndi:BPMNShape id="DI_Node_handoff" bpmnElement="Node_handoff">
         <dc:Bounds x="2163" y="946" width="34" height="34" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2143" y="985" width="74" height="14" />
+          <dc:Bounds x="2126" y="985" width="108" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Node_adjust" bpmnElement="Node_adjust">
@@ -564,11 +564,11 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_MsgFlow_3" bpmnElement="MsgFlow_3">
         <di:waypoint x="2043" y="1033" />
-        <di:waypoint x="2043" y="1007" />
-        <di:waypoint x="2123" y="1007" />
-        <di:waypoint x="2123" y="59" />
+        <di:waypoint x="2043" y="1016" />
+        <di:waypoint x="2248" y="1016" />
+        <di:waypoint x="2248" y="59" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2132" y="76" width="125" height="14" />
+          <dc:Bounds x="2114" y="76" width="125" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>

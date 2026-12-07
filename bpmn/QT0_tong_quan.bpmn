@@ -48,7 +48,7 @@
     <bpmn:startEvent id="Node_sales_start" name="Khách đặt bánh">
       <bpmn:outgoing>Seq_1</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:task id="Node_sales" name="QT1 · Kiểm tra và chốt đơn">
+    <bpmn:task id="Node_sales" name="Kiểm tra và chốt đơn bán">
       <bpmn:documentation>Kiểm tra công nợ. Nếu cần, Giám đốc duyệt trước khi Kinh doanh xác nhận đơn trước 16:00.</bpmn:documentation>
       <bpmn:incoming>Seq_1</bpmn:incoming>
       <bpmn:outgoing>Seq_2</bpmn:outgoing>
@@ -65,7 +65,7 @@
       <bpmn:incoming>Seq_4</bpmn:incoming>
       <bpmn:outgoing>Seq_5</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Node_plan" name="QT3 · Lập kế hoạch mẻ">
+    <bpmn:task id="Node_plan" name="Lập kế hoạch mẻ">
       <bpmn:incoming>Seq_5</bpmn:incoming>
       <bpmn:outgoing>Seq_6</bpmn:outgoing>
     </bpmn:task>
@@ -79,12 +79,12 @@
       <bpmn:outgoing>Seq_8</bpmn:outgoing>
       <bpmn:outgoing>Seq_10</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="Node_buy" name="QT2 · Mua và nhận NVL đạt">
+    <bpmn:task id="Node_buy" name="Mua và nhập nguyên liệu đạt">
       <bpmn:documentation>Nhập số nguyên liệu đạt kiểm tra; quay lại kiểm tồn khi đã bổ sung. Hóa đơn NCC sau đối chiếu được xử lý ở QT5 riêng với việc cấp vật tư.</bpmn:documentation>
       <bpmn:incoming>Seq_8</bpmn:incoming>
       <bpmn:outgoing>Seq_9</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Node_produce" name="QT3 · Sản xuất và kiểm mẫu">
+    <bpmn:task id="Node_produce" name="Sản xuất và kiểm mẫu">
       <bpmn:incoming>Seq_10</bpmn:incoming>
       <bpmn:outgoing>Seq_11</bpmn:outgoing>
     </bpmn:task>
@@ -104,11 +104,11 @@
       <bpmn:incoming>Seq_14</bpmn:incoming>
       <bpmn:outgoing>Seq_15</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Node_pick" name="QT1 · Soạn hàng FEFO">
+    <bpmn:task id="Node_pick" name="Soạn hàng FEFO">
       <bpmn:incoming>Seq_15</bpmn:incoming>
       <bpmn:outgoing>Seq_16</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Node_dispatch" name="QT1 · Giao bánh và ký phiếu">
+    <bpmn:task id="Node_dispatch" name="Giao bánh và ký phiếu">
       <bpmn:incoming>Seq_16</bpmn:incoming>
       <bpmn:outgoing>Seq_17</bpmn:outgoing>
     </bpmn:task>
@@ -124,11 +124,11 @@
     <bpmn:endEvent id="Node_cancelled" name="Giao không thành">
       <bpmn:incoming>Seq_19</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:task id="Node_invoice" name="QT1 · Lập hóa đơn theo số giao">
+    <bpmn:task id="Node_invoice" name="Lập hóa đơn theo số giao">
       <bpmn:incoming>Seq_20</bpmn:incoming>
       <bpmn:outgoing>Seq_21</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Node_receivable" name="QT5 · Xử lý phải thu">
+    <bpmn:task id="Node_receivable" name="Theo dõi công nợ phải thu">
       <bpmn:documentation>Ghi thu theo chứng từ tiền mặt hoặc giao dịch ngân hàng; theo dõi công nợ nếu khách chưa trả hết.</bpmn:documentation>
       <bpmn:incoming>Seq_21</bpmn:incoming>
       <bpmn:outgoing>Seq_22</bpmn:outgoing>
@@ -140,7 +140,7 @@
       <bpmn:documentation>Khởi động theo lịch nghiệp vụ: Đến lịch rà kho.</bpmn:documentation>
       <bpmn:outgoing>Seq_23</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:task id="Node_warehouse" name="QT4 · Xử lý cận hạn và kiểm kê">
+    <bpmn:task id="Node_warehouse" name="Xử lý cận hạn và kiểm kê">
       <bpmn:documentation>Rà hạn dùng, đề xuất giảm giá, thu hồi hoặc cách ly theo từng lô; kiểm kê theo lịch. QT1 dùng thông tin lô đủ điều kiện khi soạn hàng.</bpmn:documentation>
       <bpmn:incoming>Seq_23</bpmn:incoming>
       <bpmn:outgoing>Seq_24</bpmn:outgoing>
@@ -148,10 +148,10 @@
     <bpmn:endEvent id="Node_stock_end" name="Đã cập nhật tình trạng kho">
       <bpmn:incoming>Seq_24</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:startEvent id="Node_bill_from_qt2" name="Có hóa đơn NCC từ QT2">
+    <bpmn:startEvent id="Node_bill_from_qt2" name="Hóa đơn NCC đã ghi nhận">
       <bpmn:outgoing>Seq_25</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:task id="Node_payable" name="QT5 · Xử lý phải trả">
+    <bpmn:task id="Node_payable" name="Xử lý công nợ phải trả">
       <bpmn:documentation>NCC trứng nhận tiền mặt khi giao. Các khoản công nợ đến hạn được thanh toán theo lịch thứ Sáu.</bpmn:documentation>
       <bpmn:incoming>Seq_25</bpmn:incoming>
       <bpmn:outgoing>Seq_26</bpmn:outgoing>
@@ -332,7 +332,7 @@
       <bpmndi:BPMNShape id="DI_Node_bill_from_qt2" bpmnElement="Node_bill_from_qt2">
         <dc:Bounds x="139" y="812" width="34" height="34" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="94" y="851" width="125" height="14" />
+          <dc:Bounds x="88" y="851" width="136" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Node_payable" bpmnElement="Node_payable">

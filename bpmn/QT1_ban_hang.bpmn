@@ -88,7 +88,7 @@
       <bpmn:incoming>Seq_11</bpmn:incoming>
       <bpmn:outgoing>Seq_12</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="Node_demand" name="Cập nhật nhu cầu QT3">
+    <bpmn:task id="Node_demand" name="Cập nhật nhu cầu sản xuất">
       <bpmn:documentation>Đơn xác nhận làm giảm tồn dự báo và là đầu vào cho kế hoạch sản xuất QT3.</bpmn:documentation>
       <bpmn:incoming>Seq_12</bpmn:incoming>
       <bpmn:outgoing>Seq_13</bpmn:outgoing>
@@ -137,7 +137,7 @@
       <bpmn:incoming>Seq_23</bpmn:incoming>
       <bpmn:outgoing>Seq_24</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:endEvent id="Node_receivable" name="Bàn giao QT5">
+    <bpmn:endEvent id="Node_receivable" name="Hóa đơn bán đã lập">
       <bpmn:incoming>Seq_24</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:startEvent id="Node_customer_return" name="Khách trả hàng sau giao">
@@ -255,7 +255,7 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Node_merge" bpmnElement="Node_merge" isMarkerVisible="true">
-        <dc:Bounds x="903" y="243" width="32" height="32" />
+        <dc:Bounds x="934" y="243" width="32" height="32" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Node_confirm" bpmnElement="Node_confirm">
         <dc:Bounds x="998" y="223" width="108" height="72" />
@@ -302,7 +302,7 @@
       <bpmndi:BPMNShape id="DI_Node_receivable" bpmnElement="Node_receivable">
         <dc:Bounds x="1875" y="1005" width="34" height="34" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1855" y="1044" width="74" height="14" />
+          <dc:Bounds x="1838" y="1044" width="108" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Node_customer_return" bpmnElement="Node_customer_return">
@@ -346,12 +346,10 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Seq_5" bpmnElement="Seq_5">
         <di:waypoint x="599" y="492" />
-        <di:waypoint x="801" y="492" />
-        <di:waypoint x="801" y="288" />
-        <di:waypoint x="919" y="288" />
-        <di:waypoint x="919" y="275" />
+        <di:waypoint x="950" y="492" />
+        <di:waypoint x="950" y="275" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="640" y="474" width="33" height="14" />
+          <dc:Bounds x="681" y="474" width="33" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Seq_6" bpmnElement="Seq_6">
@@ -379,10 +377,10 @@
       <bpmndi:BPMNEdge id="DI_Seq_10" bpmnElement="Seq_10">
         <di:waypoint x="863" y="338" />
         <di:waypoint x="863" y="259" />
-        <di:waypoint x="903" y="259" />
+        <di:waypoint x="934" y="259" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Seq_11" bpmnElement="Seq_11">
-        <di:waypoint x="935" y="259" />
+        <di:waypoint x="966" y="259" />
         <di:waypoint x="998" y="259" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="DI_Seq_12" bpmnElement="Seq_12">
