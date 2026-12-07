@@ -1,329 +1,530 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_QT3_san_xuat" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.0.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
-  <bpmn:collaboration id="Collaboration_QT3_san_xuat">
-    <bpmn:participant id="Participant_QT3_san_xuat_Main" name="Công ty TNHH Bánh Bảo Hân" processRef="Process_QT3_san_xuat_Main" />
-  </bpmn:collaboration>
-  <bpmn:process id="Process_QT3_san_xuat_Main" name="QT3 - Sản xuất theo mẻ: Odoo cho quản đốc xưởng (Manufacturing) - Công ty TNHH Bánh Bảo Hân" isExecutable="false">
-    <bpmn:laneSet id="LaneSet_QT3_san_xuat">
-      <bpmn:lane id="Lane_QT3_san_xuat_0" name="Hệ thống Odoo">
-        <bpmn:flowNodeRef>S1</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T1</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>G1</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T5</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T11</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T12</bpmn:flowNodeRef>
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_QT3_san_xuat" targetNamespace="https://baohan.example/bpmn" exporter="Bảo Hân ERP">
+  <bpmn:process id="Process_BaoHan" name="QT3 · Sản xuất theo mẻ" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_BaoHan">
+      <bpmn:lane id="Lane_0" name="Quản đốc">
+        <bpmn:flowNodeRef>Node_shift</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_plan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_draft</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_buy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_approve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_report</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_quantity</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_category</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_no_backorder</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_backorder</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_completed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_weekly_clock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_weekly_report</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_weekly_end</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_QT3_san_xuat_1" name="Quản đốc">
-        <bpmn:flowNodeRef>T2</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T3</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T4</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T9</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>G2</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>G3</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T10</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T14</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>E1</bpmn:flowNodeRef>
+      <bpmn:lane id="Lane_1" name="Odoo">
+        <bpmn:flowNodeRef>Node_materials_join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_materials</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_stock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_qc_sheet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_post</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_finished</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_QT3_san_xuat_2" name="Thủ kho">
-        <bpmn:flowNodeRef>T6</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>T13</bpmn:flowNodeRef>
+      <bpmn:lane id="Lane_2" name="Thủ kho">
+        <bpmn:flowNodeRef>Node_issue</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_leftover_clock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_leftover_count</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_leftover_adjust</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_leftover_end</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_QT3_san_xuat_3" name="Tổ sản xuất (không dùng Odoo)">
-        <bpmn:flowNodeRef>T7</bpmn:flowNodeRef>
+      <bpmn:lane id="Lane_3" name="Tổ sản xuất">
+        <bpmn:flowNodeRef>Node_make</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="Lane_QT3_san_xuat_4" name="QC">
-        <bpmn:flowNodeRef>T8</bpmn:flowNodeRef>
+      <bpmn:lane id="Lane_4" name="QC">
+        <bpmn:flowNodeRef>Node_qc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_qc_gate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_reject_end</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="S1" name="16:00 chốt đơn ngày mai">
-      <bpmn:outgoing>Flow_QT3_san_xuat_0</bpmn:outgoing>
-      <bpmn:timerEventDefinition id="Timer_S1" />
+    <bpmn:startEvent id="Node_shift" name="16:00 hằng ngày">
+      <bpmn:documentation>Khởi động theo lịch nghiệp vụ: 16:00 hằng ngày.</bpmn:documentation>
+      <bpmn:outgoing>Seq_1</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:serviceTask id="T1" name="Bổ sung hàng: tồn dự báo đã trừ đơn bán">
-      <bpmn:incoming>Flow_QT3_san_xuat_0</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_1</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:userTask id="T2" name="Chốt số lượng theo mẻ, đặt hàng, gộp lệnh cùng sản phẩm">
-      <bpmn:incoming>Flow_QT3_san_xuat_1</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_2</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:exclusiveGateway id="G1" name="Đủ nguyên liệu?">
-      <bpmn:incoming>Flow_QT3_san_xuat_2</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_3</bpmn:outgoing>
-      <bpmn:outgoing>Flow_QT3_san_xuat_5</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:userTask id="T3" name="Báo Mua (QT2), dời mẻ">
-      <bpmn:incoming>Flow_QT3_san_xuat_3</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_4</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:userTask id="T4" name="Xác nhận lệnh, in phiếu sản xuất cho thợ">
-      <bpmn:incoming>Flow_QT3_san_xuat_4</bpmn:incoming>
-      <bpmn:incoming>Flow_QT3_san_xuat_5</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_6</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:serviceTask id="T5" name="Sinh phiếu cấp NVL; BH5 tạo phiếu QC">
-      <bpmn:incoming>Flow_QT3_san_xuat_6</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_7</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:userTask id="T6" name="16:30 cấp NVL cả ca ra khu sản xuất (lô FEFO)">
-      <bpmn:incoming>Flow_QT3_san_xuat_7</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_8</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:task id="T7" name="22:00-05:00 làm bánh theo phiếu, ghi sổ ca">
-      <bpmn:incoming>Flow_QT3_san_xuat_8</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_9</bpmn:outgoing>
+    <bpmn:task id="Node_plan" name="Chốt nhu cầu và số mẻ">
+      <bpmn:incoming>Seq_1</bpmn:incoming>
+      <bpmn:outgoing>Seq_2</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:userTask id="T8" name="05:00 lấy mẫu từng lô, nhập kết quả phiếu QC">
-      <bpmn:incoming>Flow_QT3_san_xuat_9</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_10</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:userTask id="T9" name="Nhập sản lượng thực tế, lô; ghi bánh lỗi (loại bỏ)">
-      <bpmn:incoming>Flow_QT3_san_xuat_10</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_11</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:exclusiveGateway id="G2" name="Làm thiếu kế hoạch?">
-      <bpmn:incoming>Flow_QT3_san_xuat_11</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_12</bpmn:outgoing>
-      <bpmn:outgoing>Flow_QT3_san_xuat_13</bpmn:outgoing>
+    <bpmn:task id="Node_draft" name="Lập lệnh sản xuất">
+      <bpmn:incoming>Seq_2</bpmn:incoming>
+      <bpmn:outgoing>Seq_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_materials_join" gatewayDirection="Converging">
+      <bpmn:incoming>Seq_3</bpmn:incoming>
+      <bpmn:incoming>Seq_9</bpmn:incoming>
+      <bpmn:outgoing>Seq_4</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:exclusiveGateway id="G3" name="Bánh tươi?">
-      <bpmn:incoming>Flow_QT3_san_xuat_12</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_14</bpmn:outgoing>
-      <bpmn:outgoing>Flow_QT3_san_xuat_15</bpmn:outgoing>
+    <bpmn:task id="Node_materials" name="Kiểm tra nguyên liệu">
+      <bpmn:incoming>Seq_4</bpmn:incoming>
+      <bpmn:outgoing>Seq_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_stock" name="Đủ nguyên liệu?" gatewayDirection="Diverging">
+      <bpmn:incoming>Seq_5</bpmn:incoming>
+      <bpmn:outgoing>Seq_6</bpmn:outgoing>
+      <bpmn:outgoing>Seq_7</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:userTask id="T10" name="Đóng lệnh, không làm bù">
-      <bpmn:incoming>Flow_QT3_san_xuat_14</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_16</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:serviceTask id="T11" name="Tạo lệnh bổ sung (hàng trữ)">
-      <bpmn:incoming>Flow_QT3_san_xuat_15</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_17</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="T12" name="Trừ NVL theo định mức, phụ phẩm, nhập thành phẩm theo nhiệt độ, giá thành">
-      <bpmn:incoming>Flow_QT3_san_xuat_13</bpmn:incoming>
-      <bpmn:incoming>Flow_QT3_san_xuat_16</bpmn:incoming>
-      <bpmn:incoming>Flow_QT3_san_xuat_17</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_18</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:userTask id="T13" name="17:00 đếm NVL dư ở khu sản xuất">
-      <bpmn:incoming>Flow_QT3_san_xuat_18</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_19</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:userTask id="T14" name="Thứ Hai: xem sản lượng, bánh lỗi, tiêu hao, tải lò">
-      <bpmn:incoming>Flow_QT3_san_xuat_19</bpmn:incoming>
-      <bpmn:outgoing>Flow_QT3_san_xuat_20</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:endEvent id="E1" name="Điều chỉnh định mức, kế hoạch tuần">
-      <bpmn:incoming>Flow_QT3_san_xuat_20</bpmn:incoming>
+    <bpmn:task id="Node_buy" name="Yêu cầu bổ sung QT2">
+      <bpmn:incoming>Seq_7</bpmn:incoming>
+      <bpmn:outgoing>Seq_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_wait" name="Chờ bổ sung NVL">
+      <bpmn:documentation>Kiểm tra lại nguyên vật liệu sau khi phần thiếu được bổ sung.</bpmn:documentation>
+      <bpmn:incoming>Seq_8</bpmn:incoming>
+      <bpmn:outgoing>Seq_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_approve" name="Xác nhận lệnh, in phiếu">
+      <bpmn:incoming>Seq_6</bpmn:incoming>
+      <bpmn:outgoing>Seq_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_qc_sheet" name="Tạo phiếu kiểm mẫu">
+      <bpmn:incoming>Seq_10</bpmn:incoming>
+      <bpmn:outgoing>Seq_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_issue" name="Cấp NVL theo lô FEFO">
+      <bpmn:incoming>Seq_11</bpmn:incoming>
+      <bpmn:outgoing>Seq_12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_make" name="Làm bánh theo mẻ">
+      <bpmn:incoming>Seq_12</bpmn:incoming>
+      <bpmn:outgoing>Seq_13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_qc" name="Kiểm và ghi kết quả QC">
+      <bpmn:incoming>Seq_13</bpmn:incoming>
+      <bpmn:outgoing>Seq_14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_qc_gate" name="Mẻ đạt?" gatewayDirection="Diverging">
+      <bpmn:incoming>Seq_14</bpmn:incoming>
+      <bpmn:outgoing>Seq_15</bpmn:outgoing>
+      <bpmn:outgoing>Seq_17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_reject" name="Tách và loại bánh lỗi">
+      <bpmn:incoming>Seq_15</bpmn:incoming>
+      <bpmn:outgoing>Seq_16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Node_reject_end" name="Mẻ lỗi đã xử lý">
+      <bpmn:incoming>Seq_16</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_0" sourceRef="S1" targetRef="T1" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_1" sourceRef="T1" targetRef="T2" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_2" sourceRef="T2" targetRef="G1" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_3" name="Không" sourceRef="G1" targetRef="T3" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_4" sourceRef="T3" targetRef="T4" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_5" name="Đủ" sourceRef="G1" targetRef="T4" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_6" sourceRef="T4" targetRef="T5" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_7" sourceRef="T5" targetRef="T6" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_8" sourceRef="T6" targetRef="T7" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_9" sourceRef="T7" targetRef="T8" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_10" sourceRef="T8" targetRef="T9" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_11" sourceRef="T9" targetRef="G2" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_12" name="Có" sourceRef="G2" targetRef="G3" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_13" name="Không" sourceRef="G2" targetRef="T12" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_14" name="Có" sourceRef="G3" targetRef="T10" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_15" name="Không" sourceRef="G3" targetRef="T11" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_16" sourceRef="T10" targetRef="T12" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_17" sourceRef="T11" targetRef="T12" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_18" sourceRef="T12" targetRef="T13" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_19" sourceRef="T13" targetRef="T14" />
-    <bpmn:sequenceFlow id="Flow_QT3_san_xuat_20" sourceRef="T14" targetRef="E1" />
+    <bpmn:task id="Node_report" name="Ghi sản lượng và mã lô">
+      <bpmn:incoming>Seq_17</bpmn:incoming>
+      <bpmn:outgoing>Seq_18</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_quantity" name="Đủ sản lượng?" gatewayDirection="Diverging">
+      <bpmn:incoming>Seq_18</bpmn:incoming>
+      <bpmn:outgoing>Seq_19</bpmn:outgoing>
+      <bpmn:outgoing>Seq_20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Node_category" name="Bánh tươi?" gatewayDirection="Diverging">
+      <bpmn:incoming>Seq_20</bpmn:incoming>
+      <bpmn:outgoing>Seq_21</bpmn:outgoing>
+      <bpmn:outgoing>Seq_22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_no_backorder" name="Đóng lệnh, không làm bù">
+      <bpmn:documentation>Ví dụ WH/MO/00008: kế hoạch 66, thực tế 58.</bpmn:documentation>
+      <bpmn:incoming>Seq_21</bpmn:incoming>
+      <bpmn:outgoing>Seq_23</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_backorder" name="Tạo lệnh cho phần thiếu">
+      <bpmn:incoming>Seq_22</bpmn:incoming>
+      <bpmn:outgoing>Seq_24</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_completed" gatewayDirection="Converging">
+      <bpmn:incoming>Seq_19</bpmn:incoming>
+      <bpmn:incoming>Seq_23</bpmn:incoming>
+      <bpmn:incoming>Seq_24</bpmn:incoming>
+      <bpmn:outgoing>Seq_25</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_post" name="Ghi tiêu hao và nhập thành phẩm">
+      <bpmn:documentation>Odoo ghi phụ phẩm, nhập đúng khu vực và tính giá thành theo cấu hình.</bpmn:documentation>
+      <bpmn:incoming>Seq_25</bpmn:incoming>
+      <bpmn:outgoing>Seq_26</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Node_finished" name="Lô sẵn sàng xuất">
+      <bpmn:incoming>Seq_26</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Node_leftover_clock" name="17:00 hằng ngày">
+      <bpmn:documentation>Khởi động theo lịch nghiệp vụ: 17:00 hằng ngày.</bpmn:documentation>
+      <bpmn:outgoing>Seq_27</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Node_leftover_count" name="Kiểm NVL còn dư">
+      <bpmn:incoming>Seq_27</bpmn:incoming>
+      <bpmn:outgoing>Seq_28</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_leftover_adjust" name="Trả kho hoặc ghi hao hụt">
+      <bpmn:incoming>Seq_28</bpmn:incoming>
+      <bpmn:outgoing>Seq_29</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Node_leftover_end" name="Đã xử lý NVL dư">
+      <bpmn:incoming>Seq_29</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Node_weekly_clock" name="Mỗi thứ Hai">
+      <bpmn:documentation>Khởi động theo lịch nghiệp vụ: Mỗi thứ Hai.</bpmn:documentation>
+      <bpmn:outgoing>Seq_30</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Node_weekly_report" name="Rà báo cáo sản xuất tuần">
+      <bpmn:incoming>Seq_30</bpmn:incoming>
+      <bpmn:outgoing>Seq_31</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Node_weekly_end" name="Đã rà báo cáo">
+      <bpmn:incoming>Seq_31</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Seq_1" sourceRef="Node_shift" targetRef="Node_plan" />
+    <bpmn:sequenceFlow id="Seq_2" sourceRef="Node_plan" targetRef="Node_draft" />
+    <bpmn:sequenceFlow id="Seq_3" sourceRef="Node_draft" targetRef="Node_materials_join" />
+    <bpmn:sequenceFlow id="Seq_4" sourceRef="Node_materials_join" targetRef="Node_materials" />
+    <bpmn:sequenceFlow id="Seq_5" sourceRef="Node_materials" targetRef="Node_stock" />
+    <bpmn:sequenceFlow id="Seq_6" sourceRef="Node_stock" targetRef="Node_approve" name="Có" />
+    <bpmn:sequenceFlow id="Seq_7" sourceRef="Node_stock" targetRef="Node_buy" name="Không" />
+    <bpmn:sequenceFlow id="Seq_8" sourceRef="Node_buy" targetRef="Node_wait" />
+    <bpmn:sequenceFlow id="Seq_9" sourceRef="Node_wait" targetRef="Node_materials_join" />
+    <bpmn:sequenceFlow id="Seq_10" sourceRef="Node_approve" targetRef="Node_qc_sheet" />
+    <bpmn:sequenceFlow id="Seq_11" sourceRef="Node_qc_sheet" targetRef="Node_issue" />
+    <bpmn:sequenceFlow id="Seq_12" sourceRef="Node_issue" targetRef="Node_make" />
+    <bpmn:sequenceFlow id="Seq_13" sourceRef="Node_make" targetRef="Node_qc" />
+    <bpmn:sequenceFlow id="Seq_14" sourceRef="Node_qc" targetRef="Node_qc_gate" />
+    <bpmn:sequenceFlow id="Seq_15" sourceRef="Node_qc_gate" targetRef="Node_reject" name="Không" />
+    <bpmn:sequenceFlow id="Seq_16" sourceRef="Node_reject" targetRef="Node_reject_end" />
+    <bpmn:sequenceFlow id="Seq_17" sourceRef="Node_qc_gate" targetRef="Node_report" name="Có" />
+    <bpmn:sequenceFlow id="Seq_18" sourceRef="Node_report" targetRef="Node_quantity" />
+    <bpmn:sequenceFlow id="Seq_19" sourceRef="Node_quantity" targetRef="Node_completed" name="Có" />
+    <bpmn:sequenceFlow id="Seq_20" sourceRef="Node_quantity" targetRef="Node_category" name="Không" />
+    <bpmn:sequenceFlow id="Seq_21" sourceRef="Node_category" targetRef="Node_no_backorder" name="Có" />
+    <bpmn:sequenceFlow id="Seq_22" sourceRef="Node_category" targetRef="Node_backorder" name="Không" />
+    <bpmn:sequenceFlow id="Seq_23" sourceRef="Node_no_backorder" targetRef="Node_completed" />
+    <bpmn:sequenceFlow id="Seq_24" sourceRef="Node_backorder" targetRef="Node_completed" />
+    <bpmn:sequenceFlow id="Seq_25" sourceRef="Node_completed" targetRef="Node_post" />
+    <bpmn:sequenceFlow id="Seq_26" sourceRef="Node_post" targetRef="Node_finished" />
+    <bpmn:sequenceFlow id="Seq_27" sourceRef="Node_leftover_clock" targetRef="Node_leftover_count" />
+    <bpmn:sequenceFlow id="Seq_28" sourceRef="Node_leftover_count" targetRef="Node_leftover_adjust" />
+    <bpmn:sequenceFlow id="Seq_29" sourceRef="Node_leftover_adjust" targetRef="Node_leftover_end" />
+    <bpmn:sequenceFlow id="Seq_30" sourceRef="Node_weekly_clock" targetRef="Node_weekly_report" />
+    <bpmn:sequenceFlow id="Seq_31" sourceRef="Node_weekly_report" targetRef="Node_weekly_end" />
   </bpmn:process>
-  <bpmndi:BPMNDiagram id="Diagram_QT3_san_xuat">
-    <bpmndi:BPMNPlane id="Plane_QT3_san_xuat" bpmnElement="Collaboration_QT3_san_xuat">
-      <bpmndi:BPMNShape id="Participant_QT3_san_xuat_Main_di" bpmnElement="Participant_QT3_san_xuat_Main" isHorizontal="true">
-        <dc:Bounds x="0" y="0" width="3160" height="750" />
+  <bpmn:collaboration id="Collaboration_BaoHan">
+    <bpmn:participant id="Pool_BaoHan" name="Công ty TNHH Bánh Bảo Hân" processRef="Process_BaoHan" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram_BaoHan" name="QT3 · Sản xuất theo mẻ">
+    <bpmndi:BPMNPlane id="Plane_BaoHan" bpmnElement="Collaboration_BaoHan">
+      <bpmndi:BPMNShape id="DI_Pool_BaoHan" bpmnElement="Pool_BaoHan" isHorizontal="true">
+        <dc:Bounds x="16" y="16" width="1945" height="706" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_QT3_san_xuat_0_di" bpmnElement="Lane_QT3_san_xuat_0" isHorizontal="true">
-        <dc:Bounds x="30" y="0" width="3130" height="150" />
+      <bpmndi:BPMNShape id="DI_Lane_0" bpmnElement="Lane_0" isHorizontal="true">
+        <dc:Bounds x="46" y="16" width="1915" height="234" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_QT3_san_xuat_1_di" bpmnElement="Lane_QT3_san_xuat_1" isHorizontal="true">
-        <dc:Bounds x="30" y="150" width="3130" height="150" />
+      <bpmndi:BPMNShape id="DI_Lane_1" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="46" y="250" width="1915" height="130" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_QT3_san_xuat_2_di" bpmnElement="Lane_QT3_san_xuat_2" isHorizontal="true">
-        <dc:Bounds x="30" y="300" width="3130" height="150" />
+      <bpmndi:BPMNShape id="DI_Lane_2" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="46" y="380" width="1915" height="113" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_QT3_san_xuat_3_di" bpmnElement="Lane_QT3_san_xuat_3" isHorizontal="true">
-        <dc:Bounds x="30" y="450" width="3130" height="150" />
+      <bpmndi:BPMNShape id="DI_Lane_3" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="46" y="493" width="1915" height="113" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_QT3_san_xuat_4_di" bpmnElement="Lane_QT3_san_xuat_4" isHorizontal="true">
-        <dc:Bounds x="30" y="600" width="3130" height="150" />
+      <bpmndi:BPMNShape id="DI_Lane_4" bpmnElement="Lane_4" isHorizontal="true">
+        <dc:Bounds x="46" y="606" width="1915" height="116" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S1_di" bpmnElement="S1">
-        <dc:Bounds x="147" y="57" width="36" height="36" />
+      <bpmndi:BPMNShape id="DI_Node_shift" bpmnElement="Node_shift">
+        <dc:Bounds x="143" y="57" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="115" y="96" width="91" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T1_di" bpmnElement="T1">
-        <dc:Bounds x="270" y="35" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_plan" bpmnElement="Node_plan">
+        <dc:Bounds x="253" y="38" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T2_di" bpmnElement="T2">
-        <dc:Bounds x="440" y="185" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_draft" bpmnElement="Node_draft">
+        <dc:Bounds x="399" y="38" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true">
-        <dc:Bounds x="650" y="50" width="50" height="50" />
+      <bpmndi:BPMNShape id="DI_Node_materials_join" bpmnElement="Node_materials_join" isMarkerVisible="true">
+        <dc:Bounds x="462" y="309" width="32" height="32" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T3_di" bpmnElement="T3">
-        <dc:Bounds x="780" y="185" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_materials" bpmnElement="Node_materials">
+        <dc:Bounds x="529" y="289" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T4_di" bpmnElement="T4">
-        <dc:Bounds x="950" y="185" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_stock" bpmnElement="Node_stock" isMarkerVisible="true">
+        <dc:Bounds x="700" y="304" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="676" y="351" width="91" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T5_di" bpmnElement="T5">
-        <dc:Bounds x="1120" y="35" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_buy" bpmnElement="Node_buy">
+        <dc:Bounds x="561" y="38" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T6_di" bpmnElement="T6">
-        <dc:Bounds x="1290" y="335" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_wait" bpmnElement="Node_wait">
+        <dc:Bounds x="561" y="132" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T7_di" bpmnElement="T7">
-        <dc:Bounds x="1460" y="485" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_approve" bpmnElement="Node_approve">
+        <dc:Bounds x="797" y="38" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T8_di" bpmnElement="T8">
-        <dc:Bounds x="1630" y="635" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_qc_sheet" bpmnElement="Node_qc_sheet">
+        <dc:Bounds x="797" y="289" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T9_di" bpmnElement="T9">
-        <dc:Bounds x="1800" y="185" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_issue" bpmnElement="Node_issue">
+        <dc:Bounds x="797" y="399" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G2_di" bpmnElement="G2" isMarkerVisible="true">
-        <dc:Bounds x="2010" y="200" width="50" height="50" />
+      <bpmndi:BPMNShape id="DI_Node_make" bpmnElement="Node_make">
+        <dc:Bounds x="941" y="510" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G3_di" bpmnElement="G3" isMarkerVisible="true">
-        <dc:Bounds x="2180" y="200" width="50" height="50" />
+      <bpmndi:BPMNShape id="DI_Node_qc" bpmnElement="Node_qc">
+        <dc:Bounds x="1083" y="624" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T10_di" bpmnElement="T10">
-        <dc:Bounds x="2310" y="185" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_qc_gate" bpmnElement="Node_qc_gate" isMarkerVisible="true">
+        <dc:Bounds x="1254" y="639" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1220" y="620" width="46" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T11_di" bpmnElement="T11">
-        <dc:Bounds x="2310" y="35" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_reject" bpmnElement="Node_reject">
+        <dc:Bounds x="1376" y="624" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T12_di" bpmnElement="T12">
-        <dc:Bounds x="2480" y="35" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_reject_end" bpmnElement="Node_reject_end">
+        <dc:Bounds x="1556" y="643" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1528" y="682" width="91" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T13_di" bpmnElement="T13">
-        <dc:Bounds x="2650" y="335" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_report" bpmnElement="Node_report">
+        <dc:Bounds x="1221" y="132" width="108" height="72" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T14_di" bpmnElement="T14">
-        <dc:Bounds x="2820" y="185" width="130" height="80" />
+      <bpmndi:BPMNShape id="DI_Node_quantity" bpmnElement="Node_quantity" isMarkerVisible="true">
+        <dc:Bounds x="1396" y="147" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1377" y="194" width="80" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="E1_di" bpmnElement="E1">
-        <dc:Bounds x="3037" y="207" width="36" height="36" />
+      <bpmndi:BPMNShape id="DI_Node_category" bpmnElement="Node_category" isMarkerVisible="true">
+        <dc:Bounds x="1396" y="53" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1386" y="34" width="63" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_0_di" bpmnElement="Flow_QT3_san_xuat_0">
-        <di:waypoint x="183" y="75" />
-        <di:waypoint x="270" y="75" />
+      <bpmndi:BPMNShape id="DI_Node_no_backorder" bpmnElement="Node_no_backorder">
+        <dc:Bounds x="1507" y="27" width="108" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_backorder" bpmnElement="Node_backorder">
+        <dc:Bounds x="1507" y="110" width="108" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_completed" bpmnElement="Node_completed" isMarkerVisible="true">
+        <dc:Bounds x="1699" y="187" width="32" height="32" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_post" bpmnElement="Node_post">
+        <dc:Bounds x="1661" y="289" width="108" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_finished" bpmnElement="Node_finished">
+        <dc:Bounds x="1843" y="308" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1812" y="347" width="97" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_leftover_clock" bpmnElement="Node_leftover_clock">
+        <dc:Bounds x="145" y="418" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="117" y="457" width="91" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_leftover_count" bpmnElement="Node_leftover_count">
+        <dc:Bounds x="257" y="399" width="108" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_leftover_adjust" bpmnElement="Node_leftover_adjust">
+        <dc:Bounds x="403" y="399" width="108" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_leftover_end" bpmnElement="Node_leftover_end">
+        <dc:Bounds x="593" y="418" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="565" y="457" width="91" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_weekly_clock" bpmnElement="Node_weekly_clock">
+        <dc:Bounds x="143" y="159" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="126" y="198" width="69" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_weekly_report" bpmnElement="Node_weekly_report">
+        <dc:Bounds x="251" y="140" width="108" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_weekly_end" bpmnElement="Node_weekly_end">
+        <dc:Bounds x="406" y="159" width="34" height="34" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="362" y="198" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Seq_1" bpmnElement="Seq_1">
+        <di:waypoint x="177" y="74" />
+        <di:waypoint x="253" y="74" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_1_di" bpmnElement="Flow_QT3_san_xuat_1">
-        <di:waypoint x="400" y="75" />
-        <di:waypoint x="420" y="75" />
-        <di:waypoint x="420" y="225" />
-        <di:waypoint x="440" y="225" />
+      <bpmndi:BPMNEdge id="DI_Seq_2" bpmnElement="Seq_2">
+        <di:waypoint x="361" y="74" />
+        <di:waypoint x="399" y="74" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_2_di" bpmnElement="Flow_QT3_san_xuat_2">
-        <di:waypoint x="570" y="225" />
-        <di:waypoint x="610" y="225" />
-        <di:waypoint x="610" y="75" />
-        <di:waypoint x="650" y="75" />
+      <bpmndi:BPMNEdge id="DI_Seq_3" bpmnElement="Seq_3">
+        <di:waypoint x="453" y="110" />
+        <di:waypoint x="453" y="197" />
+        <di:waypoint x="478" y="197" />
+        <di:waypoint x="478" y="309" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_3_di" bpmnElement="Flow_QT3_san_xuat_3">
-        <di:waypoint x="675" y="100" />
-        <di:waypoint x="675" y="225" />
-        <di:waypoint x="780" y="225" />
+      <bpmndi:BPMNEdge id="DI_Seq_4" bpmnElement="Seq_4">
+        <di:waypoint x="494" y="325" />
+        <di:waypoint x="529" y="325" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_4_di" bpmnElement="Flow_QT3_san_xuat_4">
-        <di:waypoint x="910" y="225" />
-        <di:waypoint x="950" y="225" />
+      <bpmndi:BPMNEdge id="DI_Seq_5" bpmnElement="Seq_5">
+        <di:waypoint x="637" y="325" />
+        <di:waypoint x="700" y="325" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_5_di" bpmnElement="Flow_QT3_san_xuat_5">
-        <di:waypoint x="700" y="75" />
-        <di:waypoint x="930" y="75" />
-        <di:waypoint x="930" y="225" />
-        <di:waypoint x="950" y="225" />
+      <bpmndi:BPMNEdge id="DI_Seq_6" bpmnElement="Seq_6">
+        <di:waypoint x="742" y="325" />
+        <di:waypoint x="789" y="325" />
+        <di:waypoint x="789" y="123" />
+        <di:waypoint x="851" y="123" />
+        <di:waypoint x="851" y="110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="744" y="307" width="22" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_6_di" bpmnElement="Flow_QT3_san_xuat_6">
-        <di:waypoint x="1080" y="225" />
-        <di:waypoint x="1100" y="225" />
-        <di:waypoint x="1100" y="75" />
-        <di:waypoint x="1120" y="75" />
+      <bpmndi:BPMNEdge id="DI_Seq_7" bpmnElement="Seq_7">
+        <di:waypoint x="721" y="304" />
+        <di:waypoint x="721" y="74" />
+        <di:waypoint x="669" y="74" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="726" y="135" width="33" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_7_di" bpmnElement="Flow_QT3_san_xuat_7">
-        <di:waypoint x="1250" y="75" />
-        <di:waypoint x="1270" y="75" />
-        <di:waypoint x="1270" y="375" />
-        <di:waypoint x="1290" y="375" />
+      <bpmndi:BPMNEdge id="DI_Seq_8" bpmnElement="Seq_8">
+        <di:waypoint x="615" y="110" />
+        <di:waypoint x="615" y="132" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_8_di" bpmnElement="Flow_QT3_san_xuat_8">
-        <di:waypoint x="1420" y="375" />
-        <di:waypoint x="1440" y="375" />
-        <di:waypoint x="1440" y="525" />
-        <di:waypoint x="1460" y="525" />
+      <bpmndi:BPMNEdge id="DI_Seq_9" bpmnElement="Seq_9">
+        <di:waypoint x="561" y="168" />
+        <di:waypoint x="502" y="168" />
+        <di:waypoint x="502" y="301" />
+        <di:waypoint x="449" y="301" />
+        <di:waypoint x="449" y="325" />
+        <di:waypoint x="462" y="325" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_9_di" bpmnElement="Flow_QT3_san_xuat_9">
-        <di:waypoint x="1590" y="525" />
-        <di:waypoint x="1610" y="525" />
-        <di:waypoint x="1610" y="675" />
-        <di:waypoint x="1630" y="675" />
+      <bpmndi:BPMNEdge id="DI_Seq_10" bpmnElement="Seq_10">
+        <di:waypoint x="851" y="110" />
+        <di:waypoint x="851" y="289" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_10_di" bpmnElement="Flow_QT3_san_xuat_10">
-        <di:waypoint x="1760" y="675" />
-        <di:waypoint x="1780" y="675" />
-        <di:waypoint x="1780" y="225" />
-        <di:waypoint x="1800" y="225" />
+      <bpmndi:BPMNEdge id="DI_Seq_11" bpmnElement="Seq_11">
+        <di:waypoint x="851" y="361" />
+        <di:waypoint x="851" y="399" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_11_di" bpmnElement="Flow_QT3_san_xuat_11">
-        <di:waypoint x="1930" y="225" />
-        <di:waypoint x="2010" y="225" />
+      <bpmndi:BPMNEdge id="DI_Seq_12" bpmnElement="Seq_12">
+        <di:waypoint x="905" y="435" />
+        <di:waypoint x="928" y="435" />
+        <di:waypoint x="928" y="546" />
+        <di:waypoint x="941" y="546" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_12_di" bpmnElement="Flow_QT3_san_xuat_12">
-        <di:waypoint x="2060" y="225" />
-        <di:waypoint x="2180" y="225" />
+      <bpmndi:BPMNEdge id="DI_Seq_13" bpmnElement="Seq_13">
+        <di:waypoint x="1049" y="546" />
+        <di:waypoint x="1070" y="546" />
+        <di:waypoint x="1070" y="660" />
+        <di:waypoint x="1083" y="660" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_13_di" bpmnElement="Flow_QT3_san_xuat_13">
-        <di:waypoint x="2035" y="200" />
-        <di:waypoint x="2035" y="13" />
-        <di:waypoint x="2545" y="13" />
-        <di:waypoint x="2545" y="35" />
+      <bpmndi:BPMNEdge id="DI_Seq_14" bpmnElement="Seq_14">
+        <di:waypoint x="1191" y="660" />
+        <di:waypoint x="1254" y="660" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_14_di" bpmnElement="Flow_QT3_san_xuat_14">
-        <di:waypoint x="2230" y="225" />
-        <di:waypoint x="2310" y="225" />
+      <bpmndi:BPMNEdge id="DI_Seq_15" bpmnElement="Seq_15">
+        <di:waypoint x="1296" y="660" />
+        <di:waypoint x="1376" y="660" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1302" y="642" width="33" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_15_di" bpmnElement="Flow_QT3_san_xuat_15">
-        <di:waypoint x="2205" y="200" />
-        <di:waypoint x="2205" y="75" />
-        <di:waypoint x="2310" y="75" />
+      <bpmndi:BPMNEdge id="DI_Seq_16" bpmnElement="Seq_16">
+        <di:waypoint x="1484" y="660" />
+        <di:waypoint x="1556" y="660" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_16_di" bpmnElement="Flow_QT3_san_xuat_16">
-        <di:waypoint x="2440" y="225" />
-        <di:waypoint x="2460" y="225" />
-        <di:waypoint x="2460" y="75" />
-        <di:waypoint x="2480" y="75" />
+      <bpmndi:BPMNEdge id="DI_Seq_17" bpmnElement="Seq_17">
+        <di:waypoint x="1275" y="639" />
+        <di:waypoint x="1275" y="204" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1280" y="326" width="22" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_17_di" bpmnElement="Flow_QT3_san_xuat_17">
-        <di:waypoint x="2440" y="75" />
-        <di:waypoint x="2480" y="75" />
+      <bpmndi:BPMNEdge id="DI_Seq_18" bpmnElement="Seq_18">
+        <di:waypoint x="1329" y="168" />
+        <di:waypoint x="1396" y="168" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_18_di" bpmnElement="Flow_QT3_san_xuat_18">
-        <di:waypoint x="2610" y="75" />
-        <di:waypoint x="2630" y="75" />
-        <di:waypoint x="2630" y="375" />
-        <di:waypoint x="2650" y="375" />
+      <bpmndi:BPMNEdge id="DI_Seq_19" bpmnElement="Seq_19">
+        <di:waypoint x="1438" y="168" />
+        <di:waypoint x="1499" y="168" />
+        <di:waypoint x="1499" y="203" />
+        <di:waypoint x="1699" y="203" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1444" y="150" width="22" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_19_di" bpmnElement="Flow_QT3_san_xuat_19">
-        <di:waypoint x="2780" y="375" />
-        <di:waypoint x="2800" y="375" />
-        <di:waypoint x="2800" y="225" />
-        <di:waypoint x="2820" y="225" />
+      <bpmndi:BPMNEdge id="DI_Seq_20" bpmnElement="Seq_20">
+        <di:waypoint x="1417" y="147" />
+        <di:waypoint x="1417" y="95" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1379" y="103" width="33" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_QT3_san_xuat_20_di" bpmnElement="Flow_QT3_san_xuat_20">
-        <di:waypoint x="2950" y="225" />
-        <di:waypoint x="3037" y="225" />
+      <bpmndi:BPMNEdge id="DI_Seq_21" bpmnElement="Seq_21">
+        <di:waypoint x="1438" y="74" />
+        <di:waypoint x="1494" y="74" />
+        <di:waypoint x="1494" y="63" />
+        <di:waypoint x="1507" y="63" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1443" y="56" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Seq_22" bpmnElement="Seq_22">
+        <di:waypoint x="1438" y="74" />
+        <di:waypoint x="1457" y="74" />
+        <di:waypoint x="1457" y="146" />
+        <di:waypoint x="1507" y="146" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1462" y="88" width="33" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Seq_23" bpmnElement="Seq_23">
+        <di:waypoint x="1615" y="63" />
+        <di:waypoint x="1715" y="63" />
+        <di:waypoint x="1715" y="187" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Seq_24" bpmnElement="Seq_24">
+        <di:waypoint x="1615" y="146" />
+        <di:waypoint x="1686" y="146" />
+        <di:waypoint x="1686" y="203" />
+        <di:waypoint x="1699" y="203" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Seq_25" bpmnElement="Seq_25">
+        <di:waypoint x="1715" y="219" />
+        <di:waypoint x="1715" y="289" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Seq_26" bpmnElement="Seq_26">
+        <di:waypoint x="1769" y="325" />
+        <di:waypoint x="1843" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Seq_27" bpmnElement="Seq_27">
+        <di:waypoint x="179" y="435" />
+        <di:waypoint x="257" y="435" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Seq_28" bpmnElement="Seq_28">
+        <di:waypoint x="365" y="435" />
+        <di:waypoint x="403" y="435" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Seq_29" bpmnElement="Seq_29">
+        <di:waypoint x="511" y="435" />
+        <di:waypoint x="593" y="435" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Seq_30" bpmnElement="Seq_30">
+        <di:waypoint x="177" y="176" />
+        <di:waypoint x="251" y="176" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Seq_31" bpmnElement="Seq_31">
+        <di:waypoint x="359" y="176" />
+        <di:waypoint x="406" y="176" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
