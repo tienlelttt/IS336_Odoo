@@ -1,0 +1,25 @@
+﻿id,invoice_id/id,name,partner_id/id,date,journal,state,currency,amount
+bh_enterprise.retail_payment_0001,bh_enterprise.retail_invoice_0001,PCSH1/2026/00005,bh_enterprise.retail_customer_KL001,2026-12-08,Tiền mặt,paid,VND,108900.0
+bh_enterprise.retail_payment_0002,bh_enterprise.retail_invoice_0002,PCSH1/2026/00006,bh_enterprise.retail_customer_KL002,2026-12-08,Tiền mặt,paid,VND,24200.0
+bh_enterprise.retail_payment_0003,bh_enterprise.retail_invoice_0003,PCSH1/2026/00007,bh_enterprise.retail_customer_KL003,2026-12-08,Tiền mặt,paid,VND,67760.0
+bh_enterprise.retail_payment_0004,bh_enterprise.retail_invoice_0004,PCSH1/2026/00008,bh_enterprise.retail_customer_KL004,2026-12-08,Tiền mặt,paid,VND,47190.0
+bh_enterprise.retail_payment_0005,bh_enterprise.retail_invoice_0005,PCSH1/2026/00009,bh_enterprise.retail_customer_KL005,2026-12-08,Tiền mặt,paid,VND,133100.0
+bh_enterprise.retail_payment_0006,bh_enterprise.retail_invoice_0006,PCSH1/2026/00010,bh_enterprise.retail_customer_KL006,2026-12-08,Tiền mặt,paid,VND,54450.0
+bh_enterprise.retail_payment_0007,bh_enterprise.retail_invoice_0007,PCSH1/2026/00011,bh_enterprise.retail_customer_KL007,2026-12-08,Tiền mặt,paid,VND,48400.0
+bh_enterprise.retail_payment_0008,bh_enterprise.retail_invoice_0008,PCSH1/2026/00012,bh_enterprise.retail_customer_KL008,2026-12-08,Tiền mặt,paid,VND,33880.0
+bh_enterprise.retail_payment_0009,bh_enterprise.retail_invoice_0009,PCSH1/2026/00013,bh_enterprise.retail_customer_KL009,2026-12-08,Tiền mặt,paid,VND,94380.0
+bh_enterprise.retail_payment_0010,bh_enterprise.retail_invoice_0010,PCSH1/2026/00014,bh_enterprise.retail_customer_KL010,2026-12-08,Tiền mặt,paid,VND,66550.0
+bh_enterprise.retail_payment_0011,bh_enterprise.retail_invoice_0011,PCSH1/2026/00015,bh_enterprise.retail_customer_KL011,2026-12-08,Tiền mặt,paid,VND,108900.0
+bh_enterprise.retail_payment_0012,bh_enterprise.retail_invoice_0012,PCSH1/2026/00016,bh_enterprise.retail_customer_KL012,2026-12-08,Tiền mặt,paid,VND,24200.0
+bh_enterprise.retail_payment_0013,bh_enterprise.retail_invoice_0013,PCSH1/2026/00017,bh_enterprise.retail_customer_KL013,2026-12-08,Tiền mặt,paid,VND,67760.0
+bh_enterprise.retail_payment_0014,bh_enterprise.retail_invoice_0014,PCSH1/2026/00018,bh_enterprise.retail_customer_KL014,2026-12-08,Tiền mặt,paid,VND,47190.0
+bh_enterprise.retail_payment_0015,bh_enterprise.retail_invoice_0015,PCSH1/2026/00019,bh_enterprise.retail_customer_KL015,2026-12-08,Tiền mặt,paid,VND,133100.0
+bh_enterprise.retail_payment_0016,bh_enterprise.retail_invoice_0016,PCSH1/2026/00020,bh_enterprise.retail_customer_KL016,2026-12-08,Tiền mặt,paid,VND,54450.0
+bh_enterprise.retail_payment_0017,bh_enterprise.retail_invoice_0017,PCSH1/2026/00021,bh_enterprise.retail_customer_KL017,2026-12-08,Tiền mặt,paid,VND,48400.0
+bh_enterprise.retail_payment_0018,bh_enterprise.retail_invoice_0018,PCSH1/2026/00022,bh_enterprise.retail_customer_KL018,2026-12-08,Tiền mặt,paid,VND,33880.0
+bh_enterprise.retail_payment_0019,bh_enterprise.retail_invoice_0019,PCSH1/2026/00023,bh_enterprise.retail_customer_KL019,2026-12-08,Tiền mặt,paid,VND,94380.0
+bh_enterprise.retail_payment_0020,bh_enterprise.retail_invoice_0020,PCSH1/2026/00024,bh_enterprise.retail_customer_KL020,2026-12-08,Tiền mặt,paid,VND,66550.0
+bh_enterprise.retail_payment_0021,bh_enterprise.retail_invoice_0021,PCSH1/2026/00025,bh_enterprise.retail_customer_KL021,2026-12-08,Tiền mặt,paid,VND,108900.0
+bh_enterprise.retail_payment_0022,bh_enterprise.retail_invoice_0022,PCSH1/2026/00026,bh_enterprise.retail_customer_KL022,2026-12-08,Tiền mặt,paid,VND,24200.0
+bh_enterprise.retail_payment_0023,bh_enterprise.retail_invoice_0023,PCSH1/2026/00027,bh_enterprise.retail_customer_KL023,2026-12-08,Tiền mặt,paid,VND,67760.0
+bh_enterprise.retail_payment_0024,bh_enterprise.retail_invoice_0024,PCSH1/2026/00028,bh_enterprise.retail_customer_KL024,2026-12-08,Tiền mặt,paid,VND,47190.0

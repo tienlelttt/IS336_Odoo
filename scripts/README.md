@@ -1,5 +1,13 @@
 # Script dữ liệu và kịch bản – Bảo Hân (bản 2: vận hành thực tế)
 
+## Khách lẻ và giao dịch online — 08/12/2026
+
+`seed_retail_data.py` nạp 100 khách lẻ, 120 địa chỉ giao hàng, 5 nhãn và liên kết bảng giá online. Chạy trong Odoo shell, đặt `BH_RETAIL_DB` đúng đích (`baohan` hoặc `bh_enterprise_stage_*`). Mặc định chỉ nạp master, sau `configure_website_sales.py`. Bộ dựng lại gọi bước master này sau cấu hình website.
+
+Đặt rõ `BH_RETAIL_INCLUDE_ORDERS=1` để tạo bộ 240 đơn online: 180 xác nhận, 30 nháp, 15 `sent` mô phỏng, 15 hủy; 24 đơn hoàn tất giao bằng tồn an toàn FG08–FG12, hóa đơn và thu đủ COD; 156 đơn chờ giao. Phần giao dịch chốt ngày 08/12/2026 và kiểm ngày trước khi chạy. Ngày khác cần rà soát lịch, tồn, hạn dùng và phạm vi trước khi tái lập. Chạy lại giữ chứng từ theo External ID, không tạo trùng. Script đối chiếu chứng từ cũ, điều khoản khách sỉ, kho âm và thư gửi ra ngoài trước commit.
+
+`verify_retail_data.py` đối chiếu cả view báo cáo online với đơn đã xác nhận. `export_retail_transactions.py` xuất sáu bảng chứng từ để tra cứu, không import trạng thái. Master CSV/JSON/Excel dùng `export_enterprise_master.py`, `export_import_files.py`, `export_master_workbook.mjs`, nay có 30 bảng/1.661 dòng. Gói giao dịch và Excel riêng ở `data/giao_dich_online_mau/`.
+
 ## Làm giàu master data — 06/12/2026
 
 Bộ mở rộng gồm 91 mã hàng, 60 khách, 20 NCC, 80 người liên hệ, 11 nhân sự, 30 BoM R2 đang dùng (30 bản cũ lưu trữ) và 89 quy tắc bổ sung. Xem `../data/README.md` và `../data/master_data_manifest.json` để lấy model, số dòng và thứ tự import. Gói có 27 CSV/27 sheet, 1.433 dòng, dùng External ID để cập nhật không trùng.

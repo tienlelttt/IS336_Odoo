@@ -1,3 +1,4 @@
-﻿id,pricelist_id/id,applied_on,compute_price,percent_price
-bh_enterprise.pricelist_item_2_1,bh_enterprise.pricelist_2,3_global,percentage,5.0
-bh_enterprise.pricelist_item_3_1,bh_enterprise.pricelist_3,3_global,percentage,8.0
+﻿id,pricelist_id/id,applied_on,compute_price,percent_price,base,base_pricelist_id/id,price_discount,min_quantity
+bh_enterprise.pricelist_item_2_1,bh_enterprise.pricelist_2,3_global,percentage,5.0,list_price,,0.0,0.0
+bh_enterprise.pricelist_item_3_1,bh_enterprise.pricelist_3,3_global,percentage,8.0,list_price,,0.0,0.0
+bh_enterprise.pricelist_item_retail_online,bh_enterprise.pricelist_retail_online,3_global,formula,0.0,pricelist,bh_enterprise.pricelist_1,-10.0,0.0

@@ -44,14 +44,17 @@ def table(name, model, fields, rows):
 cats = records("category_", "product.category")
 table("nhom_san_pham", "product.category", ["id", "name", "parent_id/id", "property_cost_method", "property_valuation", "removal_strategy_id"],
       [[xid(r), r.name, rel(r,"parent_id"), r.property_cost_method, r.property_valuation, r.removal_strategy_id.name or ""] for r in cats])
-tags = records("route_", "res.partner.category") | records("cash_delivery_tag", "res.partner.category") | records("staff_tag", "res.partner.category")
+tags = records("route_", "res.partner.category") | records("cash_delivery_tag", "res.partner.category") | records("staff_tag", "res.partner.category") | records("retail_tag_", "res.partner.category")
 table("tuyen_giao", "res.partner.category", ["id", "name"], [[xid(r),r.name] for r in tags])
 pls = records("pricelist_", "product.pricelist")
-table("bang_gia", "product.pricelist", ["id", "name", "currency_id"], [[xid(r),r.name,r.currency_id.name] for r in pls])
+online = "bh_wholesale_only" in env["product.pricelist"]._fields
+pl_fields = ["id", "name", "currency_id"] + (["bh_wholesale_only", "selectable"] if online else [])
+table("bang_gia", "product.pricelist", pl_fields,
+      [[xid(r),r.name,r.currency_id.name] + ([r.bh_wholesale_only,r.selectable] if online else []) for r in pls])
 items = records("pricelist_item_", "product.pricelist.item")
 table("chi_tiet_bang_gia", "product.pricelist.item",
-      ["id", "pricelist_id/id", "applied_on", "compute_price", "percent_price"],
-      [[xid(r),rel(r,"pricelist_id"),r.applied_on,r.compute_price,r.percent_price] for r in items])
+      ["id", "pricelist_id/id", "applied_on", "compute_price", "percent_price", "base", "base_pricelist_id/id", "price_discount", "min_quantity"],
+      [[xid(r),rel(r,"pricelist_id"),r.applied_on,r.compute_price,r.percent_price,r.base,rel(r,"base_pricelist_id"),r.price_discount,r.min_quantity] for r in items])
 vendors = records("vendor_", "res.partner")
 table("nha_cung_cap", "res.partner", ["id","ref","name","is_company","supplier_rank","property_supplier_payment_term_id/id","phone","email","street","street2","city","zip","country_id/id"],
       [[xid(r),r.ref,r.name,r.is_company,r.supplier_rank,rel(r,"property_supplier_payment_term_id"),r.phone,r.email,r.street,r.street2,r.city,r.zip,"base.vn"] for r in vendors])
@@ -61,6 +64,18 @@ table("khach_hang", "res.partner", ["id","ref","name","is_company","customer_ran
       [[xid(r),r.ref,r.name,r.is_company,max(r.customer_rank,1),r.city,rel(r,"property_product_pricelist"),rel(r,"property_payment_term_id"),
         r.use_partner_credit_limit,r.credit_limit,",".join(xid(t) for t in r.category_id),r.phone,r.email,r.street,r.street2,r.zip,"base.vn"] for r in customers])
 contacts = records("contact_", "res.partner")
+retail_customers = records("retail_customer_", "res.partner")
+if retail_customers:
+    customer_fields = next(t["fields"] for t in tables if t["name"] == "khach_hang")
+    table("khach_le", "res.partner", customer_fields,
+          [[xid(r),r.ref,r.name,r.is_company,max(r.customer_rank,1),r.city,rel(r,"property_product_pricelist"),rel(r,"property_payment_term_id"),
+            r.use_partner_credit_limit,r.credit_limit,",".join(xid(t) for t in r.category_id),r.phone,r.email,r.street,r.street2,r.zip,"base.vn"] for r in retail_customers])
+    addresses = records("retail_address_", "res.partner")
+    table("dia_chi_khach_le", "res.partner", ["id","ref","name","parent_id/id","type","is_company","phone","email","street","street2","city","zip","country_id/id"],
+          [[xid(r),r.ref,r.name,rel(r,"parent_id"),r.type,r.is_company,r.phone,r.email,r.street,r.street2,r.city,r.zip,"base.vn"] for r in addresses])
+    websites = env["website"].search([("bh_retail_pricelist_id", "in", pls.ids), ("bh_online_sales_enabled", "=", True)])
+    table("cau_hinh_web", "website", ["id","name","bh_online_sales_enabled","bh_retail_pricelist_id/id","account_on_checkout","ecommerce_access"],
+          [[r.get_external_id()[r.id],r.name,r.bh_online_sales_enabled,rel(r,"bh_retail_pricelist_id"),r.account_on_checkout,r.ecommerce_access] for r in websites])
 table("nguoi_lien_he", "res.partner", ["id","ref","name","parent_id/id","type","function","is_company","phone","email","street","street2","city","zip","country_id/id"],
       [[xid(r),r.ref,r.name,rel(r,"parent_id"),r.type,r.function,r.is_company,r.phone,r.email,r.street,r.street2,r.city,r.zip,"base.vn"] for r in contacts])
 staff = records("staff_", "res.partner")
@@ -156,7 +171,7 @@ while len(ordered)<len(tables):
     for t in ready:
         ordered.append(t);done.add(t["name"])
 tables=ordered
-payload={"database":env.cr.dbname,"version":"enterprise_20261206_v2","tables":tables}
+payload={"database":env.cr.dbname,"version":"enterprise_20261208_v3" if retail_customers else "enterprise_20261206_v2","tables":tables}
 out=Path(os.environ.get("BH_ENTERPRISE_EXPORT","/tmp/enterprise-master.json"))
 out.write_text(json.dumps(payload,ensure_ascii=False,indent=2,default=str),encoding="utf-8")
 print("MASTER_EXPORT="+json.dumps({"file":str(out),"tables":len(tables),"rows":sum(len(t['rows']) for t in tables)}),flush=True)

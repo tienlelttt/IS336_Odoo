@@ -1,4 +1,5 @@
-﻿id,name,currency_id
-bh_enterprise.pricelist_1,Giá sỉ quán,VND
-bh_enterprise.pricelist_2,Giá siêu thị - bếp ăn,VND
-bh_enterprise.pricelist_3,Giá OEM theo hợp đồng,VND
+﻿id,name,currency_id,bh_wholesale_only,selectable
+bh_enterprise.pricelist_1,Giá sỉ quán,VND,True,False
+bh_enterprise.pricelist_2,Giá siêu thị - bếp ăn,VND,True,False
+bh_enterprise.pricelist_3,Giá OEM theo hợp đồng,VND,True,False
+bh_enterprise.pricelist_retail_online,Giá bán lẻ online,VND,False,False

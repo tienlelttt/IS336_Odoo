@@ -4,3 +4,8 @@ bh_enterprise.route_2,Tuyến 2 - Hiệp Bình - Tam Bình
 bh_enterprise.route_3,Tuyến 3 - Thủ Đức - Bình Thạnh
 bh_enterprise.cash_delivery_tag,Trả tiền mặt cho tài xế
 bh_enterprise.staff_tag,Nhân sự Bảo Hân
+bh_enterprise.retail_tag_family,Khách lẻ - Gia đình
+bh_enterprise.retail_tag_gift,Khách lẻ - Quà tặng
+bh_enterprise.retail_tag_office,Khách lẻ - Văn phòng
+bh_enterprise.retail_tag_online,Khách lẻ online
+bh_enterprise.retail_tag_regular,Khách lẻ - Mua định kỳ

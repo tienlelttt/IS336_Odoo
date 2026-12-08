@@ -1,0 +1,39 @@
+{
+  "database": "baohan",
+  "version": "retail_20261208_v1",
+  "purpose": "snapshot_only_not_import",
+  "currency": "VND",
+  "simulated": true,
+  "tables": [
+    {
+      "file": "don_hang_online.csv",
+      "rows": 240,
+      "sha256": "7ac3311d7c23940ee571bb1f72ebc9f68323835d2975c6f9c3e21d611c613c22"
+    },
+    {
+      "file": "chi_tiet_don_online.csv",
+      "rows": 456,
+      "sha256": "b500d4aeb705790c9955bddc6b6f71befeb8932b3bb2fe23fa70bf83d18c2137"
+    },
+    {
+      "file": "giao_hang_online.csv",
+      "rows": 180,
+      "sha256": "c1392d0563c6414b539f04e642a13c340d509d5d8c5bfa3f5193ec06dd520da3"
+    },
+    {
+      "file": "chi_tiet_giao_online.csv",
+      "rows": 24,
+      "sha256": "746a8f9a42417986cb4be9f180c47ad60aa2b679f551aa6b1e79354a9b196f1b"
+    },
+    {
+      "file": "hoa_don_online.csv",
+      "rows": 24,
+      "sha256": "0d2e5dfa6a04c922a99de01a1d20c751bcc31b7fc237de406f08b3983a1529ba"
+    },
+    {
+      "file": "thu_tien_online.csv",
+      "rows": 24,
+      "sha256": "b1caeae138e22cdaf22c48079503443e619ca07d13fc54ff867d8616e52c4ac8"
+    }
+  ]
+}

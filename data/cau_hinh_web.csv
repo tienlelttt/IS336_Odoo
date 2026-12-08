@@ -1,0 +1,2 @@
+﻿id,name,bh_online_sales_enabled,bh_retail_pricelist_id/id,account_on_checkout,ecommerce_access
+website.default_website,Bảo Hân Bakery,True,bh_enterprise.pricelist_retail_online,optional,everyone

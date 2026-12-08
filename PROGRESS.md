@@ -1,5 +1,15 @@
 # Tiến độ hoàn thiện đồ án ERP – Nhóm 06 (IS336.R12)
 
+## Bổ sung khách lẻ và giao dịch online — 08/12/2026
+
+- Đã sao lưu DB/filestore, phục hồi thử trên `bh_enterprise_stage_retail_20261208`, kiểm chứng rồi nạp trực tiếp vào `baohan`. Bổ sung 100 khách cá nhân `KL001`–`KL100`, 120 địa chỉ giao hàng, 5 nhãn và đưa bảng giá lẻ/công thức giá/cấu hình website vào gói master. Khách lẻ không được cấp quyền mua sỉ, mua chịu hoặc tài khoản đăng nhập.
+- Theo lựa chọn của người dùng, đã tạo 240 đơn online giả lập `WEB-DEMO-0001`–`WEB-DEMO-0240` từ 01/11 đến 08/12/2026: 180 xác nhận, 30 nháp, 15 `sent` mô phỏng, 15 hủy. Có 180 phiếu giao, trong đó 24 hoàn tất bằng tồn FG08–FG12 còn hạn, 156 chờ giao; 24 hóa đơn đã ghi sổ/đã trả và 24 khoản thu COD, tổng 1.605.670 VND. Không chỉnh tồn, không gửi email/SMS hoặc gọi hệ thống ngoài để tạo dữ liệu này.
+- Báo cáo online nhận 180 đơn đã xác nhận, 504 đơn vị hàng, giá trị trước thuế 19.201.600 VND. Đây là giá trị đơn xác nhận, bao gồm đơn chưa giao, không đồng nghĩa toàn bộ đã thành doanh thu hóa đơn. HTTP bằng `kinhdoanh2` thấy đủ 100 khách/180 đơn/336 dòng báo cáo và tải được pivot.
+- Gói master `enterprise_20261208_v3`: 30 CSV UTF-8 BOM/30 sheet/1.661 dòng. Gói `data/giao_dich_online_mau/` riêng: 6 CSV/6 sheet/948 dòng, JSON và manifest; chỉ dùng tra cứu chứng từ, không import trực tiếp trạng thái. Đồng bộ từ Odoo, so sánh mọi ô và kiểu dữ liệu sau lưu, kiểm đủ hash và 6.524 liên kết.
+- Kiểm chứng trên bản sao và DB chính: 14 kiểm tra khách/giá/địa chỉ/kho/hóa đơn/thanh toán/báo cáo đạt. Import gốc 6 bảng mới/thay đổi, 238 dòng/52 cột, tự ánh xạ và dry-run đạt. Chạy lại seed trên bản sao không tạo thêm bản ghi, không sửa chứng từ. Excel kiểm công thức/cấu hình tính toán, font và preview đạt.
+- Hash chứng từ cũ và điều khoản 60 khách sỉ được đối chiếu trước/sau. Riêng 3 lô có `location_id` tính lại từ một vị trí thành nhiều vị trí sau giao hàng; đã kiểm đúng các lô giao và lượng theo quants, giữ riêng khác biệt này. Tồn giảm và bút toán mới là tác động của 24 giao dịch hoàn tất được yêu cầu.
+- Mã tái lập/kiểm chứng: `seed_retail_data.py`, `verify_retail_data.py`, `verify_retail_http.py`, `verify_retail_files.py`, `export_retail_transactions.py`. Bộ dựng lại chỉ tự nạp master khách lẻ; tạo giao dịch phải bật riêng và có chốt ngày. Bằng chứng/sao lưu: `backups/baohan_retail_20261208/`. Word và `baocao/` giữ nguyên.
+
 ## Khách lẻ online và đăng ký khách sỉ Google Forms — 08/12/2026
 
 - Đã cài `bh_website_sales` vào `baohan`: giá lẻ theo bảng giá sỉ quán cộng 10%, cửa hàng công khai và không dùng POS. Kiểm đủ 30 thành phẩm; giữ bảng giá, điều khoản và hạn mức của 60 khách cũ. Tài khoản mới/đầu mối mới không tự nhận quyền mua sỉ hoặc mua chịu.

@@ -21,4 +21,7 @@ printf '%s\n' 'from pathlib import Path; p=Path("/mnt/bh-scripts/seed_enterprise
   docker compose run --rm -T -e BH_ENTERPRISE_DB=baohan -v "$MASTER_DIR:/mnt/bh-scripts:ro" odoo -- shell -d baohan --no-http --addons-path=$AP
 printf '%s\n' 'from pathlib import Path; p=Path("/mnt/bh-scripts/configure_website_sales.py"); exec(compile(p.read_text(),str(p),"exec"),{"env":env,"__file__":str(p)})' | \
   docker compose run --rm -T -v "$MASTER_DIR:/mnt/bh-scripts:ro" odoo -- shell -d baohan --no-http --addons-path=$AP
+# Master khách lẻ sau khi đã cấu hình website; không tự tạo lịch sử giao dịch.
+printf '%s\n' 'from pathlib import Path; p=Path("/mnt/bh-scripts/seed_retail_data.py"); exec(compile(p.read_text(),str(p),"exec"),{"env":env,"__file__":str(p)})' | \
+  docker compose run --rm -T -e BH_RETAIL_DB=baohan -e BH_RETAIL_INCLUDE_ORDERS=0 -v "$MASTER_DIR:/mnt/bh-scripts:ro" odoo -- shell -d baohan --no-http --addons-path=$AP
 docker compose up -d odoo

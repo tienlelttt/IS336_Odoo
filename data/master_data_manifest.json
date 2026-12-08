@@ -1,5 +1,5 @@
 {
-  "version": "enterprise_20261206_v2",
+  "version": "enterprise_20261208_v3",
   "database": "baohan",
   "external_prerequisites": [
     "base.vn",
@@ -20,14 +20,14 @@
     {
       "file": "tuyen_giao.csv",
       "model": "res.partner.category",
-      "rows": 5,
-      "sha256": "7468ea1cf6eb01ecb61756d2828be056c703dc29f6ad2da711e024da83b8a771"
+      "rows": 10,
+      "sha256": "c80b6c7d517aa9a44ef13e1c9688bed7b67d95a9d419fdb596b071b397df8746"
     },
     {
       "file": "bang_gia.csv",
       "model": "product.pricelist",
-      "rows": 3,
-      "sha256": "e2b9550e6c8e33a451e6e79f6e7f0c8f5c1b1c2b4dc57855171e2f345cbb8944"
+      "rows": 4,
+      "sha256": "3408c83351a000f010f1b8f6358952ef2c8aac75ec56b1db9a0f5058ae8793ae"
     },
     {
       "file": "trung_tam_san_xuat.csv",
@@ -68,8 +68,8 @@
     {
       "file": "chi_tiet_bang_gia.csv",
       "model": "product.pricelist.item",
-      "rows": 2,
-      "sha256": "b1afca5bd37ba90ac850b236233314ce8b6d0e4a437b9e202222b0a58414773c"
+      "rows": 3,
+      "sha256": "5145d94cd402f41ed363b625ea165dbb5fe743f0096beb5cb02a09c09e775a63"
     },
     {
       "file": "nha_cung_cap.csv",
@@ -82,6 +82,18 @@
       "model": "res.partner",
       "rows": 60,
       "sha256": "8aa47a1716bae554cebb5bce5d56a3a956491ebd8b410b4092b5dfbba83b7f3e"
+    },
+    {
+      "file": "khach_le.csv",
+      "model": "res.partner",
+      "rows": 100,
+      "sha256": "8e191be8ca3d1c6eb7c42adf2c2568f3a9b7914a975bef4076b573ac425947de"
+    },
+    {
+      "file": "cau_hinh_web.csv",
+      "model": "website",
+      "rows": 1,
+      "sha256": "b6eb6e17ba3e25a88200e730b6950ff5d241148df4cdc331ac60c1bbc098f671"
     },
     {
       "file": "nhan_su.csv",
@@ -118,6 +130,12 @@
       "model": "bh.expiry.rule",
       "rows": 7,
       "sha256": "22f89e3c2ea5d926e5b3a7cbadde8e922358d7fabbfd883345d0383993ab440f"
+    },
+    {
+      "file": "dia_chi_khach_le.csv",
+      "model": "res.partner",
+      "rows": 120,
+      "sha256": "26cb39aa68c61a18fac14c3dab78d83ecb56f3f96d2c8e79d5da2578b57c84e5"
     },
     {
       "file": "nguoi_lien_he.csv",

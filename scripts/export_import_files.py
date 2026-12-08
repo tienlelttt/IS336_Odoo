@@ -16,7 +16,7 @@ args = parser.parse_args()
 out = args.output.resolve()
 source = args.input or out / "master_data_bao_han.json"
 payload = json.loads(source.read_text(encoding="utf-8-sig"))
-assert payload["version"] in ("enterprise_20261206_v1","enterprise_20261206_v2")
+assert payload["version"] in ("enterprise_20261206_v1","enterprise_20261206_v2","enterprise_20261208_v3")
 out.mkdir(parents=True, exist_ok=True)
 ids = {row[0] for table in payload["tables"] for row in table["rows"]}
 external_prerequisites = set()

@@ -1,17 +1,35 @@
 // Args: master.json, workbook hiện có, thư mục preview tạm.
 import fs from 'node:fs/promises';
-import {FileBlob, SpreadsheetFile} from '@oai/artifact-tool';
+import {FileBlob, SpreadsheetFile, Workbook} from '@oai/artifact-tool';
 
 const [source, destination, previews] = process.argv.slice(2);
 const payload = JSON.parse((await fs.readFile(source, 'utf8')).replace(/^\uFEFF/, ''));
-const wb = await SpreadsheetFile.importXlsx(await FileBlob.load(destination));
+const present = await fs.access(destination).then(()=>true,()=>false);
+const wb = present ? await SpreadsheetFile.importXlsx(await FileBlob.load(destination)) : Workbook.create();
 const existing = new Set((await wb.inspect({kind:'sheet',include:'name',maxChars:10000})).ndjson.split('\n').filter(Boolean).map(line=>JSON.parse(line).name).filter(Boolean));
+const normalize = matrix=>matrix.map(row=>row.map(value=>value===''||value===undefined?null:value));
+await fs.mkdir(previews,{recursive:true});
+if (process.argv.includes('--inspect')) {
+  for (const name of ['khach_hang','bang_gia','chi_tiet_bang_gia','tuyen_giao']) {
+    if (!existing.has(name)) continue;
+    const blob=await wb.render({sheetName:name,range:'A1:E5',scale:1,format:'png'});
+    await fs.writeFile(`${previews}/${name}-before.png`,new Uint8Array(await blob.arrayBuffer()));
+  }
+  console.log((await wb.inspect({kind:'sheet',include:'name',maxChars:6000})).ndjson);
+  process.exit(0);
+}
 const check = [];
+const changed=[];
 for (const t of payload.tables) {
   const ws = existing.has(t.name) ? wb.worksheets.getItem(t.name) : wb.worksheets.add(t.name);
+  const values = [t.fields, ...t.rows];
+  if (existing.has(t.name) && JSON.stringify(normalize(ws.getUsedRange().values))===JSON.stringify(normalize(values))) {
+    check.push({sheet:t.name,rows:t.rows.length,cols:t.fields.length,unchanged:true});
+    continue;
+  }
+  changed.push(t.name);
   // Xóa vùng cũ để không còn cột/dòng dư khi template đổi cấu trúc.
   ws.getUsedRange()?.clear({applyTo:'all'});
-  const values = [t.fields, ...t.rows];
   const range = ws.getRangeByIndexes(0, 0, values.length, t.fields.length);
   range.values = values;
   range.format.font = {name:'Calibri', size:11};
@@ -26,10 +44,12 @@ for (const t of payload.tables) {
     ws.getRangeByIndexes(0,c,values.length,1).format.columnWidth = Math.min(65, Math.max(14,longest+2));
   }
   ws.freezePanes.freezeRows(1);
-  check.push({sheet:t.name,rows:t.rows.length,cols:t.fields.length});
+  if (!existing.has(t.name)) ws.showGridLines=false;
+  check.push({sheet:t.name,rows:t.rows.length,cols:t.fields.length,unchanged:false});
 }
 wb.recalculate();
 for (const t of payload.tables) {
+  if (!changed.includes(t.name)) continue;
   const blob=await wb.render({sheetName:t.name,range:`A1:D${Math.min(t.rows.length+1,5)}`,scale:1,format:'png'});
   await fs.writeFile(`${previews}/${t.name}-after.png`,new Uint8Array(await blob.arrayBuffer()));
 }
@@ -39,11 +59,10 @@ await (await SpreadsheetFile.exportXlsx(wb)).save(destination);
 const saved = await SpreadsheetFile.importXlsx(await FileBlob.load(destination));
 for (const t of payload.tables) {
   const actual=saved.worksheets.getItem(t.name).getRangeByIndexes(0,0,t.rows.length+1,t.fields.length).values;
-  const normalize=matrix=>matrix.map(row=>row.map(value=>value===''||value===undefined?null:value));
   if(JSON.stringify(normalize(actual))!==JSON.stringify(normalize([t.fields,...t.rows]))) {
     console.log(JSON.stringify({sheet:t.name,actual:actual.slice(0,2),expected:[t.fields,...t.rows].slice(0,2)}));
     throw Error('Saved values differ: '+t.name);
   }
 }
-await fs.writeFile(`${previews}/workbook-check.json`,JSON.stringify({tables:check.length,saved_values_equal:true,sheets:check},null,2));
-console.log(JSON.stringify({tables:check.length,saved_values_equal:true}));
+await fs.writeFile(`${previews}/workbook-check.json`,JSON.stringify({tables:check.length,saved_values_equal:true,changed,sheets:check},null,2));
+console.log(JSON.stringify({tables:check.length,saved_values_equal:true,changed}));

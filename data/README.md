@@ -1,6 +1,8 @@
 # Bộ master data vận hành Bảo Hân
 
-Phiên bản `enterprise_20261206_v2`, ngày 06/12/2026, dùng cho Odoo 19 Community và database `baohan`.
+Phiên bản `enterprise_20261208_v3`, ngày 08/12/2026, dùng cho Odoo 19 Community và database `baohan`.
+
+Đã bổ sung danh mục khách lẻ và cấu hình giá online. Dữ liệu giao dịch nằm riêng trong [giao_dich_online_mau](giao_dich_online_mau/README.md): 240 đơn mẫu, trong đó 180 đơn website đã xác nhận; 24 đơn đã giao, ghi hóa đơn và thu đủ tiền. Đây là dữ liệu giả lập phục vụ đồ án.
 
 ## Quy mô đã đối chiếu
 
@@ -10,7 +12,10 @@ Phiên bản `enterprise_20261206_v2`, ngày 06/12/2026, dùng cho Odoo 19 Commu
 | Nguyên liệu | 45 | RM01–RM45, gồm nước sản xuất, gelatin, mascarpone, bánh sâm panh, bột lúa mạch đen |
 | Bao bì | 15 | PK01–PK15, định lượng theo đơn vị bán |
 | Phụ phẩm | 1 | BP01, theo kg |
-| Khách hàng / nhà cung cấp | 60 / 20 | Điều khoản, bảng giá, tuyến giao và hạn mức |
+| Khách sỉ / khách lẻ / nhà cung cấp | 60 / 100 / 20 | Khách sỉ giữ điều khoản, bảng giá và hạn mức; khách lẻ dùng giá online, thanh toán ngay |
+| Địa chỉ giao khách lẻ | 120 | 100 địa chỉ nhà riêng, 20 địa chỉ văn phòng; gắn đúng khách cha |
+| Nhóm khách lẻ | 5 nhãn | Nhãn online chung và 4 phân khúc, mỗi phân khúc 25 khách |
+| Bảng giá | 4 | 3 bảng giá sỉ và 1 giá lẻ bằng Giá sỉ quán × 110% |
 | Người liên hệ B2B | 80 | Gắn đúng công ty cha; công ty và người liên hệ có điện thoại/email/địa chỉ |
 | Nhân sự | 11 | 8 tài khoản nghiệp vụ có sẵn + 3 liên hệ Danh bạ |
 | BoM đang dùng | 30 | Revision `2026-12-R2`: 324 thành phần, 118 công đoạn, 30 dòng phụ phẩm |
@@ -21,7 +26,9 @@ Phiên bản `enterprise_20261206_v2`, ngày 06/12/2026, dùng cho Odoo 19 Commu
 | QC | 5 bộ | 16 câu hỏi, 22 đáp án; phân biệt sau nướng, lạnh và cấp đông |
 | Quy tắc cận hạn | 7 | Chung và theo nhóm sản phẩm |
 
-Tổng 91 mã hàng nghiệp vụ; cộng dịch vụ giao hàng hệ thống là 92 sản phẩm. Danh bạ có 176 bản ghi. Gói xuất giữ cả BoM đang dùng và BoM đã lưu trữ: 60 BoM, 591 thành phần, 217 công đoạn, 54 dòng phụ phẩm.
+Tổng 91 mã hàng nghiệp vụ; cộng dịch vụ giao hàng hệ thống là 92 sản phẩm. Gói xuất giữ cả BoM đang dùng và BoM đã lưu trữ: 60 BoM, 591 thành phần, 217 công đoạn, 54 dòng phụ phẩm. Khách lẻ dùng mã `KL001`–`KL100`, tách khỏi 60 mã `KH` của khách sỉ; không tạo tài khoản đăng nhập, không tự cấp quyền mua sỉ/mua chịu.
+
+Tên, địa chỉ và số điện thoại trong danh mục đối tác là dữ liệu giả lập; email dùng miền `.example`. Không dùng làm thông tin liên hệ thật. Không có MST hoặc tài khoản ngân hàng bịa đặt.
 
 ## Sửa ánh xạ và kiểm soát nghiệp vụ
 
@@ -35,11 +42,13 @@ Tổng 91 mã hàng nghiệp vụ; cộng dịch vụ giao hàng hệ thống l�
 
 ## File bàn giao và import
 
-`master_data_bao_han.xlsx` có 27 sheet; `master_data_bao_han.json`, 27 CSV UTF-8 BOM và `master_data_manifest.json` cùng một nguồn, tổng **1.433 dòng dữ liệu** (không tính tiêu đề). Manifest ghi model, số dòng, hash và thứ tự phụ thuộc. Workbook giữ các sheet chính ở đầu cho việc tra cứu; thứ tự import phải theo manifest.
+`master_data_bao_han.xlsx` có 30 sheet; `master_data_bao_han.json`, 30 CSV UTF-8 BOM và `master_data_manifest.json` cùng một nguồn, tổng **1.661 dòng dữ liệu** (không tính tiêu đề). Manifest ghi model, số dòng, hash và thứ tự phụ thuộc. Workbook giữ các sheet chính ở đầu cho việc tra cứu; thứ tự import phải theo manifest.
+
+Ba bảng mới là `khach_le`, `dia_chi_khach_le`, `cau_hinh_web`. Các bảng nhãn và giá đã bổ sung phân khúc khách lẻ, bảng giá lẻ cùng công thức tham chiếu bảng giá sỉ. `chi_tiet_bang_gia` giữ cả `base`, `base_pricelist_id/id`, `price_discount` và `min_quantity` để nhập lại đúng công thức, không biến mức cộng 10% thành chiết khấu.
 
 Cột `id` là External ID ổn định `bh_enterprise.*`, không phải ID số nội bộ. Cột `.../id` tham chiếu External ID. Giữ nguyên các ID khi nhập lại để cập nhật đúng bản ghi. Một số quan hệ template dùng tên sản phẩm đã kiểm duy nhất trong database.
 
-Gói dành cho `baohan` hoặc bản sao đã bootstrap đúng addon/cấu hình; không phải bộ cài Odoo trắng. Cần `bh_process_control` 19.0.2.0.0 và các addon trong docker-compose, kế toán Việt Nam, kho, tuyến cung ứng và OCA QC. Các ID chuẩn cần có nằm trong manifest. Mật khẩu, token, tồn kho, công nợ và chứng từ không nằm trong gói master.
+Gói dành cho `baohan` hoặc bản sao đã bootstrap đúng addon/cấu hình; không phải bộ cài Odoo trắng. Cần `bh_process_control` 19.0.2.0.0, `bh_website_sales` đã cấu hình và các addon trong docker-compose, kế toán Việt Nam, kho, tuyến cung ứng và OCA QC. Các ID chuẩn cần có nằm trong manifest. Mật khẩu, token, tồn kho, công nợ và chứng từ không nằm trong gói master.
 
 Vào danh sách đúng model → Nhập bản ghi → chọn CSV → kiểm tra ánh xạ → Kiểm tra → Nhập. Danh mục kỹ thuật không có menu import dùng importer/Odoo shell. Không xóa dữ liệu trước khi import. File tài khoản chỉ cập nhật tên/liên hệ của 8 tài khoản đã có, không đổi mật khẩu/quyền.
 
@@ -47,14 +56,15 @@ Vào danh sách đúng model → Nhập bản ghi → chọn CSV → kiểm tra 
 
 - `seed_data.py` mặc định core; `BH_MASTER_SCOPE=enterprise` nạp thêm `business_profiles.py`.
 - `seed_enterprise_master.py`: chạy trong Odoo shell với `BH_ENTERPRISE_DB` đúng đích, `__file__` trỏ script và các file nguồn cùng thư mục. Nạp có chọn lọc, commit một lần; chạy lại không tạo trùng.
+- Sau cấu hình website, `seed_retail_data.py` với `BH_RETAIL_DB` đúng đích nạp 100 khách lẻ, 120 địa chỉ và nhãn/giá. Mặc định chỉ nạp master; giao dịch phải bật riêng `BH_RETAIL_INCLUDE_ORDERS=1`, có chốt ngày và kiểm tồn an toàn. Không chạy rebuild để bổ sung vào DB cần giữ.
 - `automation_rules.py`: đồng bộ BH1/BH5 theo QC nhập hàng, nướng/lạnh/cấp đông. Chạy sau master khi cập nhật môi trường đã có.
 - `export_enterprise_master.py` → JSON; `export_import_files.py --input <snapshot.json>` → CSV/manifest; `export_master_workbook.mjs` → Excel bằng Artifact Tool và so sánh mọi giá trị sau lưu.
-- `verify_enterprise_master.py`: 17 đối chiếu master và import lại toàn bộ 27 bảng không tăng bản ghi.
+- `verify_enterprise_master.py`: đối chiếu master gốc và import lại toàn bộ 30 bảng không tăng bản ghi. `verify_retail_data.py` kiểm thêm khách lẻ, địa chỉ, quyền, giá, chứng từ và báo cáo online.
 - `verify_odoo_csv_templates.py`: kiểm từng cột qua schema, tự ánh xạ, xuất gốc và `base_import.import.execute_import(dryrun=True)` của Odoo; rollback.
 - `verify_business_workflows.py`: đủ 30 thành phẩm, mua từ 20 NCC → QC → nhập → sản xuất → giao → hóa đơn; thanh toán đủ/một phần, không âm kho; rollback toàn bộ chứng từ thử.
 - `audit_master_preservation.py`: hash 18 bảng giao dịch trước/sau; loại metadata ghi sửa, cache hạn dùng và nhãn tên đối tác hóa đơn, giữ đối chiếu số tiền/số lượng/khóa liên kết. Khi bật rõ `BH_MASTER_REFRESH_DERIVED=1`, bỏ thêm `shipping_weight` và `is_outdated_bom` được Odoo tính lại từ master; phải đối chiếu và lưu riêng thay đổi hai trường này trước.
 
-Bản sao lưu DB/filestore trước R2 và bằng chứng kiểm chứng nằm ở `backups/baohan_business_fix_20261206_165854/`. Bộ master không phát sinh lịch sử giao dịch 6 tháng. `rebuild_all.sh` xóa database để dựng lại, không dùng cập nhật database cần giữ. Báo cáo Word/nguồn `baocao/` vẫn chờ duyệt riêng.
+Bản sao lưu DB/filestore trước R2 nằm ở `backups/baohan_business_fix_20261206_165854/`; trước bổ sung khách lẻ và bằng chứng mới nằm ở `backups/baohan_retail_20261208/`. Bộ giao dịch online hiện mô phỏng từ 01/11 đến 08/12/2026, chưa phải lịch sử đủ 6 tháng. `rebuild_all.sh` xóa database để dựng lại, không dùng cập nhật database cần giữ. Báo cáo Word/nguồn `baocao/` vẫn chờ duyệt riêng.
 
 ## Tài khoản thử nghiệm (CHỈ dùng cho Odoo local)
 
