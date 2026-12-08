@@ -78,6 +78,8 @@ get_or_create("ir.mail_server", [("name", "=", "Gmail SMTP - Bảo Hân")], {
 print("3. Người dùng")
 admin = env.ref("base.user_admin")
 admin.write({"name": "Quản trị hệ thống", "image_1920": img("avatar_admin.png"), "lang": "vi_VN", "tz": "Asia/Ho_Chi_Minh"})
+# Odoo Community tách nhóm quản trị hóa đơn và nhóm hiển thị menu kế toán.
+admin.write({"group_ids": [(4, env.ref("account.group_account_readonly").id)]})
 for login, name, job, groups in USERS:
     gids = [g.id for g in map(ref, groups) if g]
     user = env["res.users"].with_context(active_test=False).search([("login", "=", login)], limit=1)

@@ -28,7 +28,7 @@ USERS = [
     ("quandoc@baohan.local", "Nguyễn Tuấn Hải", "Quản đốc sản xuất", ["mrp.group_mrp_manager", "stock.group_stock_user"]),
     ("qc@baohan.local", "Bùi Phan Giáng Trân", "Nhân viên QC", ["quality_control_oca.group_quality_control_user", "stock.group_stock_user"]),
     ("thukho@baohan.local", "Nguyễn Minh Tiến", "Thủ kho", ["stock.group_stock_user"]),
-    ("ketoan@baohan.local", "Nguyễn Thị Thùy Trâm", "Kế toán", ["account.group_account_manager", "sales_team.group_sale_salesman_all_leads",
+    ("ketoan@baohan.local", "Nguyễn Thị Thùy Trâm", "Kế toán", ["account.group_account_manager", "account.group_account_readonly", "sales_team.group_sale_salesman_all_leads",
                                                                "purchase.group_purchase_user"]),
 ]
 
