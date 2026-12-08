@@ -1,0 +1,35 @@
+<odoo>
+    <template id="registration_unavailable" name="Đăng ký mua sỉ">
+        <t t-call="website.layout"><main id="wrap" class="container py-5">
+            <h1>Đăng ký mua sỉ</h1><p>Kênh đăng ký đang được chuẩn bị. Vui lòng liên hệ kinh doanh để được tư vấn.</p>
+            <a href="/contactus" class="btn btn-primary">Liên hệ kinh doanh</a>
+        </main></t>
+    </template>
+    <template id="wholesale_checkout" inherit_id="website_sale.payment" name="Gửi đơn sỉ chờ kinh doanh">
+        <xpath expr="//div[@id='payment_method']" position="attributes">
+            <attribute name="t-if">not bh_wholesale_checkout</attribute>
+        </xpath>
+        <xpath expr="//div[@id='address_on_payment']" position="before">
+            <section t-if="bh_wholesale_checkout" class="card p-4 mb-4">
+                <h2 class="h4">Gửi đơn mua sỉ</h2>
+                <p>Đơn dùng bảng giá đã cấp. Kinh doanh sẽ kiểm tra ngày giao và công nợ trước khi xác nhận.</p>
+                <p>Điều khoản: <strong t-out="website_sale_order.payment_term_id.name"/>.</p>
+                <p t-if="bh_submit_error" class="alert alert-danger" role="alert" t-out="bh_submit_error"/>
+                <form action="/shop/wholesale/submit" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <label for="requested_date" class="form-label">Ngày giao mong muốn</label>
+                    <input id="requested_date" type="date" name="requested_date" required="required" class="form-control mb-3"/>
+                    <button type="submit" class="btn btn-primary">Gửi đơn cho kinh doanh</button>
+                </form>
+            </section>
+        </xpath>
+    </template>
+    <template id="wholesale_navigation" inherit_id="website.layout" name="Lối vào đăng ký sỉ">
+        <xpath expr="//div[@id='wrapwrap']/header" position="after">
+            <div t-if="website.bh_online_sales_enabled and not request.httprequest.path.startswith('/shop/')"
+                 class="container py-2 d-flex flex-wrap justify-content-end gap-3">
+                <a href="/shop">Mua hàng online</a><a href="/dang-ky-si">Đăng ký mua sỉ</a>
+            </div>
+        </xpath>
+    </template>
+</odoo>

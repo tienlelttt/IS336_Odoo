@@ -3,6 +3,19 @@
 Dữ liệu trong Odoo mô phỏng **tuần đầu đưa Odoo vào vận hành** của Bảo Hân: chuyển số dư thứ Bảy 14/11, vận hành thứ Hai 16, thứ Ba 17, và thứ Tư 18/11 đang diễn ra (chi tiết từng chứng từ: `scripts/README.md`). Thiết kế quy trình: `RA_SOAT_QUY_TRINH.md`. BPMN: `bpmn/QT1`–`QT5`.
 Đánh dấu ☐ → ☑ khi thấy đúng; chỗ nào chưa ưng ghi vào bảng cuối file.
 
+## Khách lẻ và đăng ký sỉ Google Forms — 08/12/2026
+
+- Giá lẻ trên website bằng **Giá sỉ quán × 1,10** cho 30 thành phẩm. Khách mới tự đăng ký vẫn dùng giá lẻ; chỉ kinh doanh có quyền xét duyệt mới cấp giá sỉ và điều khoản trên hồ sơ CRM.
+- Nút **Đăng ký mua sỉ** mở Google Form; bộ đồng bộ local gọi API vào **CRM → Đăng ký khách sỉ**. Mua chịu là quyền riêng, cần kỳ hạn trả sau và hạn mức. Đơn sỉ gửi từ checkout chờ kinh doanh xác nhận; khách lẻ dùng checkout/COD chuẩn.
+- Đã triển khai Form/bridge và thấy health/info/poll thành công. **Chưa gửi Form qua giao diện để nghiệm thu đầy đủ Form → CRM**; đây là bước cần làm tiếp. Hướng dẫn, mã tạo Form, cấu hình không bí mật và dashboard: [integrations/wholesale/README.md](integrations/wholesale/README.md).
+
+## Khách website, COD và Loyalty — 07/12/2026
+
+- Khách tự đăng ký tạo tài khoản Portal và hồ sơ Danh bạ; không phải nhân viên nội bộ. Vào **Cài đặt → Người dùng & Công ty → Người dùng**, xóa bộ lọc **Người dùng Nội bộ**, chọn **Người dùng Cổng thông tin**. Hồ sơ địa chỉ/điện thoại quản lý trong **Danh bạ**; đơn hàng xem trong **Bán hàng** hoặc **Website → Đơn hàng**.
+- Danh mục 60 khách sỉ không đồng nghĩa có 60 tài khoản website. Tại thời điểm kiểm tra có 1 tài khoản Portal hoạt động là Lê Tiên; tài khoản mẫu Portal bị lưu trữ không tính là khách.
+- COD cần bật ở cả nhà cung cấp thanh toán và phương thức giao hàng. Trên `baohan` đã bật **Thu tiền khi giao/Cash on Delivery** cho **Giao hàng tiêu chuẩn**. `seed_odoo.py` giữ cấu hình này khi dựng lại. Đã kiểm tra với đúng tài khoản Portal và giỏ hàng hiện có, không xác nhận đơn hoặc tạo thanh toán thử.
+- Ô **Chiết khấu, khách hàng thân thiết & thẻ quà tặng** điều khiển các module Loyalty (khuyến mãi/voucher/tích điểm/thẻ quà/eWallet). Các module này chưa cài; bảng giá sỉ vẫn dùng độc lập. Không cần bật Loyalty để dùng COD.
+
 ## 0. Khởi động
 
 1. Mở Docker Desktop, chờ xanh. Git Bash tại `DoAn_HoanChinh/odoo_local`: `docker compose up -d`.

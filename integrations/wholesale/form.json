@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "title": "Bảo Hân — Đăng ký mua sỉ",
+  "description": "Dành cho quán, cửa hàng và đơn vị có nhu cầu mua sỉ. Kinh doanh sẽ liên hệ xác minh. Gửi đăng ký chưa đồng nghĩa được cấp giá sỉ hoặc quyền mua chịu.",
+  "confirmation_message": "Đã nhận thông tin đăng ký. Kinh doanh sẽ liên hệ để xác minh nhu cầu và chính sách mua sỉ.",
+  "collect_google_account_email": false,
+  "limit_one_response_per_google_account": false,
+  "fields": [
+    { "title": "Tên cửa hàng / đơn vị", "type": "text", "required": true, "api_field": "company_name" },
+    { "title": "Người liên hệ", "type": "text", "required": true, "api_field": "contact_name" },
+    { "title": "Email", "type": "text", "required": true, "validation": "email", "api_field": "email" },
+    { "title": "Điện thoại", "type": "text", "required": true, "api_field": "phone" },
+    { "title": "Địa chỉ nhận hàng", "type": "paragraph", "required": false, "api_field": "address" },
+    { "title": "Nhu cầu mua hàng (loại bánh, số lượng, tần suất)", "type": "paragraph", "required": false, "api_field": "needs" }
+  ],
+  "request_id_source": "Google Forms response ID; not supplied by the respondent",
+  "live": {
+    "form_url": "https://docs.google.com/forms/d/e/1FAIpQLSc_8E54wPL83NkVomJZqx3Dg0VmWW734dq00xIL_GagHrtsZQ/viewform",
+    "form_edit_url": "https://docs.google.com/forms/d/1xOvhrPh-b__SLdlFWJ4ncO4S-BggVaql4iEHm1N9vE0/edit",
+    "response_spreadsheet_url": "https://docs.google.com/spreadsheets/d/1RGyjVju48TPDB4SyaZRSr2tLvKrsMkTplVQgIVd5nXE/edit",
+    "apps_script_project_url": "https://script.google.com/home/projects/1JpCQWPkvHEbxyge3bOVAZT7mt6sNUxPNKyKScVvsH0eDO3cA1jKiSOoC/edit",
+    "bridge_url": "https://script.google.com/macros/s/AKfycbybt4gT84z3-ezFeko0iwmefWT8dI2DUfhtF0YNAdMH9rEXmB5VRyfYaxV-SquD102R/exec",
+    "deployment_version": 1,
+    "responder_access": "anyone_with_link",
+    "form_editor_access": "restricted",
+    "response_spreadsheet_access": "private",
+    "bridge_authentication": "BRIDGE_SECRET in POST body; value excluded from repository",
+    "end_to_end_form_submission_verified": false
+  }
+}

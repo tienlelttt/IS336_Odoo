@@ -1,5 +1,15 @@
 # Tiến độ hoàn thiện đồ án ERP – Nhóm 06 (IS336.R12)
 
+## Khách lẻ online và đăng ký khách sỉ Google Forms — 08/12/2026
+
+- Đã cài `bh_website_sales` vào `baohan`: giá lẻ theo bảng giá sỉ quán cộng 10%, cửa hàng công khai và không dùng POS. Kiểm đủ 30 thành phẩm; giữ bảng giá, điều khoản và hạn mức của 60 khách cũ. Tài khoản mới/đầu mối mới không tự nhận quyền mua sỉ hoặc mua chịu.
+- API nhận đăng ký vào CRM dùng token chỉ có phạm vi tiếp nhận, chạy dưới tài khoản dịch vụ không có quyền xét duyệt; có kiểm dữ liệu, mã phản hồi ổn định chống trùng, health endpoint và nhật ký. Kinh doanh liên hệ, xét duyệt, chọn/liên kết khách có sẵn hoặc tạo khách mới, cấp bảng giá và điều khoản riêng. Đơn sỉ từ checkout chờ kinh doanh xác nhận; hỗ trợ ngừng cấp quyền mua sỉ có lý do.
+- Đã tạo Google Form sáu câu hỏi và bảng phản hồi riêng tư, triển khai Apps Script bridge phiên bản 1 dưới tài khoản trường. Người dùng đã đồng ý riêng quyền Forms/Sheets, endpoint bridge `Anyone` bảo vệ bằng khóa và quyền `Responder view: Anyone with the link`; quyền chỉnh sửa Form/bảng vẫn riêng tư.
+- Bộ đồng bộ Node.js chạy local, tự đọc phản hồi Google rồi gọi API Odoo, dashboard loopback cổng 8075. Đã thấy health/info/poll thành công khi chưa có phản hồi. Phiên gửi Form qua giao diện bị người dùng dừng trước khi gửi: **chưa nghiệm thu toàn luồng Form → CRM bằng phản hồi thật**. Không coi 14 kiểm tra hàng đợi cô lập là bằng chứng Google thật; Telegram được hoãn, chưa xác nhận đủ ba hệ thống ngoài.
+- Kiểm thử: 49 ca Odoo trên `bh_online_stage_20261208` đạt; 14 kiểm tra hàng đợi Google cô lập đạt. HTTP `baohan`: 5 vai trò, 9 biểu mẫu và 3 bundle asset đạt. Dấu đối chiếu 18 bảng giao dịch (1.070 dòng) và điều khoản 60 khách trước/sau triển khai trùng khớp, với các trường dẫn xuất/metadata được loại theo script audit đã lưu.
+- Mã và tài liệu bàn giao: addon, `scripts/configure_website_sales.py`, `scripts/verify_website_sales.py`, `scripts/tests/test_google_forms_bridge.mjs`, `integrations/wholesale/` (Apps Script, schema/URL Form, dashboard, bộ đồng bộ, mẫu cấu hình). Khóa `.env`/`google.env`, runtime và backup không đưa lên GitHub. Word giữ thay đổi cục bộ, không thuộc commit code.
+- Sao lưu và bằng chứng chi tiết: `backups/baohan_online_sales_20261208/`. Xem [hướng dẫn tái cấu hình](integrations/wholesale/README.md).
+
 ## Đồng bộ tài liệu Google Sheets — 08/12/2026
 
 - Đã cập nhật README, hướng dẫn cài đặt/kiểm tra, ôn vấn đáp, kịch bản video, nguồn Markdown phần tóm tắt/Chương 1/7/9 và hướng dẫn script theo kết nối Google Sheets đã kiểm chứng.

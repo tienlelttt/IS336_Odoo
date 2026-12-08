@@ -1,0 +1,9 @@
+<odoo>
+    <record id="group_wholesale_reviewer" model="res.groups">
+        <field name="name">Bảo Hân: Xét duyệt khách sỉ</field>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+    <record id="sales_team.group_sale_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_wholesale_reviewer'))]"/>
+    </record>
+</odoo>

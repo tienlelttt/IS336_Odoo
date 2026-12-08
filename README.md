@@ -64,6 +64,7 @@ Kiểm soát chất lượng nằm trong QT2 (nhận hàng) và QT3 (thành ph�
 - **Module `bh_near_expiry`** (tự viết, 4 test): chính sách cận hạn nhiều mức theo % hạn dùng còn lại cho từng nhóm hàng, giao việc giảm giá / thu hồi / hủy, tìm lô đang nằm ở điểm bán của khách, cảnh báo Telegram, báo cáo tổn thất.
 - **Module `bh_api`** (tự viết, 15 test): REST API cho app đặt hàng của khách sỉ (token băm SHA-256, phạm vi quyền, giới hạn tần suất, nhật ký) và webhook nhận biến động số dư kiểu SePay, tự khớp số hóa đơn và ghi nhận thanh toán.
 - **Theme `theme_custom_website`**: website bán sỉ và gia công OEM, kiểm tra trên desktop và mobile.
+- **Module `bh_website_sales`**: cửa hàng công khai cho khách lẻ, giá lẻ bằng giá sỉ quán × 1,10; đăng ký sỉ qua Google Forms/API vào CRM, xét duyệt bảng giá và cấp quyền mua chịu riêng. Có mã tạo Form, bộ đồng bộ Node.js và dashboard local; xem [hướng dẫn Google Forms](integrations/wholesale/README.md). Đã triển khai Form/bridge và kiểm tra kết nối; lượt gửi Form thật để nghiệm thu toàn luồng còn chưa hoàn tất.
 
 **Google Sheets đã kết nối thật ngày 07/12/2026:** Odoo tự gửi việc cận hạn mới qua Automation BH4 tới Apps Script, có khóa xác thực và chống trùng mã việc. [Bảng nhận dữ liệu](https://docs.google.com/spreadsheets/d/16ILCJW4CY4O3jZj6Rxxq5uqYWJrJQbtnwadasAX1CvE/edit) giữ riêng tư; đã đối chiếu các việc 1, 44, 45, 46 với Odoo, kiểm thử tự gửi và gửi lại. Xem [hướng dẫn tích hợp](integrations/HUONG_DAN_TICH_HOP.md) và [biên bản](integrations/evidence/google_sheets_20261207.json). Ngân hàng và app khách hiện mới có kịch bản mô phỏng HTTP; Telegram chưa cấu hình, nên chưa đủ ba nền tảng thật.
 
@@ -73,7 +74,7 @@ Kiểm soát chất lượng nằm trong QT2 (nhận hàng) và QT3 (thành ph�
 |---|---|
 | ERP | Odoo 19 Community: Sales, Purchase, Inventory, MRP, Accounting (`l10n_vn`), CRM, Website, Automation |
 | Module cộng đồng | OCA 19.0: `quality_control_oca`, `account_financial_report`, `partner_statement` (+ `date_range`, `report_xlsx`) |
-| Module tự viết | `bh_near_expiry`, `bh_api`, `theme_custom_website` (Python, XML/QWeb, SCSS) |
+| Module tự viết | `bh_near_expiry`, `bh_api`, `bh_process_control`, `bh_website_sales`, `theme_custom_website` (Python, XML/QWeb, SCSS) |
 | Hạ tầng | Docker Compose: `odoo:19.0` + `postgres:16` |
 | Dữ liệu và kịch bản | Script Python chạy trong `odoo shell` |
 | Tích hợp | REST API + webhook, JSON-2 API, XML-RPC, Google Apps Script, Telegram Bot API |

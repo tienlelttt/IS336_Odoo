@@ -1,0 +1,96 @@
+<odoo>
+    <record id="lead_wholesale_form" model="ir.ui.view">
+        <field name="name">crm.lead.wholesale.form</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_bh_contacted" type="object" string="Đã liên hệ"
+                        groups="bh_website_sales.group_wholesale_reviewer" invisible="bh_wholesale_state != 'new'"/>
+                <button name="action_bh_approve" type="object" string="Duyệt mua sỉ" class="btn-primary"
+                        groups="bh_website_sales.group_wholesale_reviewer" invisible="bh_wholesale_state not in ('new', 'contacted')"/>
+                <button name="action_bh_reject" type="object" string="Từ chối đăng ký"
+                        groups="bh_website_sales.group_wholesale_reviewer" invisible="bh_wholesale_state not in ('new', 'contacted')"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Đăng ký mua sỉ" invisible="not bh_wholesale_state">
+                    <group>
+                        <group string="Tiếp nhận qua API">
+                            <field name="bh_wholesale_state" readonly="1"/>
+                            <field name="bh_intake_ref"/>
+                            <field name="bh_api_client_id"/>
+                            <field name="bh_request_id"/>
+                        </group>
+                        <group string="Điều kiện cấp quyền">
+                            <field name="bh_approved_pricelist_id" readonly="bh_wholesale_state == 'approved'"/>
+                            <field name="bh_approved_payment_term_id" readonly="bh_wholesale_state == 'approved'"/>
+                            <field name="bh_allow_credit" readonly="bh_wholesale_state == 'approved'"/>
+                            <field name="bh_credit_limit" invisible="not bh_allow_credit" readonly="bh_wholesale_state == 'approved'"/>
+                            <field name="bh_reviewed_by"/>
+                            <field name="bh_reviewed_at"/>
+                        </group>
+                    </group>
+                    <field name="bh_review_note" placeholder="Ghi kết quả liên hệ, xác minh đơn vị và lý do duyệt/từ chối..."/>
+                    <p>Chọn khách hàng có sẵn nếu đã xác minh. Nếu để trống, khi duyệt hệ thống tạo khách hàng mới.
+                       Không tự liên kết theo email, không tự tạo tài khoản đăng nhập hoặc gửi thư mời.
+                       Cấp quyền cổng thông tin từ hồ sơ liên hệ sau khi xác minh người sử dụng.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="lead_wholesale_list" model="ir.ui.view">
+        <field name="name">crm.lead.wholesale.list</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="create_date"/><field name="bh_intake_ref"/><field name="partner_name"/>
+                <field name="contact_name"/><field name="phone"/><field name="email_from"/>
+                <field name="bh_wholesale_state" widget="badge"/><field name="user_id"/>
+                <field name="partner_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="wholesale_leads_action" model="ir.actions.act_window">
+        <field name="name">Đăng ký khách sỉ từ API</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="lead_wholesale_list"/>
+        <field name="domain">[('bh_wholesale_state', '!=', False)]</field>
+    </record>
+    <menuitem id="wholesale_leads_menu" name="Đăng ký khách sỉ" parent="crm.crm_menu_root"
+              action="wholesale_leads_action" sequence="15" groups="sales_team.group_sale_salesman"/>
+    <record id="partner_wholesale_form" model="ir.ui.view">
+        <field name="name">res.partner.wholesale.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']" position="inside">
+                <group string="Quyền mua sỉ trên website">
+                    <field name="bh_wholesale_approved"/>
+                    <field name="bh_wholesale_credit_allowed"/>
+                    <field name="bh_wholesale_approved_by"/><field name="bh_wholesale_approved_at"/>
+                    <field name="bh_wholesale_change_reason" groups="bh_website_sales.group_wholesale_reviewer"/>
+                    <button name="action_bh_revoke_wholesale" type="object" string="Ngừng cấp quyền mua sỉ"
+                            groups="bh_website_sales.group_wholesale_reviewer" invisible="not bh_wholesale_approved"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="api_intake_form" model="ir.ui.view">
+        <field name="name">bh.api.client.intake.form</field><field name="model">bh.api.client</field>
+        <field name="inherit_id" ref="bh_api.bh_api_client_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='scope_debt']" position="after"><field name="scope_lead"/></xpath>
+        </field>
+    </record>
+    <record id="website_online_sales_form" model="ir.ui.view">
+        <field name="name">website.online.sales.form</field><field name="model">website</field>
+        <field name="inherit_id" ref="website.view_website_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside"><group string="Bảo Hân: Khách lẻ và sỉ">
+                <field name="bh_online_sales_enabled"/><field name="bh_retail_pricelist_id"/>
+                <field name="bh_wholesale_registration_url"/>
+            </group></xpath>
+        </field>
+    </record>
+</odoo>

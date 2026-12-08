@@ -288,6 +288,11 @@ print("12. Website")
 website = env["website"].search([], limit=1)
 website.write({"name": "Bảo Hân Bakery", "logo": img("logo_baohan.png"), "company_id": company.id})
 
+# COD chỉ hiện ở checkout nếu phương thức giao hàng cũng cho phép thu hộ.
+standard_delivery = env.ref("delivery.free_delivery_carrier", raise_if_not_found=False)
+if standard_delivery:
+    standard_delivery.allow_cash_on_delivery = True
+
 env["product.template"].search([("categ_id.name", "in", ["NVL mát", "NVL khô", "Bánh mì tươi", "Bánh ngọt", "Bánh lạnh", "Bánh khô", "Cấp đông"])]).write({"bh_qc_required": True})
 env["stock.location"].search([("name", "=", "Khu cách ly")]).write({"bh_is_quarantine": True})
 env.cr.commit()
