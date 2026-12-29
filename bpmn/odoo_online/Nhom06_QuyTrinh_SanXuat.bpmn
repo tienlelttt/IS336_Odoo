@@ -1,0 +1,265 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_SanXuat" targetNamespace="http://bpmn.io/schema/bpmn" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:collaboration id="Collaboration_SanXuat">
+    <bpmn:participant id="Participant_SanXuat_Main" name="Công ty TNHH Bánh Bảo Hân" processRef="Process_SanXuat_Main" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_SanXuat_Main" name="Sản xuất thành phẩm" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_SanXuat">
+      <bpmn:lane id="Lane_SanXuat_0" name="Kế hoạch sản xuất">
+        <bpmn:flowNodeRef>M_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M03</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SanXuat_1" name="Kho">
+        <bpmn:flowNodeRef>M_Availability</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M06</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SanXuat_2" name="Mua hàng">
+        <bpmn:flowNodeRef>M05</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SanXuat_3" name="Xưởng sản xuất">
+        <bpmn:flowNodeRef>M_Scrap</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M07</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M09</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SanXuat_4" name="Kế toán">
+        <bpmn:flowNodeRef>M_End</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M10</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="M_Start" name="Phát sinh nhu cầu">
+      <bpmn:outgoing>Flow_SanXuat_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="M_Availability" name="Đủ nguyên liệu?">
+      <bpmn:incoming>Flow_SanXuat_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SanXuat_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="M_Scrap" name="Có hao hụt?">
+      <bpmn:incoming>Flow_SanXuat_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_10</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SanXuat_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="M_End" name="Đã đối chiếu giá thành">
+      <bpmn:incoming>Flow_SanXuat_14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="M01" name="M01 Chốt nhu cầu sản xuất">
+      <bpmn:incoming>Flow_SanXuat_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="M02" name="M02 Kiểm tra định mức sản xuất">
+      <bpmn:incoming>Flow_SanXuat_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="M03" name="M03 Lập hoặc mở lệnh sản xuất">
+      <bpmn:incoming>Flow_SanXuat_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="M04" name="M04 Kiểm tra khả dụng vật tư">
+      <bpmn:incoming>Flow_SanXuat_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="M05" name="M05 Mua và nhận vật tư bổ sung B03">
+      <bpmn:incoming>Flow_SanXuat_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="M06" name="M06 Cấp phát nguyên vật liệu">
+      <bpmn:incoming>Flow_SanXuat_6</bpmn:incoming>
+      <bpmn:incoming>Flow_SanXuat_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="M07" name="M07 Thực hiện các công đoạn">
+      <bpmn:incoming>Flow_SanXuat_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="M08" name="M08 Ghi nhận hao hụt vật tư">
+      <bpmn:incoming>Flow_SanXuat_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="M09" name="M09 Hoàn tất lệnh và nhập thành phẩm">
+      <bpmn:incoming>Flow_SanXuat_11</bpmn:incoming>
+      <bpmn:incoming>Flow_SanXuat_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="M10" name="M10 Đối chiếu giá thành lệnh">
+      <bpmn:incoming>Flow_SanXuat_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_SanXuat_14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_SanXuat_0" sourceRef="M_Start" targetRef="M01" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_1" sourceRef="M01" targetRef="M02" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_2" sourceRef="M02" targetRef="M03" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_3" sourceRef="M03" targetRef="M04" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_4" sourceRef="M04" targetRef="M_Availability" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_5" name="Thiếu, mua bổ sung" sourceRef="M_Availability" targetRef="M05" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_6" name="Đủ, cấp ngay" sourceRef="M_Availability" targetRef="M06" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_7" sourceRef="M05" targetRef="M06" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_8" sourceRef="M06" targetRef="M07" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_9" sourceRef="M07" targetRef="M_Scrap" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_10" name="Có, ghi scrap" sourceRef="M_Scrap" targetRef="M08" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_11" name="Không" sourceRef="M_Scrap" targetRef="M09" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_12" sourceRef="M08" targetRef="M09" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_13" sourceRef="M09" targetRef="M10" />
+    <bpmn:sequenceFlow id="Flow_SanXuat_14" sourceRef="M10" targetRef="M_End" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_SanXuat">
+    <bpmndi:BPMNPlane id="Plane_SanXuat" bpmnElement="Collaboration_SanXuat">
+      <bpmndi:BPMNShape id="Participant_SanXuat_Main_di" bpmnElement="Participant_SanXuat_Main" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="2480" height="750" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SanXuat_0_di" bpmnElement="Lane_SanXuat_0" isHorizontal="true">
+        <dc:Bounds x="30" y="0" width="2450" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SanXuat_1_di" bpmnElement="Lane_SanXuat_1" isHorizontal="true">
+        <dc:Bounds x="30" y="150" width="2450" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SanXuat_2_di" bpmnElement="Lane_SanXuat_2" isHorizontal="true">
+        <dc:Bounds x="30" y="300" width="2450" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SanXuat_3_di" bpmnElement="Lane_SanXuat_3" isHorizontal="true">
+        <dc:Bounds x="30" y="450" width="2450" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SanXuat_4_di" bpmnElement="Lane_SanXuat_4" isHorizontal="true">
+        <dc:Bounds x="30" y="600" width="2450" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M_Start_di" bpmnElement="M_Start">
+        <dc:Bounds x="147" y="57" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="120" y="100" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M_Availability_di" bpmnElement="M_Availability" isMarkerVisible="true">
+        <dc:Bounds x="990" y="200" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="970" y="178" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M_Scrap_di" bpmnElement="M_Scrap" isMarkerVisible="true">
+        <dc:Bounds x="1670" y="500" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1660" y="556" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M_End_di" bpmnElement="M_End">
+        <dc:Bounds x="2357" y="657" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2330" y="700" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M01_di" bpmnElement="M01">
+        <dc:Bounds x="270" y="35" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M02_di" bpmnElement="M02">
+        <dc:Bounds x="440" y="35" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M03_di" bpmnElement="M03">
+        <dc:Bounds x="610" y="35" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M04_di" bpmnElement="M04">
+        <dc:Bounds x="780" y="185" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M05_di" bpmnElement="M05">
+        <dc:Bounds x="1120" y="335" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M06_di" bpmnElement="M06">
+        <dc:Bounds x="1290" y="185" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M07_di" bpmnElement="M07">
+        <dc:Bounds x="1460" y="485" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M08_di" bpmnElement="M08">
+        <dc:Bounds x="1800" y="485" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M09_di" bpmnElement="M09">
+        <dc:Bounds x="1970" y="485" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M10_di" bpmnElement="M10">
+        <dc:Bounds x="2140" y="635" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_0_di" bpmnElement="Flow_SanXuat_0">
+        <di:waypoint x="183" y="75" />
+        <di:waypoint x="270" y="75" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_1_di" bpmnElement="Flow_SanXuat_1">
+        <di:waypoint x="400" y="75" />
+        <di:waypoint x="440" y="75" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_2_di" bpmnElement="Flow_SanXuat_2">
+        <di:waypoint x="570" y="75" />
+        <di:waypoint x="610" y="75" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_3_di" bpmnElement="Flow_SanXuat_3">
+        <di:waypoint x="740" y="75" />
+        <di:waypoint x="760" y="75" />
+        <di:waypoint x="760" y="225" />
+        <di:waypoint x="780" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_4_di" bpmnElement="Flow_SanXuat_4">
+        <di:waypoint x="910" y="225" />
+        <di:waypoint x="990" y="225" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_5_di" bpmnElement="Flow_SanXuat_5">
+        <di:waypoint x="1015" y="250" />
+        <di:waypoint x="1015" y="375" />
+        <di:waypoint x="1120" y="375" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1022" y="381" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_6_di" bpmnElement="Flow_SanXuat_6">
+        <di:waypoint x="1040" y="225" />
+        <di:waypoint x="1290" y="225" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1130" y="205" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_7_di" bpmnElement="Flow_SanXuat_7">
+        <di:waypoint x="1250" y="375" />
+        <di:waypoint x="1355" y="375" />
+        <di:waypoint x="1355" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_8_di" bpmnElement="Flow_SanXuat_8">
+        <di:waypoint x="1420" y="225" />
+        <di:waypoint x="1440" y="225" />
+        <di:waypoint x="1440" y="525" />
+        <di:waypoint x="1460" y="525" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_9_di" bpmnElement="Flow_SanXuat_9">
+        <di:waypoint x="1590" y="525" />
+        <di:waypoint x="1670" y="525" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_10_di" bpmnElement="Flow_SanXuat_10">
+        <di:waypoint x="1720" y="525" />
+        <di:waypoint x="1800" y="525" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1723" y="505" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_11_di" bpmnElement="Flow_SanXuat_11">
+        <di:waypoint x="1695" y="500" />
+        <di:waypoint x="1695" y="463" />
+        <di:waypoint x="2035" y="463" />
+        <di:waypoint x="2035" y="485" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1702" y="475" width="32" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_12_di" bpmnElement="Flow_SanXuat_12">
+        <di:waypoint x="1930" y="525" />
+        <di:waypoint x="1970" y="525" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_13_di" bpmnElement="Flow_SanXuat_13">
+        <di:waypoint x="2100" y="525" />
+        <di:waypoint x="2120" y="525" />
+        <di:waypoint x="2120" y="675" />
+        <di:waypoint x="2140" y="675" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SanXuat_14_di" bpmnElement="Flow_SanXuat_14">
+        <di:waypoint x="2270" y="675" />
+        <di:waypoint x="2357" y="675" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,390 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_P2P" targetNamespace="http://bpmn.io/schema/bpmn" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:collaboration id="Collaboration_P2P">
+    <bpmn:participant id="Participant_P2P_Ext0" name="Nhà cung cấp" processRef="Process_P2P_Ext0" />
+    <bpmn:participant id="Participant_P2P_Main" name="Công ty TNHH Bánh Bảo Hân" processRef="Process_P2P_Main" />
+    <bpmn:messageFlow id="Flow_P2P_2" name="Yêu cầu báo giá" sourceRef="P02" targetRef="P_ExtStart" />
+    <bpmn:messageFlow id="Flow_P2P_4" name="Báo giá NCC" sourceRef="P03" targetRef="P04" />
+    <bpmn:messageFlow id="Flow_P2P_10" name="Đơn mua" sourceRef="P06" targetRef="P07" />
+    <bpmn:messageFlow id="Flow_P2P_12" name="Hàng và phiếu giao" sourceRef="P07" targetRef="P08" />
+    <bpmn:messageFlow id="Flow_P2P_22" name="Hóa đơn" sourceRef="P07" targetRef="P10" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_P2P_Ext0" isExecutable="false">
+    <bpmn:startEvent id="P_ExtStart" name="Nhận RFQ">
+      <bpmn:outgoing>Flow_P2P_3</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Msg_P_ExtStart" />
+    </bpmn:startEvent>
+    <bpmn:endEvent id="P_ExtEnd" name="Đã giao">
+      <bpmn:incoming>Flow_P2P_13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="P03" name="P03 Phản hồi báo giá">
+      <bpmn:incoming>Flow_P2P_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_11</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:task id="P07" name="P07 Giao hàng và gửi hóa đơn">
+      <bpmn:incoming>Flow_P2P_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Flow_P2P_3" sourceRef="P_ExtStart" targetRef="P03" />
+    <bpmn:sequenceFlow id="Flow_P2P_11" sourceRef="P03" targetRef="P07" />
+    <bpmn:sequenceFlow id="Flow_P2P_13" sourceRef="P07" targetRef="P_ExtEnd" />
+  </bpmn:process>
+  <bpmn:process id="Process_P2P_Main" name="Mua hàng đến thanh toán" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_P2P">
+      <bpmn:lane id="Lane_P2P_0" name="Mua hàng">
+        <bpmn:flowNodeRef>P_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P_Approve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P06</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_P2P_1" name="Duyệt mua">
+        <bpmn:flowNodeRef>P05</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_P2P_2" name="Kho">
+        <bpmn:flowNodeRef>P_Backorder</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P09</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_P2P_3" name="Kế toán">
+        <bpmn:flowNodeRef>P_End</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P12</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P_Bill</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P_Start" name="Phát sinh nhu cầu">
+      <bpmn:outgoing>Flow_P2P_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="P_Approve" name="Đơn vượt ngưỡng?">
+      <bpmn:incoming>Flow_P2P_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_P2P_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="P_Bill" name="Lập hóa đơn ngay?">
+      <bpmn:incoming>Flow_P2P_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_23</bpmn:outgoing>
+      <bpmn:outgoing>Flow_P2P_24</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="P_Backorder" name="Nhận đủ hàng?">
+      <bpmn:incoming>Flow_P2P_21</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_16</bpmn:outgoing>
+      <bpmn:outgoing>Flow_P2P_17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="P_End" name="Hoàn tất khoản phải trả">
+      <bpmn:incoming>Flow_P2P_17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="P01" name="P01 Xác định nhu cầu mua">
+      <bpmn:incoming>Flow_P2P_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="P02" name="P02 Gửi yêu cầu báo giá">
+      <bpmn:incoming>Flow_P2P_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_5</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="P04" name="P04 Đề nghị xác nhận đơn mua">
+      <bpmn:incoming>Flow_P2P_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P05" name="P05 Duyệt đơn vượt ngưỡng">
+      <bpmn:incoming>Flow_P2P_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="P06" name="P06 Gửi đơn mua đã xác nhận">
+      <bpmn:incoming>Flow_P2P_8</bpmn:incoming>
+      <bpmn:incoming>Flow_P2P_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_14</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="P08" name="P08 Xác nhận số thực nhận">
+      <bpmn:incoming>Flow_P2P_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_15</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P09" name="P09 Nhận bổ sung theo backorder">
+      <bpmn:incoming>Flow_P2P_16</bpmn:incoming>
+      <bpmn:incoming>Flow_P2P_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_18</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P10" name="P10 Đối chiếu ba bên">
+      <bpmn:incoming>Flow_P2P_18</bpmn:incoming>
+      <bpmn:incoming>Flow_P2P_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_19</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P11" name="P11 Xác nhận hóa đơn nhà cung cấp">
+      <bpmn:incoming>Flow_P2P_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="P12" name="P12 Ghi nhận thanh toán nhà cung cấp">
+      <bpmn:incoming>Flow_P2P_20</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2P_21</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_P2P_0" sourceRef="P_Start" targetRef="P01" />
+    <bpmn:sequenceFlow id="Flow_P2P_1" sourceRef="P01" targetRef="P02" />
+    <bpmn:sequenceFlow id="Flow_P2P_5" sourceRef="P02" targetRef="P04" />
+    <bpmn:sequenceFlow id="Flow_P2P_6" sourceRef="P04" targetRef="P_Approve" />
+    <bpmn:sequenceFlow id="Flow_P2P_7" name="Có, cần duyệt" sourceRef="P_Approve" targetRef="P05" />
+    <bpmn:sequenceFlow id="Flow_P2P_8" name="Không, dưới ngưỡng" sourceRef="P_Approve" targetRef="P06" />
+    <bpmn:sequenceFlow id="Flow_P2P_9" sourceRef="P05" targetRef="P06" />
+    <bpmn:sequenceFlow id="Flow_P2P_14" sourceRef="P06" targetRef="P08" />
+    <bpmn:sequenceFlow id="Flow_P2P_15" sourceRef="P08" targetRef="P_Bill" />
+    <bpmn:sequenceFlow id="Flow_P2P_16" name="Thiếu, còn backorder" sourceRef="P_Backorder" targetRef="P09" />
+    <bpmn:sequenceFlow id="Flow_P2P_17" name="Đủ" sourceRef="P_Backorder" targetRef="P_End" />
+    <bpmn:sequenceFlow id="Flow_P2P_18" sourceRef="P09" targetRef="P10" />
+    <bpmn:sequenceFlow id="Flow_P2P_19" sourceRef="P10" targetRef="P11" />
+    <bpmn:sequenceFlow id="Flow_P2P_20" sourceRef="P11" targetRef="P12" />
+    <bpmn:sequenceFlow id="Flow_P2P_21" sourceRef="P12" targetRef="P_Backorder" />
+    <bpmn:sequenceFlow id="Flow_P2P_23" name="Chưa, chờ nhận bù" sourceRef="P_Bill" targetRef="P09" />
+    <bpmn:sequenceFlow id="Flow_P2P_24" name="Có, theo số đã nhận" sourceRef="P_Bill" targetRef="P10" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_P2P">
+    <bpmndi:BPMNPlane id="Plane_P2P" bpmnElement="Collaboration_P2P">
+      <bpmndi:BPMNShape id="Participant_P2P_Ext0_di" bpmnElement="Participant_P2P_Ext0" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="2760" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_P2P_Main_di" bpmnElement="Participant_P2P_Main" isHorizontal="true">
+        <dc:Bounds x="0" y="190" width="2760" height="600" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_P2P_0_di" bpmnElement="Lane_P2P_0" isHorizontal="true">
+        <dc:Bounds x="30" y="190" width="2730" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_P2P_1_di" bpmnElement="Lane_P2P_1" isHorizontal="true">
+        <dc:Bounds x="30" y="340" width="2730" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_P2P_2_di" bpmnElement="Lane_P2P_2" isHorizontal="true">
+        <dc:Bounds x="30" y="640" width="2730" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_P2P_3_di" bpmnElement="Lane_P2P_3" isHorizontal="true">
+        <dc:Bounds x="30" y="490" width="2730" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Start_di" bpmnElement="P_Start">
+        <dc:Bounds x="147" y="247" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="115" y="290" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Approve_di" bpmnElement="P_Approve" isMarkerVisible="true">
+        <dc:Bounds x="990" y="240" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="970" y="208" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Backorder_di" bpmnElement="P_Backorder" isMarkerVisible="true">
+        <dc:Bounds x="2500" y="690" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2480" y="746" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_End_di" bpmnElement="P_End">
+        <dc:Bounds x="2637" y="547" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2610" y="513" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_ExtStart_di" bpmnElement="P_ExtStart">
+        <dc:Bounds x="487" y="47" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="475" y="24" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_ExtEnd_di" bpmnElement="P_ExtEnd">
+        <dc:Bounds x="1677" y="47" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1674" y="90" width="42" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P01_di" bpmnElement="P01">
+        <dc:Bounds x="270" y="225" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P02_di" bpmnElement="P02">
+        <dc:Bounds x="440" y="225" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P03_di" bpmnElement="P03">
+        <dc:Bounds x="610" y="25" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P04_di" bpmnElement="P04">
+        <dc:Bounds x="780" y="225" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P05_di" bpmnElement="P05">
+        <dc:Bounds x="1120" y="375" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P06_di" bpmnElement="P06">
+        <dc:Bounds x="1290" y="225" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P07_di" bpmnElement="P07">
+        <dc:Bounds x="1460" y="25" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P08_di" bpmnElement="P08">
+        <dc:Bounds x="1630" y="675" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P09_di" bpmnElement="P09">
+        <dc:Bounds x="1970" y="675" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P10_di" bpmnElement="P10">
+        <dc:Bounds x="1970" y="525" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P11_di" bpmnElement="P11">
+        <dc:Bounds x="2140" y="525" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P12_di" bpmnElement="P12">
+        <dc:Bounds x="2310" y="525" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Bill_di" bpmnElement="P_Bill" isMarkerVisible="true">
+        <dc:Bounds x="1800" y="540" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1788" y="506" width="74" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_P2P_0_di" bpmnElement="Flow_P2P_0">
+        <di:waypoint x="183" y="265" />
+        <di:waypoint x="270" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_1_di" bpmnElement="Flow_P2P_1">
+        <di:waypoint x="400" y="265" />
+        <di:waypoint x="440" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_3_di" bpmnElement="Flow_P2P_3">
+        <di:waypoint x="523" y="65" />
+        <di:waypoint x="610" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_5_di" bpmnElement="Flow_P2P_5">
+        <di:waypoint x="570" y="265" />
+        <di:waypoint x="780" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_6_di" bpmnElement="Flow_P2P_6">
+        <di:waypoint x="910" y="265" />
+        <di:waypoint x="990" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_7_di" bpmnElement="Flow_P2P_7">
+        <di:waypoint x="1015" y="290" />
+        <di:waypoint x="1015" y="415" />
+        <di:waypoint x="1120" y="415" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1024" y="421" width="76" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_8_di" bpmnElement="Flow_P2P_8">
+        <di:waypoint x="1040" y="265" />
+        <di:waypoint x="1290" y="265" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1120" y="234" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_9_di" bpmnElement="Flow_P2P_9">
+        <di:waypoint x="1250" y="415" />
+        <di:waypoint x="1355" y="415" />
+        <di:waypoint x="1355" y="305" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_11_di" bpmnElement="Flow_P2P_11">
+        <di:waypoint x="740" y="65" />
+        <di:waypoint x="1460" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_13_di" bpmnElement="Flow_P2P_13">
+        <di:waypoint x="1590" y="65" />
+        <di:waypoint x="1677" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_14_di" bpmnElement="Flow_P2P_14">
+        <di:waypoint x="1420" y="265" />
+        <di:waypoint x="1525" y="265" />
+        <di:waypoint x="1525" y="715" />
+        <di:waypoint x="1630" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_15_di" bpmnElement="Flow_P2P_15">
+        <di:waypoint x="1760" y="715" />
+        <di:waypoint x="1780" y="715" />
+        <di:waypoint x="1780" y="565" />
+        <di:waypoint x="1800" y="565" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_16_di" bpmnElement="Flow_P2P_16">
+        <di:waypoint x="2500" y="715" />
+        <di:waypoint x="2100" y="715" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2230" y="696" width="130" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_17_di" bpmnElement="Flow_P2P_17">
+        <di:waypoint x="2550" y="715" />
+        <di:waypoint x="2655" y="715" />
+        <di:waypoint x="2655" y="583" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2590" y="697" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_18_di" bpmnElement="Flow_P2P_18">
+        <di:waypoint x="2035" y="675" />
+        <di:waypoint x="2035" y="605" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_19_di" bpmnElement="Flow_P2P_19">
+        <di:waypoint x="2100" y="565" />
+        <di:waypoint x="2140" y="565" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_20_di" bpmnElement="Flow_P2P_20">
+        <di:waypoint x="2270" y="565" />
+        <di:waypoint x="2310" y="565" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_21_di" bpmnElement="Flow_P2P_21">
+        <di:waypoint x="2440" y="565" />
+        <di:waypoint x="2525" y="565" />
+        <di:waypoint x="2525" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_2_di" bpmnElement="Flow_P2P_2">
+        <di:waypoint x="505" y="225" />
+        <di:waypoint x="505" y="83" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="515" y="152" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_4_di" bpmnElement="Flow_P2P_4">
+        <di:waypoint x="675" y="105" />
+        <di:waypoint x="675" y="152" />
+        <di:waypoint x="845" y="152" />
+        <di:waypoint x="845" y="225" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="710" y="134" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_10_di" bpmnElement="Flow_P2P_10">
+        <di:waypoint x="1355" y="225" />
+        <di:waypoint x="1355" y="160" />
+        <di:waypoint x="1507" y="160" />
+        <di:waypoint x="1507" y="105" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1408" y="143" width="46" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_12_di" bpmnElement="Flow_P2P_12">
+        <di:waypoint x="1543" y="105" />
+        <di:waypoint x="1543" y="168" />
+        <di:waypoint x="1695" y="168" />
+        <di:waypoint x="1695" y="675" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1598" y="400" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_22_di" bpmnElement="Flow_P2P_22">
+        <di:waypoint x="1570" y="105" />
+        <di:waypoint x="1570" y="145" />
+        <di:waypoint x="2035" y="145" />
+        <di:waypoint x="2035" y="525" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2043" y="400" width="46" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_23_di" bpmnElement="Flow_P2P_23">
+        <di:waypoint x="1825" y="590" />
+        <di:waypoint x="1825" y="715" />
+        <di:waypoint x="1970" y="715" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1836" y="721" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2P_24_di" bpmnElement="Flow_P2P_24">
+        <di:waypoint x="1850" y="565" />
+        <di:waypoint x="1970" y="565" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1864" y="534" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

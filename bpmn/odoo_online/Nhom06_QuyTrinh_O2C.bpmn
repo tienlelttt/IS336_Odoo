@@ -1,0 +1,372 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_O2C" targetNamespace="http://bpmn.io/schema/bpmn" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:collaboration id="Collaboration_O2C">
+    <bpmn:participant id="Participant_O2C_Ext0" name="Khách hàng" processRef="Process_O2C_Ext0" />
+    <bpmn:participant id="Participant_O2C_Main" name="Công ty TNHH Bánh Bảo Hân" processRef="Process_O2C_Main" />
+    <bpmn:messageFlow id="Flow_O2C_1" name="Yêu cầu đặt bánh" sourceRef="O01" targetRef="O_Start" />
+    <bpmn:messageFlow id="Flow_O2C_4" name="Báo giá" sourceRef="O02" targetRef="O03" />
+    <bpmn:messageFlow id="Flow_O2C_5" name="Chấp nhận báo giá" sourceRef="O03" targetRef="O04" />
+    <bpmn:messageFlow id="Flow_O2C_13" name="Hàng và phiếu giao" sourceRef="O08" targetRef="O09" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_O2C_Ext0" isExecutable="false">
+    <bpmn:startEvent id="O_ExtStart" name="Cần đặt bánh">
+      <bpmn:outgoing>Flow_O2C_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="O_ExtEnd" name="Đã nhận bánh">
+      <bpmn:incoming>Flow_O2C_15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="O01" name="O01 Gửi yêu cầu đặt bánh">
+      <bpmn:incoming>Flow_O2C_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_2</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="O03" name="O03 Chấp nhận báo giá">
+      <bpmn:incoming>Flow_O2C_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_14</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:task id="O09" name="O09 Nhận hàng theo phiếu giao">
+      <bpmn:incoming>Flow_O2C_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Flow_O2C_0" sourceRef="O_ExtStart" targetRef="O01" />
+    <bpmn:sequenceFlow id="Flow_O2C_2" sourceRef="O01" targetRef="O03" />
+    <bpmn:sequenceFlow id="Flow_O2C_14" sourceRef="O03" targetRef="O09" />
+    <bpmn:sequenceFlow id="Flow_O2C_15" sourceRef="O09" targetRef="O_ExtEnd" />
+  </bpmn:process>
+  <bpmn:process id="Process_O2C_Main" name="Đơn hàng đến thu tiền" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_O2C">
+      <bpmn:lane id="Lane_O2C_0" name="Kinh doanh">
+        <bpmn:flowNodeRef>O_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O06</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_O2C_1" name="Kho">
+        <bpmn:flowNodeRef>O_Stock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O12</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_O2C_2" name="Sản xuất">
+        <bpmn:flowNodeRef>O07</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_O2C_3" name="Kế toán">
+        <bpmn:flowNodeRef>O_Return</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_End</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O11</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O13</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="O_Start" name="Nhận yêu cầu khách">
+      <bpmn:outgoing>Flow_O2C_3</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Msg_O_Start" />
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="O_Stock" name="Đủ tồn kho?">
+      <bpmn:incoming>Flow_O2C_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_O2C_9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="O_Return" name="Có trả hàng?">
+      <bpmn:incoming>Flow_O2C_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_19</bpmn:outgoing>
+      <bpmn:outgoing>Flow_O2C_20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="O_End" name="Đã xử lý đơn">
+      <bpmn:incoming>Flow_O2C_20</bpmn:incoming>
+      <bpmn:incoming>Flow_O2C_22</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="O02" name="O02 Lập và gửi báo giá">
+      <bpmn:incoming>Flow_O2C_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_6</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="O04" name="O04 Kiểm tra khả năng đáp ứng">
+      <bpmn:incoming>Flow_O2C_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="O05" name="O05 Xác nhận đơn giao từ kho">
+      <bpmn:incoming>Flow_O2C_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="O06" name="O06 Xác nhận đơn sản xuất theo đơn">
+      <bpmn:incoming>Flow_O2C_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="O07" name="O07 Hoàn tất lệnh sản xuất B05">
+      <bpmn:incoming>Flow_O2C_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="O08" name="O08 Xác nhận giao hàng">
+      <bpmn:incoming>Flow_O2C_11</bpmn:incoming>
+      <bpmn:incoming>Flow_O2C_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="O10" name="O10 Xác nhận hóa đơn bán">
+      <bpmn:incoming>Flow_O2C_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_17</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="O11" name="O11 Ghi nhận thu tiền">
+      <bpmn:incoming>Flow_O2C_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_18</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="O12" name="O12 Nhận hàng trả từ phiếu giao">
+      <bpmn:incoming>Flow_O2C_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_21</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="O13" name="O13 Lập giấy báo có">
+      <bpmn:incoming>Flow_O2C_21</bpmn:incoming>
+      <bpmn:outgoing>Flow_O2C_22</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_O2C_3" sourceRef="O_Start" targetRef="O02" />
+    <bpmn:sequenceFlow id="Flow_O2C_6" sourceRef="O02" targetRef="O04" />
+    <bpmn:sequenceFlow id="Flow_O2C_7" sourceRef="O04" targetRef="O_Stock" />
+    <bpmn:sequenceFlow id="Flow_O2C_8" name="Đủ, giao từ kho" sourceRef="O_Stock" targetRef="O05" />
+    <bpmn:sequenceFlow id="Flow_O2C_9" name="Thiếu, sản xuất theo đơn" sourceRef="O_Stock" targetRef="O06" />
+    <bpmn:sequenceFlow id="Flow_O2C_10" sourceRef="O06" targetRef="O07" />
+    <bpmn:sequenceFlow id="Flow_O2C_11" sourceRef="O07" targetRef="O08" />
+    <bpmn:sequenceFlow id="Flow_O2C_12" sourceRef="O05" targetRef="O08" />
+    <bpmn:sequenceFlow id="Flow_O2C_16" sourceRef="O08" targetRef="O10" />
+    <bpmn:sequenceFlow id="Flow_O2C_17" sourceRef="O10" targetRef="O11" />
+    <bpmn:sequenceFlow id="Flow_O2C_18" sourceRef="O11" targetRef="O_Return" />
+    <bpmn:sequenceFlow id="Flow_O2C_19" name="Có, nhận trả" sourceRef="O_Return" targetRef="O12" />
+    <bpmn:sequenceFlow id="Flow_O2C_20" name="Không" sourceRef="O_Return" targetRef="O_End" />
+    <bpmn:sequenceFlow id="Flow_O2C_21" sourceRef="O12" targetRef="O13" />
+    <bpmn:sequenceFlow id="Flow_O2C_22" sourceRef="O13" targetRef="O_End" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_O2C">
+    <bpmndi:BPMNPlane id="Plane_O2C" bpmnElement="Collaboration_O2C">
+      <bpmndi:BPMNShape id="Participant_O2C_Ext0_di" bpmnElement="Participant_O2C_Ext0" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="2820" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_O2C_Main_di" bpmnElement="Participant_O2C_Main" isHorizontal="true">
+        <dc:Bounds x="0" y="190" width="2820" height="600" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_O2C_0_di" bpmnElement="Lane_O2C_0" isHorizontal="true">
+        <dc:Bounds x="30" y="190" width="2790" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_O2C_1_di" bpmnElement="Lane_O2C_1" isHorizontal="true">
+        <dc:Bounds x="30" y="340" width="2790" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_O2C_2_di" bpmnElement="Lane_O2C_2" isHorizontal="true">
+        <dc:Bounds x="30" y="490" width="2790" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_O2C_3_di" bpmnElement="Lane_O2C_3" isHorizontal="true">
+        <dc:Bounds x="30" y="640" width="2790" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_Start_di" bpmnElement="O_Start">
+        <dc:Bounds x="317" y="247" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="290" y="290" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_Stock_di" bpmnElement="O_Stock" isMarkerVisible="true">
+        <dc:Bounds x="990" y="390" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="980" y="446" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_Return_di" bpmnElement="O_Return" isMarkerVisible="true">
+        <dc:Bounds x="2180" y="690" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2235" y="708" width="76" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_End_di" bpmnElement="O_End">
+        <dc:Bounds x="2697" y="697" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2670" y="677" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_ExtStart_di" bpmnElement="O_ExtStart">
+        <dc:Bounds x="147" y="47" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="125" y="90" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_ExtEnd_di" bpmnElement="O_ExtEnd">
+        <dc:Bounds x="2017" y="47" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1995" y="90" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O01_di" bpmnElement="O01">
+        <dc:Bounds x="270" y="25" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O02_di" bpmnElement="O02">
+        <dc:Bounds x="440" y="225" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O03_di" bpmnElement="O03">
+        <dc:Bounds x="610" y="25" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O04_di" bpmnElement="O04">
+        <dc:Bounds x="780" y="375" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O05_di" bpmnElement="O05">
+        <dc:Bounds x="1120" y="225" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O06_di" bpmnElement="O06">
+        <dc:Bounds x="1290" y="225" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O07_di" bpmnElement="O07">
+        <dc:Bounds x="1460" y="525" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O08_di" bpmnElement="O08">
+        <dc:Bounds x="1630" y="375" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O09_di" bpmnElement="O09">
+        <dc:Bounds x="1800" y="25" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O10_di" bpmnElement="O10">
+        <dc:Bounds x="1800" y="675" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O11_di" bpmnElement="O11">
+        <dc:Bounds x="1970" y="675" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O12_di" bpmnElement="O12">
+        <dc:Bounds x="2310" y="375" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O13_di" bpmnElement="O13">
+        <dc:Bounds x="2480" y="675" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_O2C_0_di" bpmnElement="Flow_O2C_0">
+        <di:waypoint x="183" y="65" />
+        <di:waypoint x="270" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_2_di" bpmnElement="Flow_O2C_2">
+        <di:waypoint x="400" y="65" />
+        <di:waypoint x="610" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_3_di" bpmnElement="Flow_O2C_3">
+        <di:waypoint x="353" y="265" />
+        <di:waypoint x="440" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_6_di" bpmnElement="Flow_O2C_6">
+        <di:waypoint x="570" y="265" />
+        <di:waypoint x="675" y="265" />
+        <di:waypoint x="675" y="415" />
+        <di:waypoint x="780" y="415" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_7_di" bpmnElement="Flow_O2C_7">
+        <di:waypoint x="910" y="415" />
+        <di:waypoint x="990" y="415" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_8_di" bpmnElement="Flow_O2C_8">
+        <di:waypoint x="1015" y="390" />
+        <di:waypoint x="1015" y="265" />
+        <di:waypoint x="1120" y="265" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1025" y="245" width="82" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_9_di" bpmnElement="Flow_O2C_9">
+        <di:waypoint x="1040" y="415" />
+        <di:waypoint x="1270" y="415" />
+        <di:waypoint x="1270" y="265" />
+        <di:waypoint x="1290" y="265" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1110" y="384" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_10_di" bpmnElement="Flow_O2C_10">
+        <di:waypoint x="1420" y="265" />
+        <di:waypoint x="1440" y="265" />
+        <di:waypoint x="1440" y="565" />
+        <di:waypoint x="1460" y="565" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_11_di" bpmnElement="Flow_O2C_11">
+        <di:waypoint x="1590" y="565" />
+        <di:waypoint x="1610" y="565" />
+        <di:waypoint x="1610" y="415" />
+        <di:waypoint x="1630" y="415" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_12_di" bpmnElement="Flow_O2C_12">
+        <di:waypoint x="1185" y="225" />
+        <di:waypoint x="1185" y="207" />
+        <di:waypoint x="1665" y="207" />
+        <di:waypoint x="1665" y="375" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_14_di" bpmnElement="Flow_O2C_14">
+        <di:waypoint x="740" y="65" />
+        <di:waypoint x="1800" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_15_di" bpmnElement="Flow_O2C_15">
+        <di:waypoint x="1930" y="65" />
+        <di:waypoint x="2017" y="65" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_16_di" bpmnElement="Flow_O2C_16">
+        <di:waypoint x="1760" y="415" />
+        <di:waypoint x="1780" y="415" />
+        <di:waypoint x="1780" y="715" />
+        <di:waypoint x="1800" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_17_di" bpmnElement="Flow_O2C_17">
+        <di:waypoint x="1930" y="715" />
+        <di:waypoint x="1970" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_18_di" bpmnElement="Flow_O2C_18">
+        <di:waypoint x="2100" y="715" />
+        <di:waypoint x="2180" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_19_di" bpmnElement="Flow_O2C_19">
+        <di:waypoint x="2205" y="690" />
+        <di:waypoint x="2205" y="415" />
+        <di:waypoint x="2310" y="415" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2214" y="396" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_20_di" bpmnElement="Flow_O2C_20">
+        <di:waypoint x="2205" y="740" />
+        <di:waypoint x="2205" y="775" />
+        <di:waypoint x="2715" y="775" />
+        <di:waypoint x="2715" y="733" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2440" y="757" width="32" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_21_di" bpmnElement="Flow_O2C_21">
+        <di:waypoint x="2440" y="415" />
+        <di:waypoint x="2460" y="415" />
+        <di:waypoint x="2460" y="715" />
+        <di:waypoint x="2480" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_22_di" bpmnElement="Flow_O2C_22">
+        <di:waypoint x="2610" y="715" />
+        <di:waypoint x="2697" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_1_di" bpmnElement="Flow_O2C_1">
+        <di:waypoint x="335" y="105" />
+        <di:waypoint x="335" y="247" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="343" y="143" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_4_di" bpmnElement="Flow_O2C_4">
+        <di:waypoint x="505" y="225" />
+        <di:waypoint x="505" y="162" />
+        <di:waypoint x="645" y="162" />
+        <di:waypoint x="645" y="105" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="555" y="144" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_5_di" bpmnElement="Flow_O2C_5">
+        <di:waypoint x="705" y="105" />
+        <di:waypoint x="705" y="162" />
+        <di:waypoint x="845" y="162" />
+        <di:waypoint x="845" y="375" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="730" y="133" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_O2C_13_di" bpmnElement="Flow_O2C_13">
+        <di:waypoint x="1725" y="375" />
+        <di:waypoint x="1725" y="162" />
+        <di:waypoint x="1865" y="162" />
+        <di:waypoint x="1865" y="105" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1750" y="133" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -35,6 +35,7 @@ Trường Đại học Công nghệ Thông tin · ĐHQG TP. Hồ Chí Minh
 | Nhóm | 06 |
 | Giảng viên hướng dẫn | ThS. Văn Đức Sơn Hà |
 | Nền tảng | Odoo 19 Community tự cài bằng Docker (DB `baohan`) |
+| Odoo online | [Bản Odoo Education của nhóm](https://edu-uit-erp-baohan.odoo.com/odoo) (cần tài khoản để đăng nhập) |
 | Dữ liệu demo | Tuần đầu go-live 14–18/11/2026, sinh bằng script |
 
 ## Giới thiệu
@@ -56,6 +57,16 @@ Thiết kế quy trình bám theo nhịp một ngày vận hành thật của x�
 | QT5 | Kế toán công nợ | Phải thu/phải trả, đối soát ngân hàng tự động qua webhook, giá vốn, báo cáo tuổi nợ | [QT5](bpmn/QT5_ke_toan_cong_no.png) |
 
 Kiểm soát chất lượng nằm trong QT2 (nhận hàng) và QT3 (thành phẩm), dùng module OCA `quality_control_oca`.
+
+### Quy trình trên bản Odoo online
+
+Nhóm cũng triển khai Bảo Hân trên Odoo Education với ba quy trình riêng, tách khỏi QT0–QT5 ở trên.
+
+| Quy trình | Sơ đồ | Tệp BPMN |
+|---|---|---|
+| Mua hàng đến thanh toán (P2P) | [Xem ảnh](bpmn/odoo_online/Nhom06_QuyTrinh_P2P.png) | [P2P.bpmn](bpmn/odoo_online/Nhom06_QuyTrinh_P2P.bpmn) |
+| Đơn hàng đến thu tiền (O2C) | [Xem ảnh](bpmn/odoo_online/Nhom06_QuyTrinh_O2C.png) | [O2C.bpmn](bpmn/odoo_online/Nhom06_QuyTrinh_O2C.bpmn) |
+| Sản xuất thành phẩm | [Xem ảnh](bpmn/odoo_online/Nhom06_QuyTrinh_SanXuat.png) | [SanXuat.bpmn](bpmn/odoo_online/Nhom06_QuyTrinh_SanXuat.bpmn) |
 
 ## Điểm khác biệt
 
